@@ -6,11 +6,10 @@
   <meta name="theme-color" content="#faf7f1">
   <meta name="description" content="Xem video, ảnh 360° và thông tin chi tiết...">
   <script>
-    // Quyết định giao diện ngay từ đầu để không bị nháy: App cho khách (mặc định) hay trang cài đặt (?admin=1).
     (function () { try {
       var q = new URLSearchParams(location.search);
-      if (q.get("theme")) document.documentElement.setAttribute("data-theme", q.get("theme")); // xem thử bảng màu: ?theme=ruou-vang
-      if (q.get("admin") !== "1") document.documentElement.classList.add("app-mode"); // mặc định: App cho khách; trang cài đặt = ?admin=1
+      if (q.get("theme")) document.documentElement.setAttribute("data-theme", q.get("theme"));
+      if (q.get("admin") !== "1") document.documentElement.classList.add("app-mode");
     } catch (e) {} })();
   </script>
   <script src="./config.js?v=r43"></script>
