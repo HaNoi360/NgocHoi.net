@@ -695,7 +695,7 @@ const BAI_HOC = [
   {
     ma: "dien-tich",
     ten: "Đọc diện tích",
-    tomTat: "Tim tường, thông thủy, tỷ lệ sử dụng",
+    tomTat: "Tim tường và thông thủy",
 
     noiDung: [
       tieuDe("Hai con số của mỗi căn"),
@@ -703,7 +703,6 @@ const BAI_HOC = [
         "<b>Tim tường</b>: đo từ tim tường bao và tường ngăn giữa các căn, nên có cả một phần bề dày tường.",
         "<b>Thông thủy</b>: phần sử dụng được bên trong căn. Đây là con số khách thực sự ở.",
       ]),
-      ghiChu("Công thức: tỷ lệ sử dụng = thông thủy ÷ tim tường. Ví dụ 2PN Seren: 76,3 ÷ 82,7 = 92,3%."),
       tieuDe("Cách nói với khách"),
       danhSach([
         "Luôn đọc đủ cặp số và nói rõ số nào là số nào.",
@@ -764,16 +763,6 @@ const BAI_HOC = [
           "123,8 m²",
         ],
         giaiThich: "133,2 m² tim tường, 124,5 m² thông thủy. Căn 124,7 m² là 3PN sân vườn.",
-      },
-      {
-        hoi:  "Khách hỏi tỷ lệ thực dùng của căn 1PN Seren gần mức nào.",
-        dung: "91%",
-        sai:  [
-          "88%",
-          "94%",
-          "96%",
-        ],
-        giaiThich: "47,0 chia 51,4 bằng khoảng 91,4%.",
       },
       {
         hoi:  "Khách so hai loại 3PN Seren: chênh thực dùng bao nhiêu?",
@@ -2598,7 +2587,6 @@ function manHinhTraCan() {
       <div class="duo">
         <div><div class="big">${so(can.thongThuy)}</div><span class="mut">m² thông thủy</span></div>
         <div><div class="big">${so(can.timTuong)}</div><span class="mut">m² tim tường</span></div>
-        <div><div class="big">${so(Math.round(can.thongThuy / can.timTuong * 1000) / 10)}%</div><span class="mut">tỷ lệ sử dụng</span></div>
       </div>
       <div class="note"><b>${huong}</b></div>
       ${chiTiet}
