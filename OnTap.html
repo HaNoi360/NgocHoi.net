@@ -12,6 +12,7 @@
      Muốn có dấu ngoặc kép trong câu thì dùng “ ” hoặc viết \"
   4. Thêm câu hỏi: chép cả khối { ... }, dán ngay dưới, rồi sửa chữ.
      "dung" là đáp án đúng, "sai" gồm 3 đáp án nhiễu. Thứ tự được trộn tự động.
+     "giaiThich" là lời giải thích hoặc nguồn, hiện sau khi trả lời.
      Để không lộ đáp án: 4 đáp án cùng một kiểu, ngắn, dài gần bằng nhau;
      không để một mã hay con số của đáp án đúng lặp lại ở nhiều đáp án nhiễu.
   5. Lưu file, mở bằng trình duyệt để kiểm tra. Nếu lỗi, trang sẽ báo số dòng.
@@ -514,6 +515,7 @@ const BAI_HOC = [
           "28,5%",
           "35,4%",
         ],
+        giaiThich: "Nguồn: Thông tin dự án, mục 1 (Tổng quan).",
       },
       {
         hoi:  "Khách hỏi tổng diện tích khu đất. Trả lời?",
@@ -523,6 +525,7 @@ const BAI_HOC = [
           "28.242 m²",
           "26.824 m²",
         ],
+        giaiThich: "Nguồn: Thông tin dự án, mục 1 (Tổng quan).",
       },
       {
         hoi:  "Khách hỏi toàn dự án có bao nhiêu căn hộ.",
@@ -532,6 +535,7 @@ const BAI_HOC = [
           "860",
           "780",
         ],
+        giaiThich: "Nguồn: Thông tin dự án, mục 1. Riêng Lavish và Seren là 600 căn.",
       },
       {
         hoi:  "Khách kỹ tính hỏi đơn vị thiết kế kết cấu.",
@@ -541,6 +545,7 @@ const BAI_HOC = [
           "Stellar Corp.",
           "Tân Hoàng Minh Group",
         ],
+        giaiThich: "CCU lo kết cấu; Delta là tổng thầu, Stellar làm cảnh quan.",
       },
       {
         hoi:  "Khách hỏi chủ đầu tư ghi trên hợp đồng là ai.",
@@ -550,6 +555,7 @@ const BAI_HOC = [
           "Ramond Holdings",
           "Delta Group",
         ],
+        giaiThich: "Tổng Bách Hóa là chủ đầu tư. Tân Hoàng Minh phát triển dự án, Ramond bán hàng.",
       },
       {
         hoi:  "Khách từng gặp sự cố điện nước, hỏi ai thiết kế cơ điện.",
@@ -559,6 +565,7 @@ const BAI_HOC = [
           "CT TNHH CCU",
           "Stellar Corp.",
         ],
+        giaiThich: "Tân Hoàng Minh vừa phát triển dự án vừa thiết kế cơ điện. Nguồn: Thông tin dự án, mục 1.",
       },
       {
         hoi:  "Khách hỏi bao giờ dự kiến nhận nhà.",
@@ -568,6 +575,7 @@ const BAI_HOC = [
           "Quý 3/2027",
           "Quý 1/2028",
         ],
+        giaiThich: "Đây là mốc dự kiến. Nguồn: tờ gập dự án, trang Tổng quan.",
       },
     ],
   },
@@ -616,6 +624,7 @@ const BAI_HOC = [
           "2,4 căn",
           "3 căn",
         ],
+        giaiThich: "12 căn một sàn chia cho 8 thang máy bằng 1,5.",
       },
       {
         hoi:  "Khách Seren hỏi một sàn bao nhiêu căn trên mỗi thang cư dân.",
@@ -625,6 +634,7 @@ const BAI_HOC = [
           "2,4 căn",
           "4 căn",
         ],
+        giaiThich: "12 căn một sàn chia cho 4 thang cư dân bằng 3. Thang hàng không tính.",
       },
       {
         hoi:  "Khách hỏi Lavish có bao nhiêu căn hộ.",
@@ -634,6 +644,7 @@ const BAI_HOC = [
           "312",
           "348",
         ],
+        giaiThich: "Nguồn: Thông tin dự án, mục 6.1 (Thông số tòa Lavish).",
       },
       {
         hoi:  "Khách hỏi Seren có bao nhiêu căn hộ.",
@@ -643,6 +654,7 @@ const BAI_HOC = [
           "300",
           "324",
         ],
+        giaiThich: "Tầng 3 đến 25 là 23 tầng, mỗi tầng 12 căn, đủ 276 căn.",
       },
       {
         hoi:  "Khách muốn ở tầng điển hình cao nhất của Lavish. Đó là tầng mấy?",
@@ -652,6 +664,7 @@ const BAI_HOC = [
           "29",
           "30",
         ],
+        giaiThich: "Tầng điển hình của Lavish là tầng 3 đến 28.",
       },
       {
         hoi:  "Khách hỏi Seren cao bao nhiêu tầng.",
@@ -661,6 +674,7 @@ const BAI_HOC = [
           "28",
           "30",
         ],
+        giaiThich: "Seren cao 25 tầng, Lavish cao 30 tầng. Nguồn: Thông tin dự án, mục 7.1.",
       },
       {
         hoi:  "Khách hỏi cửa căn hộ Lavish chịu lửa bao lâu.",
@@ -670,6 +684,7 @@ const BAI_HOC = [
           "90 phút",
           "120 phút",
         ],
+        giaiThich: "Nguồn: Thông tin dự án, mục 6.1 (Hành lang căn hộ).",
       },
     ],
   },
@@ -708,6 +723,7 @@ const BAI_HOC = [
           "99,5 m²",
           "101,3 m²",
         ],
+        giaiThich: "Căn 3PN Seren loại nhỏ: 106,5 m² tim tường, 98,6 m² thông thủy.",
       },
       {
         hoi:  "Khách nhớ căn mình xem thông thủy 129,4 m². Tim tường là?",
@@ -717,6 +733,7 @@ const BAI_HOC = [
           "139,4 m²",
           "135,8 m²",
         ],
+        giaiThich: "129,4 m² là 3PN Lavish (SM2.04, 05), tim tường 138,5 m².",
       },
       {
         hoi:  "Khách hỏi 2PN loại 85 m² Lavish dùng được hơn 2PN loại 82,7 m² Seren bao nhiêu.",
@@ -726,6 +743,7 @@ const BAI_HOC = [
           "2,8 m²",
           "3,1 m²",
         ],
+        giaiThich: "78,6 (Lavish) trừ 76,3 (Seren) bằng 2,3 m².",
       },
       {
         hoi:  "Khách hỏi căn 95,1 m² tim tường thực dùng bao nhiêu.",
@@ -735,6 +753,7 @@ const BAI_HOC = [
           "89,6 m²",
           "87,2 m²",
         ],
+        giaiThich: "95,1 m² là 2PN sân vườn Seren, thông thủy 88,4 m².",
       },
       {
         hoi:  "Khách hỏi Dual-key 133,2 m² thực dùng bao nhiêu.",
@@ -744,6 +763,7 @@ const BAI_HOC = [
           "125,4 m²",
           "123,8 m²",
         ],
+        giaiThich: "133,2 m² tim tường, 124,5 m² thông thủy. Căn 124,7 m² là 3PN sân vườn.",
       },
       {
         hoi:  "Khách hỏi tỷ lệ thực dùng của căn 1PN Seren gần mức nào.",
@@ -753,6 +773,7 @@ const BAI_HOC = [
           "94%",
           "96%",
         ],
+        giaiThich: "47,0 chia 51,4 bằng khoảng 91,4%.",
       },
       {
         hoi:  "Khách so hai loại 3PN Seren: chênh thực dùng bao nhiêu?",
@@ -762,6 +783,7 @@ const BAI_HOC = [
           "10,6 m²",
           "14,2 m²",
         ],
+        giaiThich: "111,0 trừ 98,6 bằng 12,4 m².",
       },
     ],
   },
@@ -811,6 +833,7 @@ const BAI_HOC = [
           "SM2.11",
           "SM2.08",
         ],
+        giaiThich: "SM2.09 và SM2.12 nhỏ nhất: 78,6 m². SM2.10 và 11 là 79,3 m².",
       },
       {
         hoi:  "Khách cần Dual-key. Mã nào?",
@@ -820,6 +843,7 @@ const BAI_HOC = [
           "SM2.08",
           "SM2.12",
         ],
+        giaiThich: "Trên tầng điển hình, Dual-key chỉ có ở trục 01.",
       },
       {
         hoi:  "Khách 3PN muốn mọi WC rộng, WC lớn nhất trên 6 m². Mã nào?",
@@ -829,6 +853,7 @@ const BAI_HOC = [
           "SM2.08",
           "SM2.03",
         ],
+        giaiThich: "SM2.04 (3PN) có WC 6,2 / 4,7 / 4,4 m².",
       },
       {
         hoi:  "Khách có bộ sofa lớn, hỏi khu khách bếp rộng nhất ở một căn Lavish là bao nhiêu.",
@@ -838,6 +863,7 @@ const BAI_HOC = [
           "43,1 m²",
           "39,6 m²",
         ],
+        giaiThich: "4PN thường (SM2.03, 06) có khu khách, ăn, bếp, sảnh 47,9 m².",
       },
       {
         hoi:  "Khách hỏi lô gia sân vườn của căn 4PN sân vườn (chỉ tính lô gia sân vườn).",
@@ -847,6 +873,7 @@ const BAI_HOC = [
           "18,0 m²",
           "20,7 m²",
         ],
+        giaiThich: "Lô gia sân vườn 15,3 m², ngoài ra còn lô gia phụ 5,4 m².",
       },
       {
         hoi:  "Khách hỏi phòng ngủ master của 3PN sân vườn Lavish.",
@@ -856,6 +883,7 @@ const BAI_HOC = [
           "18,0 m²",
           "16,1 m²",
         ],
+        giaiThich: "SM2.08 có master 20,9 m², lớn nhất trong các loại căn Lavish.",
       },
       {
         hoi:  "Khách 3PN phơi đồ nhiều, hỏi lô gia lớn nhất của căn SM2.04 rộng bao nhiêu.",
@@ -865,6 +893,7 @@ const BAI_HOC = [
           "6,1 m²",
           "7,7 m²",
         ],
+        giaiThich: "SM2.04 có hai lô gia 4,5 và 9,1 m².",
       },
       {
         hoi:  "Khách 2PN muốn loại rộng nhất. Mã nào đáp ứng?",
@@ -874,6 +903,7 @@ const BAI_HOC = [
           "SM2.12",
           "SM2.08",
         ],
+        giaiThich: "SM2.10 và 11 rộng 79,3 m², hơn SM2.09 và 12 (78,6 m²).",
       },
     ],
   },
@@ -922,6 +952,7 @@ const BAI_HOC = [
           "SM3.08",
           "SM3.07",
         ],
+        giaiThich: "1PN của Seren là SM3.06 và SM3.11.",
       },
       {
         hoi:  "Khách muốn 2PN sân vườn ở Seren. Mã nào?",
@@ -931,6 +962,7 @@ const BAI_HOC = [
           "SM3.09",
           "SM3.02",
         ],
+        giaiThich: "2PN sân vườn của Seren là SM3.05 và SM3.12.",
       },
       {
         hoi:  "Khách 3PN muốn thực dùng dưới 100 m². Mã nào?",
@@ -940,6 +972,7 @@ const BAI_HOC = [
           "SM3.01",
           "SM3.05",
         ],
+        giaiThich: "SM3.07 và SM3.10 là 3PN 98,6 m². SM3.01 và 04 là 111 m².",
       },
       {
         hoi:  "Khách 3PN Seren ưu tiên khu khách bếp rộng, hỏi loại rộng hơn được bao nhiêu.",
@@ -949,6 +982,7 @@ const BAI_HOC = [
           "39,5 m²",
           "43,1 m²",
         ],
+        giaiThich: "3PN 98,6 m² có khu khách bếp 34,4 m², rộng hơn loại 111 m² (28,2 m²).",
       },
       {
         hoi:  "Khách hỏi phòng master của 3PN loại lớn ở Seren.",
@@ -958,6 +992,7 @@ const BAI_HOC = [
           "20,9 m²",
           "17,6 m²",
         ],
+        giaiThich: "3PN loại 111 m² có master 21,2 m²; loại 98,6 m² là 18,5 m².",
       },
       {
         hoi:  "Khách hỏi lô gia sân vườn căn 2PN Seren.",
@@ -967,6 +1002,7 @@ const BAI_HOC = [
           "9 m²",
           "12 m²",
         ],
+        giaiThich: "Đã xác nhận 18 m². Nguồn: file Bổ sung, mục 1.",
       },
       {
         hoi:  "Khách hỏi lô gia căn 3PN 111 m².",
@@ -976,6 +1012,7 @@ const BAI_HOC = [
           "6,4 m²",
           "3,7 m²",
         ],
+        giaiThich: "Đã xác nhận 4,3 m². Nguồn: file Bổ sung, mục 4.",
       },
       {
         hoi:  "Khách hỏi khu khách, ăn, bếp của 1PN.",
@@ -985,6 +1022,7 @@ const BAI_HOC = [
           "21 m²",
           "32 m²",
         ],
+        giaiThich: "Căn 1PN: khách, ăn, bếp 26,03 m². Nguồn: Thông tin dự án, mục 7.3.",
       },
     ],
   },
@@ -1045,6 +1083,7 @@ const BAI_HOC = [
           "SM2.01",
           "SM2.08",
         ],
+        giaiThich: "SM2.04 có lô gia chính và phụ cùng hướng Đông. SM2.05 cùng hướng Bắc.",
       },
       {
         hoi:  "Khách chọn Dual-key, hỏi lô gia chính quay hướng nào.",
@@ -1054,6 +1093,7 @@ const BAI_HOC = [
           "Nam",
           "Bắc",
         ],
+        giaiThich: "SM2.01: lô gia chính Tây, phụ Nam. Nguồn: file Bổ sung, mục 11.",
       },
       {
         hoi:  "Khách 4PN muốn lô gia chính Bắc, phụ Đông. Mã nào?",
@@ -1063,6 +1103,7 @@ const BAI_HOC = [
           "SM2.07",
           "SM2.02",
         ],
+        giaiThich: "SM2.06: chính Bắc, phụ Đông. Nguồn: file Bổ sung, mục 11.",
       },
       {
         hoi:  "Khách 4PN sân vườn ngại hướng Tây. Mã nào?",
@@ -1072,6 +1113,7 @@ const BAI_HOC = [
           "SM2.03",
           "SM2.06",
         ],
+        giaiThich: "SM2.07: chính Nam, phụ Đông. SM2.02 có lô gia chính hướng Tây.",
       },
       {
         hoi:  "Khách hỏi lô gia các căn 2PN Lavish quay hướng nào.",
@@ -1081,6 +1123,7 @@ const BAI_HOC = [
           "Đông Bắc",
           "Tây Bắc",
         ],
+        giaiThich: "Trục 09 đến 12 đều có lô gia Tây Nam. Nguồn: file Bổ sung, mục 11.",
       },
       {
         hoi:  "Khách muốn 2PN sân vườn Seren tránh hướng Tây. Mã nào?",
@@ -1090,6 +1133,7 @@ const BAI_HOC = [
           "SM3.07",
           "SM3.02",
         ],
+        giaiThich: "SM3.05 hướng Đông, SM3.12 cùng loại nhưng hướng Tây.",
       },
       {
         hoi:  "Khách muốn 2PN thường ở Seren hướng Nam. Mã nào?",
@@ -1099,6 +1143,7 @@ const BAI_HOC = [
           "SM3.07",
           "SM3.05",
         ],
+        giaiThich: "2PN thường hướng Nam là SM3.08 và SM3.09. SM3.02, 03 hướng Bắc.",
       },
       {
         hoi:  "Khách muốn 1PN đón nắng sáng. Mã nào?",
@@ -1108,6 +1153,7 @@ const BAI_HOC = [
           "SM3.05",
           "SM3.01",
         ],
+        giaiThich: "SM3.06 hướng Đông, SM3.11 hướng Tây.",
       },
     ],
   },
@@ -1166,6 +1212,7 @@ const BAI_HOC = [
           "Gạch porcelain",
           "Sàn nhựa vinyl",
         ],
+        giaiThich: "Sàn khách, ngủ, lối đi dùng gỗ công nghiệp. Nguồn: Thông tin dự án, mục 8A.",
       },
       {
         hoi:  "Khách hỏi sàn lô gia lát gạch gì.",
@@ -1175,6 +1222,7 @@ const BAI_HOC = [
           "Ceramic chống trơn",
           "Terrazzo chống trơn",
         ],
+        giaiThich: "Lô gia lát porcelain chống trơn. Nguồn: Thông tin dự án, mục 8A.",
       },
       {
         hoi:  "Khách hỏi hãng nào có trong danh mục sàn gỗ.",
@@ -1184,6 +1232,7 @@ const BAI_HOC = [
           "Taicera",
           "Jotun",
         ],
+        giaiThich: "Sàn gỗ: Wilson, Newsky, Hansol. Nguồn: Thông tin dự án, mục 8A.",
       },
       {
         hoi:  "Khách hỏi hãng nào có trong danh mục chậu, vòi rửa bếp.",
@@ -1193,6 +1242,7 @@ const BAI_HOC = [
           "Fagor",
           "Vicostone",
         ],
+        giaiThich: "Chậu, vòi rửa: Hafele, Teka, Grohe. Nguồn: Thông tin dự án, mục 8A.",
       },
       {
         hoi:  "Khách hỏi hãng nào có trong danh mục bếp từ, hút mùi.",
@@ -1202,6 +1252,7 @@ const BAI_HOC = [
           "Cariny",
           "Blum",
         ],
+        giaiThich: "Bếp từ, hút mùi: Hafele, Electrolux, Fagor, Brandt. Nguồn: mục 8A.",
       },
       {
         hoi:  "Khách hỏi hãng nào có trong danh mục gỗ cửa và tủ.",
@@ -1211,6 +1262,7 @@ const BAI_HOC = [
           "Minh Việt",
           "Viglacera",
         ],
+        giaiThich: "Gỗ cửa và tủ: An Cường, Formica, Minh Long. Nguồn: Thông tin dự án, mục 8A.",
       },
       {
         hoi:  "Khách hỏi tường WC căn hoàn thiện làm bằng gì.",
@@ -1220,6 +1272,7 @@ const BAI_HOC = [
           "Gạch porcelain",
           "Đá marble",
         ],
+        giaiThich: "Tường vệ sinh ốp gạch granite. Nguồn: Thông tin dự án, mục 8A.",
       },
     ],
   },
@@ -1265,6 +1318,7 @@ const BAI_HOC = [
           "Cửa phòng vệ sinh",
           "Tủ bếp",
         ],
+        giaiThich: "Bản thô vẫn có video doorphone. Không có điều hòa, cửa phòng, tủ bếp.",
       },
       {
         hoi:  "Khách lập dự toán từ bản thô. Hạng mục nào phải tự sắm?",
@@ -1274,6 +1328,7 @@ const BAI_HOC = [
           "Cửa ra lô gia",
           "Lan can lô gia",
         ],
+        giaiThich: "Cửa ngăn phòng không được cấp. Cửa sổ, cửa lô gia, lan can đã có.",
       },
       {
         hoi:  "Khách hỏi sàn WC bản thô đang ở trạng thái nào.",
@@ -1283,6 +1338,7 @@ const BAI_HOC = [
           "Chưa chống thấm, đã cán nền",
           "Chưa chống thấm, chưa cán nền",
         ],
+        giaiThich: "Sàn vệ sinh và lô gia đã phủ chống thấm và cán nền. Nguồn: mục 8B.",
       },
       {
         hoi:  "Khách hỏi tường nào trong căn bản thô chưa được trát.",
@@ -1292,6 +1348,7 @@ const BAI_HOC = [
           "Tường lô gia",
           "Không có tường nào",
         ],
+        giaiThich: "Chỉ mặt trong tường bao được trát. Tường ngăn và khu vệ sinh không trát.",
       },
       {
         hoi:  "Khách hỏi trần trong nhà của bản thô.",
@@ -1301,6 +1358,7 @@ const BAI_HOC = [
           "Thạch cao, chưa sơn",
           "Thạch cao, đã sơn",
         ],
+        giaiThich: "Trần trong nhà để bê tông; chỉ trần lô gia được sơn bả.",
       },
       {
         hoi:  "Khách hỏi điện, mạng bản thô cấp đến đâu.",
@@ -1310,6 +1368,7 @@ const BAI_HOC = [
           "Hộp kỹ thuật tầng",
           "Từng ổ cắm",
         ],
+        giaiThich: "Đầu chờ điện, mạng đặt tại tủ điện chính. Nguồn: Thông tin dự án, mục 8B.",
       },
     ],
   },
@@ -1362,6 +1421,7 @@ const BAI_HOC = [
           "Panasonic",
           "Daikin",
         ],
+        giaiThich: "Điều hòa: Mitsubishi Heavy, Toshiba, LG, Samsung. Nguồn: mục 8A.",
       },
       {
         hoi:  "Khách là kỹ sư PCCC, hỏi hãng thiết bị báo cháy.",
@@ -1371,6 +1431,7 @@ const BAI_HOC = [
           "Hager",
           "Taisin",
         ],
+        giaiThich: "PCCC: Notifier, Honeywell, Hochiki. Nguồn: Thông tin dự án, mục 8A.",
       },
       {
         hoi:  "Khách hỏi ống cấp nước dùng loại gì.",
@@ -1380,6 +1441,7 @@ const BAI_HOC = [
           "HDPE",
           "PEX",
         ],
+        giaiThich: "PPR dùng cấp nước, uPVC dùng thoát nước.",
       },
       {
         hoi:  "Khách hỏi hãng nào cung cấp cáp điện.",
@@ -1389,6 +1451,7 @@ const BAI_HOC = [
           "Duhal",
           "Kaadas",
         ],
+        giaiThich: "Cáp điện: LS Vina, Cadivi, Taisin. Nguồn: Thông tin dự án, mục 8A.",
       },
       {
         hoi:  "Khách hỏi hãng nào KHÔNG thuộc danh mục khung cửa sổ.",
@@ -1398,6 +1461,7 @@ const BAI_HOC = [
           "Sunspace",
           "Ngọc Diệp",
         ],
+        giaiThich: "Khung cửa: Eurowindow, BM Window, Ngọc Diệp, Sunspace, Sinh Nam Metal.",
       },
       {
         hoi:  "Khách muốn đóng tủ kịch trần, hỏi trần cao bao nhiêu.",
@@ -1407,6 +1471,7 @@ const BAI_HOC = [
           "2,9 m",
           "3,0 m",
         ],
+        giaiThich: "Đã xác nhận trần cao 2,7 m. Nguồn: file Bổ sung, mục 12.",
       },
       {
         hoi:  "Khách hỏi khóa cửa thông minh có bao nhiêu cách mở được công bố.",
@@ -1416,6 +1481,7 @@ const BAI_HOC = [
           "4",
           "6",
         ],
+        giaiThich: "Năm cách: mã số, thẻ từ, vân tay, chìa khóa, Face ID.",
       },
     ],
   },
@@ -1462,6 +1528,7 @@ const BAI_HOC = [
           "USGBC",
           "VGBC",
         ],
+        giaiThich: "EDGE do IFC (Tổ chức Tài chính Quốc tế) cấp. Nguồn: Thông tin dự án, mục 4.",
       },
       {
         hoi:  "Khách đọc tiếng Anh hỏi EDGE viết tắt của gì.",
@@ -1471,6 +1538,7 @@ const BAI_HOC = [
           "Efficient Design for Greater Excellence",
           "Environmental Design for Greater Efficiencies",
         ],
+        giaiThich: "Nguồn: Thông tin dự án, mục 4 (Tiêu chuẩn xanh EDGE).",
       },
       {
         hoi:  "Khách hỏi việc nào KHÔNG thuộc trọng tâm của EDGE.",
@@ -1480,6 +1548,7 @@ const BAI_HOC = [
           "Giảm tiêu thụ nước",
           "Tối ưu vật liệu",
         ],
+        giaiThich: "EDGE tập trung vào năng lượng, nước và vật liệu, không gồm xử lý rác.",
       },
       {
         hoi:  "Khách hỏi vật liệu nào KHÔNG nằm trong 4 nhóm “xanh từ lõi”.",
@@ -1489,6 +1558,7 @@ const BAI_HOC = [
           "Gạch không nung",
           "Sơn nội ngoại thất",
         ],
+        giaiThich: "Bốn nhóm là gỗ MDF, gạch không nung, kính hộp Low-E, sơn.",
       },
       {
         hoi:  "Khách hỏi kính Low-E cách nhiệt đến mức nào.",
@@ -1498,6 +1568,7 @@ const BAI_HOC = [
           "Trên 80%",
           "Trên 95%",
         ],
+        giaiThich: "Đã xác nhận trên 90%. Nguồn: file Bổ sung, mục 9.",
       },
     ],
   },
@@ -1542,6 +1613,7 @@ const BAI_HOC = [
           "25 × 14 m",
           "25 × 12 m",
         ],
+        giaiThich: "Nguồn: Thông tin dự án, mục 5.1 (Bể bơi bốn mùa).",
       },
       {
         hoi:  "Khách hỏi diện tích bể bơi.",
@@ -1551,6 +1623,7 @@ const BAI_HOC = [
           "450 m²",
           "520 m²",
         ],
+        giaiThich: "Bể 30 × 14 m, diện tích công bố 412 m². Nguồn: mục 5.1.",
       },
       {
         hoi:  "Khách có con nhỏ hỏi độ sâu khu trẻ em.",
@@ -1560,6 +1633,7 @@ const BAI_HOC = [
           "0,6 m",
           "0,8 m",
         ],
+        giaiThich: "Khu trẻ em sâu 0,45 m, khu người lớn 1,2 m.",
       },
       {
         hoi:  "Khách hỏi cầu cảnh quan nối Lavish với tòa kế cận.",
@@ -1569,6 +1643,7 @@ const BAI_HOC = [
           "Cầu Rhythm",
           "Cầu Harmonia",
         ],
+        giaiThich: "Cầu Sunset nối Lavish với tòa kế cận. Nguồn: Thông tin dự án, mục 5.2.",
       },
       {
         hoi:  "Khách hỏi tên dòng suối trong công viên.",
@@ -1578,6 +1653,7 @@ const BAI_HOC = [
           "Rhythm",
           "Lala",
         ],
+        giaiThich: "Suối Harmonia; Lumis là cầu, Rhythm là chòi nghỉ.",
       },
       {
         hoi:  "Khách muốn con tự học ngoài căn hộ. Khu nào?",
@@ -1587,6 +1663,7 @@ const BAI_HOC = [
           "Recreation Room",
           "Kid Cafe",
         ],
+        giaiThich: "Learning Zone là khu đọc sách, tự học. Nguồn: Thông tin dự án, mục 5.1.",
       },
       {
         hoi:  "Khách hỏi tiện ích nào sau đây nằm TRONG NHÀ.",
@@ -1596,6 +1673,7 @@ const BAI_HOC = [
           "Chòi nghỉ Rhythm",
           "Sân Pickle ball",
         ],
+        giaiThich: "Gaming Zone ở trong nhà; ba mục còn lại nằm ngoài trời.",
       },
     ],
   },
@@ -1640,6 +1718,7 @@ const BAI_HOC = [
           "78,6 m²",
           "79,3 m²",
         ],
+        giaiThich: "SM3.08, 09 hướng Nam, thông thủy 76,2 m².",
       },
       {
         hoi:  "Khách cần 3PN lô gia hướng Nam, thực dùng dưới 100 m². Mã nào?",
@@ -1649,6 +1728,7 @@ const BAI_HOC = [
           "SM3.01",
           "SM2.07",
         ],
+        giaiThich: "SM3.07 là 3PN 98,6 m², lô gia hướng Nam.",
       },
       {
         hoi:  "Gia đình cần 3PN, hai lô gia cùng hướng Bắc, không lấy sân vườn. Mã nào?",
@@ -1658,6 +1738,7 @@ const BAI_HOC = [
           "SM3.01",
           "SM2.06",
         ],
+        giaiThich: "SM2.05 là 3PN, lô gia chính và phụ đều hướng Bắc.",
       },
       {
         hoi:  "Khách cần sân vườn và đúng 3 phòng ngủ. Mã nào?",
@@ -1667,6 +1748,7 @@ const BAI_HOC = [
           "SM2.01",
           "SM2.04",
         ],
+        giaiThich: "SM2.08 là 3PN sân vườn, 124,7 m².",
       },
       {
         hoi:  "Khách 4PN muốn lô gia chính Đông, phụ Bắc. Mã nào?",
@@ -1676,6 +1758,7 @@ const BAI_HOC = [
           "SM2.02",
           "SM2.04",
         ],
+        giaiThich: "SM2.03: lô gia chính Đông, phụ Bắc.",
       },
       {
         hoi:  "Khách muốn nắng sớm và có sân vườn, chỉ cần 2PN. Mã nào?",
@@ -1685,6 +1768,7 @@ const BAI_HOC = [
           "SM2.08",
           "SM2.09",
         ],
+        giaiThich: "SM3.05 là 2PN sân vườn, lô gia hướng Đông.",
       },
     ],
   },
@@ -1707,6 +1791,7 @@ const CAU_QUAN_LY = [
       "Hòa Bình",
       "CT TNHH CCU",
     ],
+    giaiThich: "SM2.07 là 4PN sân vườn, lô gia chính Nam, phụ Đông.",
   },
   {
     chuDe: "khung",
@@ -1717,6 +1802,7 @@ const CAU_QUAN_LY = [
       "3 hầm, 1 chỗ",
       "3 hầm, 2 chỗ",
     ],
+    giaiThich: "3PN hướng Bắc cả hai lô gia là SM2.05, master 17,6 m².",
   },
 
   // ----- Chủ đề: Hai tòa Lavish và Seren -----
@@ -1729,6 +1815,7 @@ const CAU_QUAN_LY = [
       "3",
       "0",
     ],
+    giaiThich: "Ba phòng ngủ Dual-key: 18,0 / 13,0 / 11,1 m².",
   },
   {
     chuDe: "hai-toa",
@@ -1739,6 +1826,7 @@ const CAU_QUAN_LY = [
       "1,6",
       "2,0",
     ],
+    giaiThich: "79,3 trừ 78,6 bằng 0,7 m².",
   },
 
   // ----- Chủ đề: Đọc diện tích -----
@@ -1751,6 +1839,7 @@ const CAU_QUAN_LY = [
       "16,9 m²",
       "21,1 m²",
     ],
+    giaiThich: "Lô gia căn 1PN là 4,25 m².",
   },
   {
     chuDe: "dien-tich",
@@ -1761,6 +1850,7 @@ const CAU_QUAN_LY = [
       "147,1 m²",
       "143,8 m²",
     ],
+    giaiThich: "SM3.02 rộng 76,3 m² hướng Bắc. SM3.08 rộng 76,2 m² hướng Nam.",
   },
 
   // ----- Chủ đề: Mặt bằng Lavish -----
@@ -1773,6 +1863,7 @@ const CAU_QUAN_LY = [
       "SM2.06",
       "SM2.03",
     ],
+    giaiThich: "SM3.04 là 3PN 111 m², master 21,2 m². Loại 98,6 m² chỉ 18,5 m².",
   },
   {
     chuDe: "mb-lavish",
@@ -1783,6 +1874,7 @@ const CAU_QUAN_LY = [
       "18,0 m²",
       "16,2 m²",
     ],
+    giaiThich: "2PN hướng Đông là SM3.05 (sân vườn), 88,4 m².",
   },
   {
     chuDe: "mb-lavish",
@@ -1793,6 +1885,7 @@ const CAU_QUAN_LY = [
       "11,5 m²",
       "12,3 m²",
     ],
+    giaiThich: "Chỉ SM2.04 có cả hai lô gia hướng Đông, rộng 129,4 m².",
   },
   {
     chuDe: "mb-lavish",
@@ -1803,6 +1896,7 @@ const CAU_QUAN_LY = [
       "1,3 m²",
       "1,5 m²",
     ],
+    giaiThich: "Bản thô có cửa chính, cửa sổ, cửa lô gia; không có cửa phòng và cửa WC.",
   },
 
   // ----- Chủ đề: Mặt bằng Seren -----
@@ -1815,6 +1909,7 @@ const CAU_QUAN_LY = [
       "4,7 m²",
       "5,4 m²",
     ],
+    giaiThich: "Trần lô gia bản thô được sơn bả. Nguồn: Thông tin dự án, mục 8B.",
   },
   {
     chuDe: "mb-seren",
@@ -1825,6 +1920,7 @@ const CAU_QUAN_LY = [
       "SM3.05",
       "SM3.03",
     ],
+    giaiThich: "Trần bếp và vệ sinh dùng tấm thạch cao chống ẩm.",
   },
   {
     chuDe: "mb-seren",
@@ -1835,6 +1931,7 @@ const CAU_QUAN_LY = [
       "SM3.10",
       "SM3.05",
     ],
+    giaiThich: "Thiết bị vệ sinh: Grohe, Toto, Axent & Innoci. Nguồn: mục 8A.",
   },
 
   // ----- Chủ đề: Hướng lô gia -----
@@ -1847,6 +1944,7 @@ const CAU_QUAN_LY = [
       "76,2 m²",
       "98,6 m²",
     ],
+    giaiThich: "Mặt bàn bếp: Vicostone hoặc hàng nhập khẩu tương đương.",
   },
   {
     chuDe: "huong",
@@ -1857,6 +1955,7 @@ const CAU_QUAN_LY = [
       "124,5 m²",
       "145,2 m²",
     ],
+    giaiThich: "Bình nóng lạnh: Ariston, Ferroli. Nguồn: Thông tin dự án, mục 8A.",
   },
 
   // ----- Chủ đề: Bàn giao hoàn thiện -----
@@ -1869,6 +1968,7 @@ const CAU_QUAN_LY = [
       "Nhôm chống ẩm",
       "Nhôm chống cháy",
     ],
+    giaiThich: "Đèn: Fawookidi, Duhal, AC. Nguồn: Thông tin dự án, mục 8A.",
   },
   {
     chuDe: "hoan-thien",
@@ -1879,6 +1979,7 @@ const CAU_QUAN_LY = [
       "American Standard",
       "Cotto",
     ],
+    giaiThich: "Chuông hình: Panasonic, Comax, Aiphone. Nguồn: Thông tin dự án, mục 8A.",
   },
   {
     chuDe: "hoan-thien",
@@ -1889,6 +1990,7 @@ const CAU_QUAN_LY = [
       "Caesarstone",
       "Changyih",
     ],
+    giaiThich: "Seren có 4 thang cư dân và 1 thang hàng có cửa chống cháy.",
   },
 
   // ----- Chủ đề: Bàn giao thô và so sánh -----
@@ -1901,6 +2003,7 @@ const CAU_QUAN_LY = [
       "Cửa sổ",
       "Cửa ra lô gia",
     ],
+    giaiThich: "Cửa 1,5 cánh, chống cháy 60 phút. Nguồn: Thông tin dự án, mục 6.1.",
   },
   {
     chuDe: "tho",
@@ -1911,6 +2014,7 @@ const CAU_QUAN_LY = [
       "Trát, chưa sơn",
       "Thạch cao chống ẩm",
     ],
+    giaiThich: "Nguồn: Thông tin dự án, mục 1.",
   },
 
   // ----- Chủ đề: Hệ thống kỹ thuật -----
@@ -1923,6 +2027,7 @@ const CAU_QUAN_LY = [
       "Fawookidi",
       "Formica",
     ],
+    giaiThich: "2 hầm theo tờ gập; khoảng 1 ô tô/căn theo file Bổ sung, mục 13.",
   },
   {
     chuDe: "he-thong",
@@ -1933,6 +2038,7 @@ const CAU_QUAN_LY = [
       "Rạng Đông",
       "Panasonic",
     ],
+    giaiThich: "Kính hộp Low-E được nêu cả cách âm và cách nhiệt.",
   },
   {
     chuDe: "he-thong",
@@ -1943,6 +2049,7 @@ const CAU_QUAN_LY = [
       "Dahua",
       "Kocom",
     ],
+    giaiThich: "Chòi nghỉ Rhythm. Nguồn: Thông tin dự án, mục 5.2.",
   },
 
   // ----- Chủ đề: Vật liệu xanh và EDGE -----
@@ -1955,6 +2062,7 @@ const CAU_QUAN_LY = [
       "Gạch granite",
       "Thạch cao chống ẩm",
     ],
+    giaiThich: "129,4 trừ 111,0 bằng 18,4 m².",
   },
 
   // ----- Chủ đề: Tiện ích và cảnh quan -----
@@ -1967,6 +2075,7 @@ const CAU_QUAN_LY = [
       "Lumis",
       "Oasis",
     ],
+    giaiThich: "156,4 m² là 4PN Lavish, thông thủy 146,3 m².",
   },
 
   // ----- Chủ đề: Tình huống thực tế -----
@@ -1979,6 +2088,7 @@ const CAU_QUAN_LY = [
       "SM2.11",
       "SM3.02",
     ],
+    giaiThich: "SM3.05 rộng 88,4 m², lớn hơn 2PN Lavish lớn nhất (79,3 m²).",
   },
   {
     chuDe: "tinh-huong",
@@ -1989,6 +2099,7 @@ const CAU_QUAN_LY = [
       "3PN sân vườn Lavish",
       "3PN Lavish",
     ],
+    giaiThich: "Lô gia 4PN sân vườn: 15,3 + 5,4 = 20,7 m², lớn hơn 18 m² của 2PN sân vườn.",
   },
 ];
 
@@ -2259,7 +2370,7 @@ const CON_THIEU = [
    ==================================================================== */
 
 /* ---------- B1. LƯU TIẾN ĐỘ (trên trình duyệt của người học) ---------- */
-const KHOA_LUU = "gs-kt7";
+const KHOA_LUU = "gs-kt8";
 let diem = { bai: {}, thi: 0 };
 
 try {
@@ -2369,6 +2480,7 @@ function theCauHoi(c, i) {
     ketQua = c.daChon === c.dung
       ? `<p><b>Đúng</b></p>`
       : `<p><b>Sai.</b> Đáp án đúng: <b>${c.dung}</b></p>`;
+    if (c.giaiThich) ketQua += `<p class="mut">${c.giaiThich}</p>`;
   }
 
   return `<div class="q"><b>${i + 1}. ${c.hoi}</b>${nut}${ketQua}</div>`;
@@ -2439,7 +2551,7 @@ function manHinhOnThi() {
     </div>
     <div class="q">
       <h2>Quản lý kiểm tra nhân viên</h2>
-      <p>${CAU_QUAN_LY.length} câu theo nhu cầu khách hàng. Đúng, sai và đáp án đúng chỉ hiện sau khi trả lời hết.</p>
+      <p>${CAU_QUAN_LY.length} câu theo nhu cầu khách hàng. Đúng, sai, đáp án và giải thích chỉ hiện sau khi trả lời hết.</p>
       <label for="who">Tên nhân viên</label>
       <input id="who" autocomplete="off">
       <div class="row">
