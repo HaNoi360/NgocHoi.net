@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bộ câu hỏi khai thác nhu cầu khách hàng mua căn hộ, dành cho tư vấn viên bất động sản.">
+  <title>Bộ câu hỏi khai thác nhu cầu khách hàng mua căn hộ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-size: 18px;
+      --content-width: 920px;
+      --ink: #202936;
+      --muted: #667085;
+      --line: #e5e9ef;
+      --accent: #176b57;
+      --accent-soft: #eaf5f1;
+      --paper: #ffffff;
+      --canvas: #f3f5f7;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Be Vietnam Pro", sans-serif;
+      font-size: var(--font-size);
+      line-height: 1.8;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 12px rgba(16,24,40,.05);
+    }
+    .toolbar-inner {
+      max-width: var(--content-width);
+      min-height: 64px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .toolbar-title { font-size: 14px; font-weight: 700; color: var(--ink); }
+    .font-controls { display: flex; align-items: center; gap: 8px; }
+    .font-controls button {
+      border: 1px solid #d0d5dd;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 9px;
+      min-width: 42px;
+      height: 40px;
+      padding: 0 11px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .font-controls button:hover { border-color: var(--accent); color: var(--accent); }
+    .font-controls button:focus-visible, #backToTop:focus-visible { outline: 3px solid #9bd5c4; outline-offset: 2px; }
+    #fontSizeValue {
+      min-width: 54px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      width: min(calc(100% - 32px), var(--content-width));
+      margin: 30px auto 80px;
+      padding: clamp(22px, 5vw, 58px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(16,24,40,.05);
+    }
+    article { overflow-wrap: anywhere; }
+    h1, h2, h3, h4 {
+      line-height: 1.35;
+      color: #172b3a;
+      scroll-margin-top: 90px;
+    }
+    h1 {
+      font-size: 1.85em;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      margin: 0 0 1.2em;
+    }
+    h2 {
+      font-size: 1.42em;
+      font-weight: 800;
+      margin: 2.2em 0 .8em;
+      padding-bottom: .4em;
+      border-bottom: 2px solid var(--line);
+    }
+    h3 { font-size: 1.16em; margin: 1.6em 0 .55em; font-weight: 700; }
+    h4 { font-size: 1.04em; margin: 1.35em 0 .5em; }
+    p, li, td, th { font-size: 1em; }
+    p { margin: .7em 0; }
+    ul, ol { padding-left: 1.5em; }
+    li { padding-left: .15em; margin: .3em 0; }
+    strong { font-weight: 700; }
+    blockquote {
+      margin: 1.5em 0;
+      padding: 1em 1.25em;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      color: #174c40;
+      font-weight: 600;
+    }
+    blockquote p { margin: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2em 0 1.6em;
+      font-size: .92em;
+      display: block;
+      overflow-x: auto;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+      min-width: 120px;
+    }
+    th { background: #f5f8fa; font-weight: 700; }
+    tr:nth-child(even) td { background: #fcfdfe; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+    a { color: var(--accent); }
+    .top-button {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: 52px;
+      height: 52px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 5px 18px rgba(23,107,87,.28);
+      font: inherit;
+      font-size: 24px;
+      cursor: pointer;
+      display: none;
+    }
+    .top-button.visible { display: block; }
+    .top-button:hover { background: #105440; }
+    footer {
+      max-width: var(--content-width);
+      margin: -48px auto 28px;
+      padding: 0 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+    @media (max-width: 600px) {
+      .toolbar-inner { padding: 9px 12px; }
+      .toolbar-title { max-width: 42%; line-height: 1.35; }
+      main { width: min(calc(100% - 18px), var(--content-width)); margin: 12px auto 70px; padding: 20px 17px; border-radius: 12px; }
+      .font-controls { gap: 5px; }
+      .font-controls button { min-width: 38px; height: 38px; padding: 0 8px; }
+      .top-button { right: 14px; bottom: 14px; }
+    }
+    @media print {
+      body { background: #fff; font-size: 12pt; }
+      .toolbar, .top-button, footer { display: none !important; }
+      main { width: 100%; margin: 0; padding: 0; border: 0; box-shadow: none; }
+      h2, h3 { break-after: avoid; }
+      table { display: table; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-title">TÀI LIỆU TƯ VẤN BẤT ĐỘNG SẢN</div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <button type="button" id="decreaseFont" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A−</button>
+        <span id="fontSizeValue" aria-live="polite">18 px</span>
+        <button type="button" id="increaseFont" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A+</button>
+        <button type="button" id="resetFont" aria-label="Đặt lại cỡ chữ" title="Đặt lại cỡ chữ">↺</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article id="content">
+      <h1 id="bộ-câu-hỏi-khai-thác-nhu-cầu-khách-hàng-mua-căn-hộ">BỘ CÂU HỎI KHAI THÁC NHU CẦU KHÁCH HÀNG MUA CĂN HỘ</h1>
+<h2 id="mục-tiêu">Mục tiêu</h2>
+<p>Tư vấn bất động sản theo tư duy giải pháp: bắt đầu từ kết quả khách hàng mong muốn — mua được ngôi nhà phù hợp với hoàn cảnh, nhu cầu, khả năng tài chính và mục tiêu của họ — rồi mới lựa chọn căn hộ và dự án.</p>
+<p>Nguyên tắc cốt lõi:</p>
+<blockquote>
+<p>Đừng bắt đầu từ việc mình có căn hộ nào để bán. Hãy bắt đầu từ việc khách hàng cần một ngôi nhà như thế nào để giải quyết tốt nhất những vấn đề trong cuộc sống của họ.</p>
+</blockquote>
+<p>Bộ câu hỏi này là ngân hàng câu hỏi để tư vấn viên lựa chọn linh hoạt. Không nên hỏi tất cả theo kiểu điều tra; hãy trò chuyện tự nhiên, lắng nghe và đặt câu hỏi đào sâu dựa trên câu trả lời của khách hàng.</p>
+<hr />
+<h1 id="i.-bản-đồ-10-nhóm-thông-tin-cần-khai-thác">I. BẢN ĐỒ 10 NHÓM THÔNG TIN CẦN KHAI THÁC</h1>
+<ol type="1">
+<li><strong>Hoàn cảnh và chân dung khách hàng:</strong> Khách hàng là ai, đang sống như thế nào?</li>
+<li><strong>Mục đích và động cơ mua nhà:</strong> Vì sao họ muốn mua? Vấn đề nào cần giải quyết?</li>
+<li><strong>Nhu cầu của các thành viên gia đình:</strong> Ai sẽ sống trong nhà? Mỗi người cần gì?</li>
+<li><strong>Công việc và địa điểm sinh hoạt:</strong> Đi làm, học tập, di chuyển và sinh hoạt ở đâu?</li>
+<li><strong>Khả năng tài chính:</strong> Tiền hiện có, dòng tiền tương lai, khả năng vay và trả nợ.</li>
+<li><strong>Tiêu chí căn hộ mong muốn:</strong> Diện tích, số phòng ngủ, tầng, hướng, thiết kế, nội thất…</li>
+<li><strong>Tiện ích và môi trường sống:</strong> Những tiện ích nào thực sự cần thiết?</li>
+<li><strong>Khẩu vị đầu tư và kỳ vọng tài sản:</strong> Nếu mua đầu tư, khách hàng kỳ vọng điều gì?</li>
+<li><strong>Tiêu chí lựa chọn và rào cản quyết định:</strong> Điều gì khiến khách hàng chọn hoặc từ chối một dự án?</li>
+<li><strong>Thời điểm mua và quy trình ra quyết định:</strong> Bao giờ mua? Ai quyết định? Còn cần điều kiện gì?</li>
+</ol>
+<hr />
+<h1 id="ii.-ngân-hàng-câu-hỏi-khai-thác-nhu-cầu">II. NGÂN HÀNG CÂU HỎI KHAI THÁC NHU CẦU</h1>
+<h2 id="nhóm-1.-hoàn-cảnh-và-chân-dung-khách-hàng">Nhóm 1. Hoàn cảnh và chân dung khách hàng</h2>
+<p><strong>Mục tiêu:</strong> Hiểu hoàn cảnh hiện tại, bối cảnh sống và tình trạng nhà ở của khách hàng.</p>
+<h3 id="câu-hỏi-cơ-bản">Câu hỏi cơ bản</h3>
+<ol type="1">
+<li>Hiện tại anh/chị đang sinh sống ở khu vực nào?</li>
+<li>Gia đình mình đang ở nhà riêng hay chung cư?</li>
+<li>Nhà hiện tại là nhà sở hữu hay thuê?</li>
+<li>Anh/chị đã từng mua căn hộ chung cư chưa?</li>
+<li>Gia đình mình hiện có bao nhiêu thành viên?</li>
+<li>Hiện tại anh/chị đang sống cùng những ai?</li>
+<li>Anh/chị đã có nhà riêng tại Hà Nội chưa?</li>
+<li>Ngoài căn nhà đang ở, anh/chị còn sở hữu bất động sản nào khác không?</li>
+</ol>
+<h3 id="câu-hỏi-khai-thác-sâu">Câu hỏi khai thác sâu</h3>
+<ul>
+<li>Điều gì khiến anh/chị hài lòng nhất về nơi ở hiện tại?</li>
+<li>Điều gì khiến anh/chị cảm thấy bất tiện nhất?</li>
+<li>Nếu được thay đổi một điều về ngôi nhà hiện tại, anh/chị muốn thay đổi điều gì?</li>
+</ul>
+<p><strong>Ý nghĩa tư vấn:</strong> Những bất tiện hiện tại có thể chính là những vấn đề mà căn hộ mới cần giải quyết.</p>
+<h2 id="nhóm-2.-mục-đích-và-động-cơ-mua-nhà">Nhóm 2. Mục đích và động cơ mua nhà</h2>
+<p><strong>Mục tiêu:</strong> Xác định lý do thực sự khiến khách hàng muốn mua bất động sản.</p>
+<h3 id="câu-hỏi-cơ-bản-1">Câu hỏi cơ bản</h3>
+<ol type="1">
+<li>Anh/chị đang tìm hiểu bất động sản để phục vụ mục đích gì?</li>
+<li>Anh/chị mua để gia đình ở, mua cho con cái, mua cho bố mẹ hay đầu tư?</li>
+<li>Điều gì khiến anh/chị bắt đầu nghĩ đến việc mua nhà vào thời điểm này?</li>
+<li>Đây là nhu cầu đã có từ lâu hay mới phát sinh gần đây?</li>
+<li>Nếu chưa mua nhà trong năm nay, điều gì sẽ xảy ra?</li>
+<li>Anh/chị kỳ vọng căn nhà mới sẽ giúp cuộc sống thay đổi như thế nào?</li>
+</ol>
+<h3 id="câu-hỏi-khai-thác-sâu-1">Câu hỏi khai thác sâu</h3>
+<ul>
+<li>Có vấn đề gì trong cuộc sống hiện tại mà anh/chị muốn giải quyết thông qua việc mua nhà không?</li>
+<li>Nếu tìm được một căn hộ đáp ứng đúng nhu cầu, điều gì sẽ khiến anh/chị cảm thấy quyết định này thực sự đáng giá?</li>
+<li>Trong những lý do khiến anh/chị muốn mua nhà, lý do nào quan trọng nhất?</li>
+<li>Anh/chị muốn giải quyết vấn đề trước mắt hay đang chuẩn bị cho nhu cầu trong 5–10 năm tới?</li>
+</ul>
+<h3 id="định-hướng-tư-vấn-theo-động-cơ">Định hướng tư vấn theo động cơ</h3>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Động cơ</th>
+<th style="text-align: left;">Hướng tư vấn cần tập trung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mua để ở</td>
+<td style="text-align: left;">Công năng, môi trường sống, tiện ích</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mua cho con</td>
+<td style="text-align: left;">Trường học, giao thông, an toàn</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mua cho bố mẹ</td>
+<td style="text-align: left;">Y tế, thang máy, sự thuận tiện</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mua để cho thuê</td>
+<td style="text-align: left;">Khả năng khai thác, đối tượng thuê</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mua tích sản</td>
+<td style="text-align: left;">Pháp lý, giá trị tài sản, tiềm năng</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mua để chuyển đổi nơi ở</td>
+<td style="text-align: left;">Giải quyết những bất tiện của nhà cũ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nhóm-3.-nhu-cầu-của-các-thành-viên-trong-gia-đình">Nhóm 3. Nhu cầu của các thành viên trong gia đình</h2>
+<p><strong>Mục tiêu:</strong> Hiểu nhu cầu của từng người sẽ sinh sống hoặc thường xuyên sử dụng căn hộ. Người mua có thể là một người nhưng người sử dụng nhà thường là cả gia đình.</p>
+<h3 id="a.-vợchồng">A. Vợ/chồng</h3>
+<ol type="1">
+<li>Vợ/chồng anh/chị hiện đang làm việc ở khu vực nào?</li>
+<li>Thời gian di chuyển từ nhà đến cơ quan hiện tại mất bao lâu?</li>
+<li>Công việc có yêu cầu thường xuyên di chuyển không?</li>
+<li>Hai vợ chồng có thường xuyên phải làm việc ngoài giờ không?</li>
+<li>Khi chọn nhà, vợ/chồng anh/chị quan tâm nhất đến yếu tố nào?</li>
+<li>Hai người đã thống nhất về khu vực muốn mua nhà chưa?</li>
+</ol>
+<h3 id="b.-con-cái">B. Con cái</h3>
+<ol type="1">
+<li>Gia đình mình hiện có mấy cháu?</li>
+<li>Các cháu đang học lớp mấy?</li>
+<li>Hiện đang học trường nào?</li>
+<li>Từ nhà đến trường mất bao lâu?</li>
+<li>Anh/chị có dự định cho con tiếp tục học trường hiện tại không?</li>
+<li>Nếu chuyển trường, anh/chị đã có phương án trường học mới chưa?</li>
+<li>Anh/chị ưu tiên trường công lập hay tư thục?</li>
+<li>Có cần trường mầm non hoặc trường học trong bán kính gần nhà không?</li>
+<li>Các cháu có tham gia các hoạt động ngoại khóa, thể thao hay nghệ thuật không?</li>
+<li>Anh/chị mong muốn con có môi trường vui chơi, vận động như thế nào?</li>
+</ol>
+<h3 id="c.-bố-mẹ-và-người-thân">C. Bố mẹ và người thân</h3>
+<ol type="1">
+<li>Anh/chị có bố mẹ lớn tuổi đang sống cùng không?</li>
+<li>Bố mẹ có thường xuyên đến ở cùng gia đình không?</li>
+<li>Bố mẹ có cần không gian riêng không?</li>
+<li>Tình trạng đi lại của bố mẹ có yêu cầu gì đặc biệt không?</li>
+<li>Gia đình có cần gần bệnh viện, phòng khám hay cơ sở y tế không?</li>
+<li>Có cần thiết kế căn hộ hạn chế bậc cao, thuận tiện cho người lớn tuổi không?</li>
+</ol>
+<h3 id="d.-nhu-cầu-sinh-hoạt-chung">D. Nhu cầu sinh hoạt chung</h3>
+<ol type="1">
+<li>Gia đình có thường xuyên ăn uống cùng nhau không?</li>
+<li>Có thường xuyên tiếp khách, họ hàng đến chơi không?</li>
+<li>Có người giúp việc hoặc cần phòng riêng cho người giúp việc không?</li>
+<li>Gia đình có nuôi thú cưng không?</li>
+<li>Có nhu cầu không gian làm việc tại nhà không?</li>
+<li>Có cần khu vực riêng để học tập cho con không?</li>
+</ol>
+<p><strong>Điểm cần ghi nhận:</strong> Không chỉ hỏi gia đình có bao nhiêu người, mà phải hiểu mỗi người cần gì ở ngôi nhà mới.</p>
+<h2 id="nhóm-4.-công-việc-và-địa-điểm-sinh-hoạt">Nhóm 4. Công việc và địa điểm sinh hoạt</h2>
+<p><strong>Mục tiêu:</strong> Đánh giá sự phù hợp về vị trí địa lý, mạng lưới sinh hoạt và khả năng kết nối giao thông.</p>
+<h3 id="câu-hỏi-cơ-bản-2">Câu hỏi cơ bản</h3>
+<ol type="1">
+<li>Công việc hiện tại của anh/chị ở khu vực nào?</li>
+<li>Anh/chị thường đi làm bằng phương tiện gì?</li>
+<li>Mỗi ngày mất khoảng bao nhiêu thời gian di chuyển?</li>
+<li>Có thường xuyên phải đi công tác không?</li>
+<li>Công việc có yêu cầu tiếp xúc khách hàng hoặc di chuyển nhiều địa điểm không?</li>
+<li>Anh/chị có thường xuyên phải đến trung tâm thành phố không?</li>
+<li>Những địa điểm nào anh/chị thường xuyên lui tới?</li>
+<li>Cuối tuần gia đình thường đi đâu?</li>
+<li>Anh/chị có thường xuyên về quê không? Quê ở đâu?</li>
+<li>Có thành viên nào trong gia đình có lịch trình di chuyển khác biệt không?</li>
+</ol>
+<h3 id="câu-hỏi-khai-thác-sâu-2">Câu hỏi khai thác sâu</h3>
+<ul>
+<li>Nếu chuyển nhà đến một khu vực khác, anh/chị có sẵn sàng thay đổi lộ trình đi làm không?</li>
+<li>Thời gian di chuyển tối đa mà anh/chị có thể chấp nhận là bao nhiêu?</li>
+<li>Anh/chị ưu tiên gần nơi làm việc hay gần trường học của con hơn?</li>
+<li>Nếu một vị trí xa trung tâm hơn nhưng có không gian sống tốt hơn, anh/chị có cân nhắc không?</li>
+</ul>
+<p><strong>Ý nghĩa tư vấn:</strong> Một dự án không nhất thiết phải gần trung tâm; điều quan trọng là có phù hợp với mạng lưới sinh hoạt thực tế của gia đình hay không.</p>
+<h2 id="nhóm-5.-khả-năng-tài-chính">Nhóm 5. Khả năng tài chính</h2>
+<p><strong>Mục tiêu:</strong> Xác định giao dịch có khả thi hay không và phương án thanh toán nào phù hợp. Cần khai thác khéo léo, tôn trọng quyền riêng tư của khách hàng.</p>
+<h3 id="a.-nguồn-tiền-hiện-có">A. Nguồn tiền hiện có</h3>
+<ol type="1">
+<li>Anh/chị dự kiến dành khoảng bao nhiêu tiền cho việc mua nhà?</li>
+<li>Đây là nguồn tiền nhàn rỗi hay cần thanh khoản từ tài sản khác?</li>
+<li>Anh/chị có cần bán bất động sản hiện tại để mua căn hộ mới không?</li>
+<li>Có khoản tiền nào dự kiến nhận được trong thời gian tới không?</li>
+<li>Anh/chị có cần giữ lại một khoản dự phòng sau khi mua nhà không?</li>
+</ol>
+<h3 id="b.-dòng-tiền-tương-lai">B. Dòng tiền tương lai</h3>
+<ol type="1">
+<li>Trong thời gian tới, anh/chị có nguồn thu nhập hoặc khoản tiền lớn nào dự kiến nhận được không?</li>
+<li>Thu nhập của gia đình chủ yếu đến từ lương, kinh doanh hay đầu tư?</li>
+<li>Thu nhập có ổn định và đều đặn hàng tháng không?</li>
+<li>Anh/chị có những khoản chi cố định lớn nào cần duy trì không?</li>
+</ol>
+<h3 id="c.-khả-năng-vay-vốn">C. Khả năng vay vốn</h3>
+<ol type="1">
+<li>Anh/chị có dự định sử dụng vốn vay ngân hàng không?</li>
+<li>Nếu vay, anh/chị muốn vay khoảng bao nhiêu?</li>
+<li>Anh/chị có khoản vay nào đang phải trả hàng tháng không?</li>
+<li>Mức trả nợ hàng tháng nào khiến anh/chị cảm thấy thoải mái?</li>
+<li>Anh/chị muốn thời gian vay ngắn hay dài?</li>
+<li>Anh/chị có dự định tất toán trước hạn khi có nguồn tiền không?</li>
+</ol>
+<h3 id="d.-phương-thức-thanh-toán">D. Phương thức thanh toán</h3>
+<ol type="1">
+<li>Anh/chị muốn thanh toán theo tiến độ thông thường hay ưu tiên phương án thanh toán nhanh?</li>
+<li>Anh/chị có cần phương án hỗ trợ lãi suất không?</li>
+<li>Anh/chị muốn nhận nhà vào thời điểm nào?</li>
+<li>Có mốc thời gian nào cần đặc biệt lưu ý khi bố trí dòng tiền không?</li>
+</ol>
+<h3 id="e.-ngân-sách-thực-tế">E. Ngân sách thực tế</h3>
+<ol type="1">
+<li>Tổng ngân sách tối đa anh/chị có thể cân đối là bao nhiêu?</li>
+<li>Mức giá nào anh/chị cảm thấy hợp lý nhất?</li>
+<li>Nếu căn hộ thực sự đáp ứng tốt nhu cầu, anh/chị có thể cân nhắc tăng ngân sách không?</li>
+<li>Mức tăng ngân sách tối đa có thể chấp nhận là bao nhiêu?</li>
+</ol>
+<h3 id="ba-con-số-cần-phân-biệt">Ba con số cần phân biệt</h3>
+<ul>
+<li><strong>Ngân sách mong muốn:</strong> Mức khách hàng muốn chi.</li>
+<li><strong>Ngân sách có thể chi trả:</strong> Mức có thể thanh toán theo nguồn lực thực tế.</li>
+<li><strong>Ngân sách tối đa có thể huy động:</strong> Mức cao nhất có thể thu xếp, kể cả vay hoặc chuyển đổi tài sản.</li>
+</ul>
+<p>Ba con số này có thể rất khác nhau. Không nên chỉ căn cứ vào ngân sách tối đa để đề xuất căn hộ.</p>
+<h2 id="nhóm-6.-tiêu-chí-lựa-chọn-căn-hộ">Nhóm 6. Tiêu chí lựa chọn căn hộ</h2>
+<p><strong>Mục tiêu:</strong> Chuyển mong muốn chung chung thành thông số cụ thể để chọn đúng căn.</p>
+<table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tiêu chí</th>
+<th style="text-align: left;">Câu hỏi cần hỏi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Loại hình</td>
+<td style="text-align: left;">Anh/chị muốn căn hộ mấy phòng ngủ?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Diện tích</td>
+<td style="text-align: left;">Diện tích mong muốn khoảng bao nhiêu?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Công năng</td>
+<td style="text-align: left;">Có cần phòng làm việc, phòng đa năng không?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tầng</td>
+<td style="text-align: left;">Anh/chị thích tầng thấp, trung bình hay cao?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hướng</td>
+<td style="text-align: left;">Có quan tâm hướng cửa và ban công không?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">View</td>
+<td style="text-align: left;">Anh/chị thích nhìn ra hồ, công viên, nội khu hay thành phố?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ánh sáng</td>
+<td style="text-align: left;">Có yêu cầu về ánh sáng tự nhiên không?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Thông gió</td>
+<td style="text-align: left;">Có cần căn hộ thông thoáng, đối lưu không khí không?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bếp</td>
+<td style="text-align: left;">Thích bếp mở hay bếp kín?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nội thất</td>
+<td style="text-align: left;">Muốn nhận nhà hoàn thiện hay tự thiết kế?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Không gian riêng</td>
+<td style="text-align: left;">Có cần phòng ngủ master hoặc phòng riêng cho từng thành viên không?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Đỗ xe</td>
+<td style="text-align: left;">Gia đình có bao nhiêu ô tô, xe máy?</td>
+</tr>
+</tbody>
+</table>
+<h3 id="câu-hỏi-khai-thác-sâu-3">Câu hỏi khai thác sâu</h3>
+<ul>
+<li>Nếu phải lựa chọn giữa diện tích rộng và vị trí thuận tiện, anh/chị ưu tiên yếu tố nào?</li>
+<li>Nếu cùng ngân sách, anh/chị chọn căn tầng cao có view đẹp hay căn tầng trung bình có công năng tốt hơn?</li>
+<li>Có đặc điểm nào của căn hộ mà anh/chị nhất định không chấp nhận?</li>
+<li>Có tiêu chí nào chỉ là mong muốn, không nhất thiết phải có?</li>
+</ul>
+<h3 id="phân-loại-mức-độ-ưu-tiên">Phân loại mức độ ưu tiên</h3>
+<ul>
+<li><strong>Bắt buộc phải có:</strong> Không đáp ứng thì loại căn hộ.</li>
+<li><strong>Rất mong muốn có:</strong> Có ảnh hưởng lớn đến lựa chọn.</li>
+<li><strong>Có thì tốt:</strong> Là điểm cộng, không quyết định.</li>
+<li><strong>Không cần thiết:</strong> Không cần đưa vào tiêu chí lựa chọn.</li>
+</ul>
+<h2 id="nhóm-7.-tiện-ích-và-môi-trường-sống">Nhóm 7. Tiện ích và môi trường sống</h2>
+<p><strong>Mục tiêu:</strong> Tìm hiểu khách hàng thực sự sử dụng tiện ích nào, thay vì chỉ giới thiệu danh sách tiện ích của dự án.</p>
+<h3 id="a.-sức-khỏe-và-thể-thao">A. Sức khỏe và thể thao</h3>
+<ol type="1">
+<li>Gia đình có thường xuyên tập thể dục không?</li>
+<li>Có nhu cầu bể bơi, phòng gym, đường đi bộ không?</li>
+<li>Có người lớn tuổi cần không gian vận động nhẹ nhàng không?</li>
+<li>Có trẻ nhỏ cần khu vui chơi an toàn không?</li>
+</ol>
+<h3 id="b.-giáo-dục-và-chăm-sóc-trẻ">B. Giáo dục và chăm sóc trẻ</h3>
+<ol type="1">
+<li>Có cần trường mầm non trong khuôn viên hoặc gần dự án không?</li>
+<li>Có cần khu vui chơi trong nhà không?</li>
+<li>Có cần không gian học tập, sinh hoạt cộng đồng cho trẻ không?</li>
+</ol>
+<h3 id="c.-sinh-hoạt-gia-đình">C. Sinh hoạt gia đình</h3>
+<ol type="1">
+<li>Anh/chị có thường xuyên sử dụng siêu thị, cửa hàng tiện lợi không?</li>
+<li>Có cần nhà hàng, quán cà phê, dịch vụ chăm sóc sức khỏe không?</li>
+<li>Gia đình có thường xuyên tổ chức các hoạt động ngoài trời không?</li>
+</ol>
+<h3 id="d.-môi-trường-sống">D. Môi trường sống</h3>
+<ol type="1">
+<li>Anh/chị thích khu dân cư đông vui hay yên tĩnh?</li>
+<li>Có quan tâm đến mật độ cư dân không?</li>
+<li>Có yêu cầu về cây xanh, mặt nước và không gian mở không?</li>
+<li>Anh/chị quan tâm như thế nào đến an ninh, an toàn và hệ thống quản lý vận hành?</li>
+</ol>
+<h3 id="câu-hỏi-ưu-tiên">Câu hỏi ưu tiên</h3>
+<p><strong>Nếu có thể lựa chọn ba tiện ích quan trọng nhất đối với gia đình, anh/chị sẽ chọn những tiện ích nào? Vì sao?</strong></p>
+<p>Câu hỏi này giúp xác định tiện ích nào thực sự có giá trị với từng khách hàng.</p>
+<h2 id="nhóm-8.-khẩu-vị-đầu-tư-và-kỳ-vọng-tài-sản">Nhóm 8. Khẩu vị đầu tư và kỳ vọng tài sản</h2>
+<p><strong>Áp dụng với khách mua đầu tư hoặc mua tài sản tích lũy.</strong></p>
+<h3 id="a.-mục-tiêu-đầu-tư">A. Mục tiêu đầu tư</h3>
+<ol type="1">
+<li>Anh/chị mua bất động sản để giữ tiền, tăng giá hay tạo dòng tiền?</li>
+<li>Anh/chị ưu tiên đầu tư ngắn hạn hay dài hạn?</li>
+<li>Có dự định cho thuê ngay sau khi nhận nhà không?</li>
+<li>Có dự định chuyển nhượng khi đạt mức lợi nhuận kỳ vọng không?</li>
+</ol>
+<h3 id="b.-kinh-nghiệm-đầu-tư">B. Kinh nghiệm đầu tư</h3>
+<ol type="1">
+<li>Anh/chị đã từng đầu tư căn hộ chung cư chưa?</li>
+<li>Những bất động sản anh/chị từng đầu tư thuộc phân khúc nào?</li>
+<li>Anh/chị đã từng đầu tư ở khu vực này chưa?</li>
+<li>Điều gì khiến anh/chị hài lòng hoặc chưa hài lòng với những khoản đầu tư trước đây?</li>
+</ol>
+<h3 id="c.-kỳ-vọng-lợi-nhuận-và-rủi-ro">C. Kỳ vọng lợi nhuận và rủi ro</h3>
+<ol type="1">
+<li>Anh/chị kỳ vọng mức lợi nhuận như thế nào?</li>
+<li>Có quan tâm đến tỷ suất cho thuê không?</li>
+<li>Anh/chị có chấp nhận tài sản chưa tạo dòng tiền ngay không?</li>
+<li>Thời gian dự kiến nắm giữ tài sản là bao lâu?</li>
+<li>Mức độ rủi ro nào anh/chị có thể chấp nhận?</li>
+</ol>
+<h3 id="d.-tiêu-chí-lựa-chọn-tài-sản">D. Tiêu chí lựa chọn tài sản</h3>
+<ol type="1">
+<li>Anh/chị quan tâm đến pháp lý như thế nào?</li>
+<li>Có ưu tiên chủ đầu tư có thương hiệu không?</li>
+<li>Có quan tâm đến chất lượng bàn giao và quản lý vận hành không?</li>
+<li>Anh/chị đánh giá tiềm năng khu vực dựa trên những yếu tố nào?</li>
+<li>Có quan tâm đến hạ tầng giao thông, quy hoạch và sự phát triển của khu vực không?</li>
+</ol>
+<p><strong>Điểm mấu chốt:</strong> Khách đầu tư không nhất thiết mua căn hộ đẹp nhất. Họ cần tài sản phù hợp nhất với mục tiêu đầu tư, dòng tiền và mức độ rủi ro có thể chấp nhận.</p>
+<h2 id="nhóm-9.-tiêu-chí-lựa-chọn-và-rào-cản-quyết-định">Nhóm 9. Tiêu chí lựa chọn và rào cản quyết định</h2>
+<p><strong>Mục tiêu:</strong> Chuyển từ khai thác nhu cầu sang tư vấn, giải đáp và tháo gỡ những băn khoăn thực sự.</p>
+<h3 id="câu-hỏi-cơ-bản-3">Câu hỏi cơ bản</h3>
+<ol type="1">
+<li>Anh/chị đã tìm hiểu những dự án nào rồi?</li>
+<li>Đã trực tiếp đi xem những dự án nào?</li>
+<li>Dự án nào đang khiến anh/chị quan tâm nhất?</li>
+<li>Anh/chị thích điều gì ở những dự án đó?</li>
+<li>Có điều gì khiến anh/chị chưa quyết định?</li>
+<li>Khi lựa chọn dự án, anh/chị ưu tiên chủ đầu tư, vị trí, giá bán hay chất lượng sống?</li>
+<li>Anh/chị có đang so sánh dự án này với dự án nào khác không?</li>
+<li>Điều gì khiến anh/chị cảm thấy chưa yên tâm khi mua căn hộ?</li>
+<li>Có thông tin nào anh/chị muốn được kiểm chứng trước khi quyết định?</li>
+<li>Nếu dự án đáp ứng được các tiêu chí quan trọng nhất, điều gì còn có thể khiến anh/chị chưa mua?</li>
+</ol>
+<h3 id="câu-hỏi-đào-sâu">Câu hỏi đào sâu</h3>
+<ul>
+<li>Anh/chị có thể chia sẻ cụ thể hơn về điều khiến mình băn khoăn không?</li>
+<li>Điều đó ảnh hưởng đến quyết định của anh/chị như thế nào?</li>
+<li>Nếu giải quyết được vấn đề đó thì anh/chị có sẵn sàng cân nhắc dự án không?</li>
+<li>Anh/chị cần thêm thông tin gì để có thể tự tin đưa ra quyết định?</li>
+</ul>
+<h3 id="nguyên-tắc-xử-lý-băn-khoăn">Nguyên tắc xử lý băn khoăn</h3>
+<p>Không vội phản bác khi khách hàng nêu điểm chưa hài lòng. Hãy tìm hiểu nguyên nhân thực sự trước.</p>
+<p><strong>Ví dụ: Khách nói “Anh thấy khu vực này hơi xa”.</strong></p>
+<p>Không nên lập tức đáp: “Thực ra giao thông bây giờ thuận tiện lắm anh ạ.”</p>
+<p>Nên hỏi:</p>
+<ol type="1">
+<li>Anh đang thường xuyên di chuyển đến những khu vực nào?</li>
+<li>Thời gian di chuyển tối đa anh có thể chấp nhận là bao lâu?</li>
+<li>Nếu thời gian di chuyển đáp ứng được nhu cầu, anh có còn băn khoăn về vị trí không?</li>
+</ol>
+<p>Sau đó mới chứng minh mức độ phù hợp bằng lộ trình thực tế, thời gian di chuyển có kiểm chứng và thông tin hạ tầng đáng tin cậy.</p>
+<h2 id="nhóm-10.-thời-điểm-mua-và-quy-trình-ra-quyết-định">Nhóm 10. Thời điểm mua và quy trình ra quyết định</h2>
+<p><strong>Mục tiêu:</strong> Xác định khả năng chuyển đổi nhu cầu thành giao dịch thực tế.</p>
+<h3 id="câu-hỏi-cơ-bản-4">Câu hỏi cơ bản</h3>
+<ol type="1">
+<li>Anh/chị dự kiến mua nhà vào thời điểm nào?</li>
+<li>Có cần chuyển vào ở ngay không?</li>
+<li>Có mốc thời gian nào bắt buộc phải có nhà mới không?</li>
+<li>Hiện tại anh/chị đang trong giai đoạn tìm hiểu hay đã sẵn sàng mua?</li>
+<li>Anh/chị đã thống nhất với vợ/chồng hoặc gia đình về việc mua nhà chưa?</li>
+<li>Ai sẽ cùng tham gia quyết định lựa chọn căn hộ?</li>
+<li>Có cần người thân cùng đi xem nhà không?</li>
+<li>Anh/chị cần thêm những thông tin gì trước khi quyết định?</li>
+<li>Nếu tìm được căn hộ phù hợp, anh/chị có thể tiến hành giao dịch trong khoảng thời gian nào?</li>
+<li>Có điều kiện nào cần hoàn tất trước khi xuống tiền không?</li>
+</ol>
+<h3 id="câu-hỏi-kết-thúc">Câu hỏi kết thúc</h3>
+<p><strong>“Giả sử chúng ta tìm được một căn hộ đáp ứng đầy đủ những tiêu chí quan trọng nhất của gia đình, anh/chị mong muốn bước tiếp theo sẽ là gì?”</strong></p>
+<hr />
+<h1 id="iii.-chuyển-câu-trả-lời-thành-giải-pháp-tư-vấn">III. CHUYỂN CÂU TRẢ LỜI THÀNH GIẢI PHÁP TƯ VẤN</h1>
+<p>Thu thập thông tin chưa đủ. Người tư vấn phải chuyển thông tin thành giải pháp cụ thể và có căn cứ.</p>
+<table style="width:97%;">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nhu cầu/vấn đề của khách</th>
+<th style="text-align: left;">Giải pháp cần tìm</th>
+<th style="text-align: left;">Điểm có thể tư vấn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Vợ chồng đi làm ở hai khu vực</td>
+<td style="text-align: left;">Vị trí có kết nối phù hợp</td>
+<td style="text-align: left;">Giao thông, thời gian di chuyển</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Con nhỏ cần môi trường vui chơi</td>
+<td style="text-align: left;">Không gian xanh, tiện ích trẻ em</td>
+<td style="text-align: left;">Cảnh quan, tiện ích</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bố mẹ lớn tuổi</td>
+<td style="text-align: left;">Thuận tiện di chuyển, y tế</td>
+<td style="text-align: left;">Thang máy, dịch vụ, kết nối</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Muốn có không gian riêng</td>
+<td style="text-align: left;">Công năng căn hộ hợp lý</td>
+<td style="text-align: left;">Thiết kế, diện tích</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Muốn bảo toàn tài sản</td>
+<td style="text-align: left;">Tài sản có cơ sở pháp lý rõ ràng</td>
+<td style="text-align: left;">Pháp lý</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Muốn khai thác cho thuê</td>
+<td style="text-align: left;">Sản phẩm phù hợp người thuê</td>
+<td style="text-align: left;">Vị trí, công năng, giá thuê</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Có dòng tiền nhưng muốn giữ vốn</td>
+<td style="text-align: left;">Phương án thanh toán phù hợp</td>
+<td style="text-align: left;">Chính sách tài chính</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lo ngại giao thông</td>
+<td style="text-align: left;">Lộ trình thực tế phù hợp</td>
+<td style="text-align: left;">Hạ tầng và kết nối</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nguyên-tắc-đối-chiếu-với-dự-án">Nguyên tắc đối chiếu với dự án</h3>
+<p>Với mỗi nhu cầu, hãy tự trả lời:</p>
+<ol type="1">
+<li>Dự án có thực sự đáp ứng nhu cầu này không?</li>
+<li>Bằng chứng cụ thể là gì?</li>
+<li>Thông tin nào đã được xác minh, thông tin nào mới là dự kiến?</li>
+<li>Có hạn chế hoặc đánh đổi nào khách hàng cần biết không?</li>
+<li>Có dự án hoặc căn hộ khác phù hợp hơn không?</li>
+</ol>
+<p>Không cố gắng biến mọi lợi thế của dự án thành lợi ích đối với mọi khách hàng. Chỉ trình bày những điểm có liên quan trực tiếp đến nhu cầu của họ.</p>
+<hr />
+<h1 id="iv.-bảng-đánh-giá-mức-độ-phù-hợp-khách-hàng-căn-hộ">IV. BẢNG ĐÁNH GIÁ MỨC ĐỘ PHÙ HỢP KHÁCH HÀNG – CĂN HỘ</h1>
+<p>Có thể chấm từng tiêu chí từ 0 đến 5, sau đó nhân với trọng số để có điểm tham khảo trên thang 100.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tiêu chí</th>
+<th style="text-align: right;">Trọng số</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mục đích mua nhà</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nhu cầu gia đình</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vị trí và giao thông</td>
+<td style="text-align: right;">15%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Khả năng tài chính</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Diện tích và công năng</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tiện ích và môi trường sống</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tiêu chí đầu tư (nếu có)</td>
+<td style="text-align: right;">5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Thời điểm và khả năng quyết định</td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Tổng</strong></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Công thức:</p>
+<p><strong>Điểm tổng = Tổng (điểm từng tiêu chí / 5 × trọng số).</strong></p>
+<h3 id="thang-điểm-tham-khảo">Thang điểm tham khảo</h3>
+<ul>
+<li><strong>80–100:</strong> Mức độ phù hợp cao, tiếp tục kiểm chứng các điều kiện quan trọng.</li>
+<li><strong>60–79:</strong> Có tiềm năng phù hợp, cần làm rõ các điểm còn thiếu.</li>
+<li><strong>Dưới 60:</strong> Cần xem xét giải pháp hoặc sản phẩm khác.</li>
+</ul>
+<p><strong>Lưu ý quan trọng:</strong> Đây là công cụ hỗ trợ tư duy, không phải xác suất khách mua. Khả năng tài chính và các tiêu chí bắt buộc phải đáp ứng cần được xem như điều kiện tiên quyết. Căn hộ có điểm tổng cao nhưng vượt khả năng tài chính hoặc không đáp ứng nhu cầu thiết yếu vẫn không phải lựa chọn phù hợp.</p>
+<hr />
+<h1 id="v.-nghệ-thuật-đặt-câu-hỏi-4-cấp-độ">V. NGHỆ THUẬT ĐẶT CÂU HỎI: 4 CẤP ĐỘ</h1>
+<p>Không nên sử dụng toàn bộ ngân hàng câu hỏi như một bảng khảo sát rồi lần lượt hỏi khách hàng. Hãy trò chuyện tự nhiên, lắng nghe và hỏi tiếp dựa trên câu trả lời.</p>
+<h2 id="cấp-độ-1-câu-hỏi-mở-khám-phá-vấn-đề">Cấp độ 1 – Câu hỏi mở: Khám phá vấn đề</h2>
+<p>Ví dụ: “Điều gì khiến anh/chị bắt đầu tìm hiểu việc mua nhà vào thời điểm này?”</p>
+<p>Mục đích: Để khách hàng tự kể về hoàn cảnh và động cơ.</p>
+<h2 id="cấp-độ-2-câu-hỏi-đào-sâu-tìm-hiểu-nguyên-nhân">Cấp độ 2 – Câu hỏi đào sâu: Tìm hiểu nguyên nhân</h2>
+<p>Ví dụ: “Anh/chị có thể chia sẻ cụ thể hơn về những bất tiện hiện tại không?”</p>
+<p>Mục đích: Tìm ra lý do đằng sau câu trả lời ban đầu.</p>
+<h2 id="cấp-độ-3-câu-hỏi-lượng-hóa-biến-nhu-cầu-thành-tiêu-chí">Cấp độ 3 – Câu hỏi lượng hóa: Biến nhu cầu thành tiêu chí</h2>
+<p>Ví dụ: “Anh/chị muốn thời gian di chuyển đến cơ quan tối đa khoảng bao nhiêu phút?”</p>
+<p>Mục đích: Chuyển mong muốn thành thông số có thể đối chiếu.</p>
+<h2 id="cấp-độ-4-câu-hỏi-xác-nhận-kiểm-tra-mức-độ-phù-hợp">Cấp độ 4 – Câu hỏi xác nhận: Kiểm tra mức độ phù hợp</h2>
+<p>Ví dụ: “Như vậy, nếu căn hộ đáp ứng được ngân sách, công năng và thời gian di chuyển, đây sẽ là lựa chọn anh/chị có thể cân nhắc nghiêm túc, đúng không ạ?”</p>
+<p>Mục đích: Xác nhận rằng mình đã hiểu đúng nhu cầu và tiêu chí của khách hàng.</p>
+<h3 id="ví-dụ-tình-huống-khách-hàng-nói-anh-muốn-mua-căn-hộ-cho-con">Ví dụ tình huống: Khách hàng nói “Anh muốn mua căn hộ cho con”</h3>
+<p>Không vội giới thiệu căn hộ hai phòng ngủ. Hãy hỏi tiếp:</p>
+<ol type="1">
+<li>Cháu hiện đang học hay đã đi làm?</li>
+<li>Cháu đang học tập hoặc làm việc ở đâu?</li>
+<li>Anh dự định mua để cháu ở trong vài năm hay lâu dài?</li>
+<li>Cháu có cần ở cùng bạn bè hoặc người thân không?</li>
+<li>Anh muốn căn hộ thuận tiện cho việc học tập, sinh hoạt hay cả hai?</li>
+<li>Sau này nếu cháu không ở nữa, anh có muốn giữ lại để cho thuê không?</li>
+</ol>
+<p>Một vài câu hỏi đúng có thể giúp phát hiện nhu cầu thực sự khác xa suy nghĩ ban đầu.</p>
+<hr />
+<h1 id="vi.-quy-trình-tư-vấn-6-bước">VI. QUY TRÌNH TƯ VẤN 6 BƯỚC</h1>
+<ol type="1">
+<li><strong>Khám phá hoàn cảnh:</strong> Hiểu khách hàng, gia đình, công việc và nơi ở hiện tại.</li>
+<li><strong>Xác định vấn đề:</strong> Vì sao họ muốn mua nhà? Điều gì cần được giải quyết?</li>
+<li><strong>Xác định điều kiện:</strong> Ngân sách, thời gian, diện tích, vị trí và những yêu cầu bắt buộc.</li>
+<li><strong>Xây dựng tiêu chí lựa chọn:</strong> Xếp thứ tự ưu tiên và phân biệt điều bắt buộc với điều mong muốn.</li>
+<li><strong>Đối chiếu sản phẩm:</strong> Chọn căn hộ, phân tích điểm phù hợp và chỉ ra cả những điểm chưa phù hợp.</li>
+<li><strong>Tháo gỡ rào cản và hỗ trợ quyết định:</strong> Cung cấp thông tin kiểm chứng, phương án tài chính và hỗ trợ khách hàng đưa ra quyết định.</li>
+</ol>
+<hr />
+<h1 id="vii.-ba-khái-niệm-cần-phân-biệt">VII. BA KHÁI NIỆM CẦN PHÂN BIỆT</h1>
+<ul>
+<li><strong>Nhu cầu:</strong> Khách hàng muốn điều gì?</li>
+<li><strong>Mong muốn:</strong> Khách hàng thích điều gì?</li>
+<li><strong>Động cơ:</strong> Tại sao khách hàng cần điều đó?</li>
+</ul>
+<p>Ví dụ:</p>
+<ul>
+<li>Nhu cầu: Muốn mua căn hộ 2 phòng ngủ.</li>
+<li>Mong muốn: Căn hộ có ban công rộng, view đẹp.</li>
+<li>Động cơ: Muốn cả gia đình có không gian sống thoải mái, con cái có môi trường phát triển tốt.</li>
+</ul>
+<p>Người bán hàng thông thường có thể dừng ở nhu cầu và mong muốn. Người tư vấn giỏi phải tìm được động cơ.</p>
+<p>Khi hiểu động cơ, tư vấn viên mới biết nên giới thiệu lợi thế nào của dự án, lợi thế nào không cần thiết phải nói, và giải pháp nào thực sự có giá trị với khách hàng.</p>
+<hr />
+<h1 id="viii.-nguyên-tắc-làm-nghề">VIII. NGUYÊN TẮC LÀM NGHỀ</h1>
+<blockquote>
+<p>Đừng cố tìm khách hàng phù hợp với căn hộ mình đang bán. Hãy tìm căn hộ phù hợp nhất với cuộc sống, khả năng tài chính và mục tiêu của khách hàng.</p>
+</blockquote>
+<p>Một người tư vấn bất động sản chuyên nghiệp không chỉ giới thiệu sản phẩm. Họ giúp khách hàng:</p>
+<ul>
+<li>Hiểu rõ nhu cầu của chính mình.</li>
+<li>Nhìn thấy những tiêu chí quan trọng mà trước đó có thể chưa nghĩ tới.</li>
+<li>Đánh giá đúng khả năng tài chính và các phương án thanh toán.</li>
+<li>So sánh các lựa chọn trên cùng một hệ tiêu chí.</li>
+<li>Nhận diện rủi ro, hạn chế và những đánh đổi.</li>
+<li>Đưa ra quyết định phù hợp với hoàn cảnh thực tế.</li>
+</ul>
+<p><strong>Kết quả cuối cùng không phải là giới thiệu được một căn hộ, mà là giúp khách hàng lựa chọn được ngôi nhà phù hợp.</strong></p>
+
+    </article>
+  </main>
+
+  <button type="button" id="backToTop" class="top-button" aria-label="Về đầu trang" title="Về đầu trang">↑</button>
+
+  <footer>© Tài liệu tham khảo dành cho hoạt động tư vấn khách hàng mua căn hộ.</footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const value = document.getElementById('fontSizeValue');
+      const min = 12;
+      const max = 36;
+      const step = 2;
+      let size = 18;
+
+      function applySize() {
+        root.style.setProperty('--font-size', size + 'px');
+        value.textContent = size + ' px';
+      }
+
+      document.getElementById('decreaseFont').addEventListener('click', () => {
+        size = Math.max(min, size - step);
+        applySize();
+      });
+      document.getElementById('increaseFont').addEventListener('click', () => {
+        size = Math.min(max, size + step);
+        applySize();
+      });
+      document.getElementById('resetFont').addEventListener('click', () => {
+        size = 18;
+        applySize();
+      });
+
+      const topButton = document.getElementById('backToTop');
+      function toggleTopButton() {
+        topButton.classList.toggle('visible', window.scrollY > 400);
+      }
+      window.addEventListener('scroll', toggleTopButton, { passive: true });
+      topButton.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      toggleTopButton();
+      applySize();
+    })();
+  </script>
+</body>
+</html>
