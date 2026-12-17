@@ -1,233 +1,2588 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kỹ thuật Greenera Southmark</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Chương trình tự học kỹ thuật dự án căn hộ Greenera Southmark trên điện thoại. Có bài học theo chủ đề, tra cứu diện tích từng mã căn, trắc nghiệm, bài thi tổng hướng lô gia và danh sách thông tin còn thiếu.">
+<meta name="claude:search" content="Chương trình tự học kỹ thuật dự án căn hộ Greenera Southmark trên điện thoại. Có bài học theo chủ đề, tra cứu diện tích và hướng lô gia từng mã căn, trắc nghiệm tình huống khách hàng và bài quản lý kiểm tra nhân viên.">
+
+<!--
+  HƯỚNG DẪN SỬA TAY
+  1. Mở file bằng trình soạn thảo chữ (Notepad++, VS Code).
+  2. Sửa nội dung trong PHẦN A. Không cần đụng PHẦN B (chạy chương trình).
+  3. Chỉ sửa chữ nằm trong dấu " ". Giữ nguyên dấu phẩy, ngoặc.
+     Muốn có dấu ngoặc kép trong câu thì dùng “ ” hoặc viết \"
+  4. Thêm câu hỏi: chép cả khối { ... }, dán ngay dưới, rồi sửa chữ.
+     "dung" là đáp án đúng, "sai" gồm 3 đáp án nhiễu. Thứ tự được trộn tự động.
+     Để không lộ đáp án: 4 đáp án cùng một kiểu, ngắn, dài gần bằng nhau;
+     không để một mã hay con số của đáp án đúng lặp lại ở nhiều đáp án nhiễu.
+  5. Lưu file, mở bằng trình duyệt để kiểm tra. Nếu lỗi, trang sẽ báo số dòng.
+-->
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+
 <style>
-/* Layout: một cột kiểu app, thanh điều hướng đáy, tấm mặt cắt diện tích */
-:root{--bg:#f3f6f4;--card:#fff;--fg:#12261f;--mut:#566b63;--line:#d5e0da;--acc:#0e6b52;--onacc:#fff;--soft:#e2efe8;--warn:#8a5300;--warnbg:#fdf0d5;--bad:#a3312a;--badbg:#fbe5e2;--c1:#0e6b52;--c2:#3f9275;--c3:#7ab69c;--c4:#b98a2e;--c5:#d9b56a;--c6:#9aaba4;--f:"Be Vietnam Pro",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1713;--card:#15231d;--fg:#e6f0eb;--mut:#9db2a9;--line:#294137;--acc:#5cc7a2;--onacc:#062018;--soft:#1c342a;--warn:#f0c06a;--warnbg:#38290c;--bad:#ff9d94;--badbg:#3d1c19;--c1:#5cc7a2;--c2:#3f9c7d;--c3:#2f6f59;--c4:#d9a94a;--c5:#8d7130;--c6:#5d716a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d1713;--card:#15231d;--fg:#e6f0eb;--mut:#9db2a9;--line:#294137;--acc:#5cc7a2;--onacc:#062018;--soft:#1c342a;--warn:#f0c06a;--warnbg:#38290c;--bad:#ff9d94;--badbg:#3d1c19;--c1:#5cc7a2;--c2:#3f9c7d;--c3:#2f6f59;--c4:#d9a94a;--c5:#8d7130;--c6:#5d716a;color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:15px/1.65 var(--f)}
-.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px calc(96px + env(safe-area-inset-bottom,0px))}
-h1{font-size:25px;line-height:1.25;font-weight:800;margin:0 0 6px;text-wrap:balance}
-h2{font-size:20px;line-height:1.3;margin:0 0 10px;text-wrap:balance}
-h3{font-size:16px;margin:22px 0 8px}
-p{margin:8px 0}ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
-.mut{color:var(--mut);font-size:13px}
-button,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--c4);outline-offset:2px}
-.btn{background:var(--acc);color:var(--onacc);border:0;border-radius:10px;padding:12px 16px;font-weight:600;min-height:46px}
-.btn.alt{background:var(--soft);color:var(--fg)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1 1 130px}
-.mod{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
-.mod b{display:block;font-weight:600;line-height:1.4}.mod>span:nth-child(2){flex:1;min-width:0}
-.num{flex:0 0 34px;height:34px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:700}
-.num.ok{background:var(--acc);color:var(--onacc)}
-.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc)}
-.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-tr:last-child td{border-bottom:0}th{background:var(--soft);font-weight:600}
-.note{border-radius:10px;padding:10px 12px;margin:12px 0;background:var(--soft);font-size:14px}
-.note.w{background:var(--warnbg);color:var(--warn)}
-.say{display:grid;gap:8px;margin:10px 0}
-.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
-input{display:block;width:100%;margin-top:6px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
-.opt.p{background:var(--soft);border:2px solid var(--acc)}
-.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-top:8px;min-height:46px}
-.opt.r{background:var(--soft);border:2px solid var(--acc);font-weight:600}
-.opt.x{background:var(--badbg);border:2px solid var(--bad);color:var(--bad)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 4px;font-size:13px;font-weight:600;line-height:1.3}
-.chip small{display:block;font-weight:400;font-size:11px}
-.chip[aria-pressed="true"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
-.big{font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
-.duo{display:flex;gap:24px;flex-wrap:wrap;margin:10px 0}
-.stack{display:flex;height:26px;border-radius:8px;overflow:hidden;gap:2px;margin:10px 0}
-.key{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:5px 0;font-size:14px;font-variant-numeric:tabular-nums}
-.key i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:8px}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));display:flex;justify-content:center;z-index:11}
-nav button{flex:1;max-width:160px;background:none;border:0;border-radius:8px;padding:10px 2px;font-size:13px;font-weight:600;color:var(--mut)}
-nav button[aria-current="true"]{background:var(--soft);color:var(--fg)}
+/* ===== MÀU SẮC (sáng) ===== */
+:root {
+  --bg: #f3f6f4;
+  --card: #fff;
+  --fg: #12261f;
+  --mut: #566b63;
+  --line: #d5e0da;
+  --acc: #0e6b52;
+  --onacc: #fff;
+  --soft: #e2efe8;
+  --warn: #8a5300;
+  --warnbg: #fdf0d5;
+  --bad: #a3312a;
+  --badbg: #fbe5e2;
+  --c1: #0e6b52;
+  --c2: #3f9275;
+  --c3: #7ab69c;
+  --c4: #b98a2e;
+  --c5: #d9b56a;
+  --c6: #9aaba4;
+  --f: "Be Vietnam Pro",system-ui,sans-serif;
+}
+
+/* ===== MÀU SẮC (tối) ===== */
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1713;
+    --card: #15231d;
+    --fg: #e6f0eb;
+    --mut: #9db2a9;
+    --line: #294137;
+    --acc: #5cc7a2;
+    --onacc: #062018;
+    --soft: #1c342a;
+    --warn: #f0c06a;
+    --warnbg: #38290c;
+    --bad: #ff9d94;
+    --badbg: #3d1c19;
+    --c1: #5cc7a2;
+    --c2: #3f9c7d;
+    --c3: #2f6f59;
+    --c4: #d9a94a;
+    --c5: #8d7130;
+    --c6: #5d716a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1713;
+  --card: #15231d;
+  --fg: #e6f0eb;
+  --mut: #9db2a9;
+  --line: #294137;
+  --acc: #5cc7a2;
+  --onacc: #062018;
+  --soft: #1c342a;
+  --warn: #f0c06a;
+  --warnbg: #38290c;
+  --bad: #ff9d94;
+  --badbg: #3d1c19;
+  --c1: #5cc7a2;
+  --c2: #3f9c7d;
+  --c3: #2f6f59;
+  --c4: #d9a94a;
+  --c5: #8d7130;
+  --c6: #5d716a;
+  color-scheme: dark;
+}
+
+/* ===== CHỮ VÀ BỐ CỤC ===== */
+* {
+  box-sizing: border-box;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.65 var(--f);
+}
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-left: max(16px,env(safe-area-inset-left,0px));
+  padding-right: max(16px,env(safe-area-inset-right,0px));
+  padding-block: 20px calc(96px + env(safe-area-inset-bottom,0px));
+}
+h1 {
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 800;
+  margin: 0 0 6px;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+h3 {
+  font-size: 16px;
+  margin: 22px 0 8px;
+}
+p {
+  margin: 8px 0;
+}
+ul {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+li {
+  margin: 4px 0;
+}
+.mut {
+  color: var(--mut);
+  font-size: 13px;
+}
+
+/* ===== NÚT BẤM ===== */
+button,select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--c4);
+  outline-offset: 2px;
+}
+.btn {
+  background: var(--acc);
+  color: var(--onacc);
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: 600;
+  min-height: 46px;
+}
+.btn.alt {
+  background: var(--soft);
+  color: var(--fg);
+}
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.row>* {
+  flex: 1 1 130px;
+}
+
+/* ===== DANH SÁCH BÀI ===== */
+.mod {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 8px;
+}
+.mod b {
+  display: block;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.mod>span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.num {
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.num.ok {
+  background: var(--acc);
+  color: var(--onacc);
+}
+.bar {
+  height: 8px;
+  background: var(--soft);
+  border-radius: 9px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+}
+
+/* ===== BẢNG VÀ GHI CHÚ ===== */
+.tbl {
+  overflow-x: auto;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+th,td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+th {
+  background: var(--soft);
+  font-weight: 600;
+}
+.note {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 12px 0;
+  background: var(--soft);
+  font-size: 14px;
+}
+.note.w {
+  background: var(--warnbg);
+  color: var(--warn);
+}
+.say {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+/* ===== CÂU HỎI ===== */
+.q {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+}
+input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+.opt.p {
+  background: var(--soft);
+  border: 2px solid var(--acc);
+}
+.opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+  margin-top: 8px;
+  min-height: 46px;
+}
+.opt.r {
+  background: var(--soft);
+  border: 2px solid var(--acc);
+  font-weight: 600;
+}
+.opt.x {
+  background: var(--badbg);
+  border: 2px solid var(--bad);
+  color: var(--bad);
+}
+
+/* ===== TRA CĂN ===== */
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.chip small {
+  display: block;
+  font-weight: 400;
+  font-size: 11px;
+}
+.chip[aria-pressed="true"] {
+  background: var(--acc);
+  color: var(--onacc);
+  border-color: var(--acc);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 6px;
+  margin: 12px 0;
+}
+.big {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.duo {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.stack {
+  display: flex;
+  height: 26px;
+  border-radius: 8px;
+  overflow: hidden;
+  gap: 2px;
+  margin: 10px 0;
+}
+.key {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 5px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.key i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+/* ===== THANH ĐIỀU HƯỚNG ===== */
+nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  padding: 6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
+  display: flex;
+  justify-content: center;
+  z-index: 11;
+}
+nav button {
+  flex: 1;
+  max-width: 160px;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mut);
+}
+nav button[aria-current="true"] {
+  background: var(--soft);
+  color: var(--fg);
+}
 </style>
+
 <main class="wrap" id="app"></main>
 <nav aria-label="Mục chính" id="nav"></nav>
-<script>
-const T=(h,r)=>`<div class="tbl"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
-const L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-const W=x=>`<div class="note w"><b>Cần xác nhận.</b> ${x}</div>`;
-const N=x=>`<div class="note">${x}</div>`;
-const H=x=>`<h3>${x}</h3>`;
-/* q: [câu hỏi, đáp án đúng, sai, sai, sai, chủ đề (câu của quản lý)] */
-const M=[
-{t:"Khung dự án",s:"Quy mô, đơn vị thực hiện, mốc bàn giao",b:
-T(["Hạng mục","Thông số"],[["Vị trí","486 Ngọc Hồi, Thanh Trì, Hà Nội"],["Tổng diện tích","24.282 m²"],["Mật độ xây dựng","33,1%"],["Công trình","3 tòa căn hộ: SM1 Ivy, SM2 Lavish, SM3 Seren; có khối NOXH và trường mẫu giáo"],["Số tầng","25 – 30"],["Quy mô","830 căn"],["Sản phẩm","Căn hộ cao cấp, sân vườn, Duplex, Shophouse"],["Tầng hầm","2 hầm"],["Chỗ để ô tô","Khoảng 1 ô tô/căn"],["Pháp lý","Sở hữu lâu dài"],["Bàn giao","Dự kiến quý 4/2027"]])+
-H("Ai làm gì")+T(["Vai trò","Đơn vị"],[["Chủ đầu tư","CTCP Tổng Bách Hóa"],["Phát triển dự án; thiết kế cơ điện","Tân Hoàng Minh Group"],["Tư vấn chiến lược, bán hàng","Ramond Holdings"],["Kiến trúc cảnh quan","Stellar Corp."],["Kết cấu","CT TNHH CCU"],["Tổng thầu xây dựng","Delta Group"]])+
-W("Tòa Ivy (SM1) chưa có số liệu chi tiết. Con số khoảng 230 căn chỉ là phép trừ 830 − 324 − 276, không phải số công bố."),
-q:[]},
-{t:"Hai tòa Lavish và Seren",s:"Tầng, căn, thang máy, không gian chung",b:
-T(["","Lavish SM2","Seren SM3"],[["Số tầng","30","25"],["Số căn","324","276"],["Tầng điển hình","3 – 28","3 – 25"],["Căn mỗi sàn","12","12"],["Diện tích","78 – 290 m²","47 – 111 m² (thông thủy)"],["Loại căn","2PN, 3PN, 4PN, Dual Key, sân vườn, Duplex","1PN, 2PN, 2PN sân vườn, 3PN"],["Thang máy","8 thang (1,5 căn/thang)","4 thang cư dân + 1 thang hàng"]])+
-H("Cách nhớ")+L(["Lavish là tòa căn lớn: từ 2PN đến 4PN và Duplex.","Seren là tòa căn vừa và nhỏ: từ 1PN đến 3PN.","Seren: 23 tầng điển hình × 12 căn = đúng 276 căn.","Lavish: 26 tầng điển hình × 12 căn = 312 căn."])+
-H("Chi tiết hoàn thiện khu chung")+L(["Lavish: mặt tiền lam nhôm phong cách Modern Luxury; cửa căn hộ 1,5 cánh, chống cháy 60 phút.","Seren: thang hàng có cửa chống cháy; 2 hầm thông; sảnh chính có Rabean Café; sảnh đón khách tông gỗ ấm."]),
-q:[]},
-{t:"Đọc diện tích",s:"Tim tường, thông thủy, tỷ lệ sử dụng",b:
-H("Hai con số của mỗi căn")+L(["<b>Tim tường</b>: đo từ tim tường bao và tường ngăn giữa các căn, nên có cả một phần bề dày tường.","<b>Thông thủy</b>: phần sử dụng được bên trong căn. Đây là con số khách thực sự ở."])+
-N("Công thức: tỷ lệ sử dụng = thông thủy ÷ tim tường. Ví dụ 2PN Seren: 76,3 ÷ 82,7 = 92,3%.")+
-H("Cách nói với khách")+L(["Luôn đọc đủ cặp số và nói rõ số nào là số nào.","Khi so với dự án khác, so cùng một loại diện tích.","Số chính thức là số ghi trong hợp đồng."])+
-H("Tổng phòng nhỏ hơn thông thủy")+`<p>Cộng các phòng, WC và lô gia được liệt kê thường vẫn thiếu so với thông thủy. Phần chênh là diện tích khác không được kê tên trong bảng. Mục <b>Tra căn</b> tính sẵn phần này.</p>`,
-q:[]},
-{t:"Mặt bằng Lavish",s:"12 vị trí SM2.01 – SM2.12",b:
-T(["Mã","Loại","Tim tường","Thông thủy"],[["01","3PN Dual-key","133,2","124,5"],["02","4PN sân vườn","155,3","145,2"],["03","4PN","156,4","146,3"],["04","3PN","138,5","129,4"],["05","3PN","138,5","129,4"],["06","4PN","156,4","146,3"],["07","4PN sân vườn","155,3","145,2"],["08","3PN sân vườn","132,7","124,7"],["09","2PN","85,0","78,6"],["10","2PN","85,8","79,3"],["11","2PN","85,8","79,3"],["12","2PN","85,0","78,6"]])+
-H("Cách nhớ")+L(["Bốn căn 2PN liền số: 09 – 12.","Cặp đối xứng số liệu: 02 và 07 (4PN sân vườn), 03 và 06 (4PN), 04 và 05 (3PN).","Hai căn chỉ có một: 01 (Dual-key) và 08 (3PN sân vườn)."])+
-N("Căn 2PN SM2.09 và SM2.12: thông thủy chốt là <b>78,6 m²</b>. Chú thích màu trên tờ gập in 78,4, không dùng số này.")+
-N("Căn Duplex chưa có mặt bằng. Không tự đoán diện tích hay bố cục."),
-q:[]},
-{t:"Mặt bằng Seren",s:"12 vị trí SM3.01 – SM3.12",b:
-T(["Mã","Loại","Tim tường","Thông thủy"],[["01","3PN","119,0","111,0"],["02","2PN","82,7","76,3"],["03","2PN","82,7","76,3"],["04","3PN","119,0","111,0"],["05","2PN sân vườn","95,1","88,4"],["06","1PN","51,4","47,0"],["07","3PN","106,5","98,6"],["08","2PN","82,5","76,2"],["09","2PN","82,5","76,2"],["10","3PN","106,5","98,6"],["11","1PN","51,4","47,0"],["12","2PN sân vườn","95,1","88,4"]])+
-H("Cách nhớ")+L(["1PN: 06 và 11.","2PN sân vườn: 05 và 12.","3PN lớn 111 m²: 01, 04. 3PN nhỏ 98,6 m²: 07, 10.","2PN thường: 02, 03 (76,3) và 08, 09 (76,2)."]),
-q:[]},
-{t:"Hướng lô gia",s:"Hướng của từng trục ở hai tòa",b:
-N("Đây là hướng <b>lô gia</b>. Tài liệu không nêu hướng cửa chính, đừng suy ra.")+
-H("Lavish SM2")+T(["Trục","Loại","Lô gia chính","Lô gia phụ"],[["01","3PN Dual-key","Tây","Nam"],["02","4PN sân vườn","Tây","Bắc"],["03","4PN","Đông","Bắc"],["04","3PN","Đông","Đông"],["05","3PN","Bắc","Bắc"],["06","4PN","Bắc","Đông"],["07","4PN sân vườn","Nam","Đông"],["08","3PN sân vườn","Nam","Không có"],["09 – 12","2PN","Tây Nam","Tây Nam"]])+
-H("Seren SM3")+T(["Trục","Loại","Hướng","Số lô gia"],[["01, 04","3PN","Bắc","1"],["02, 03","2PN","Bắc","2"],["05","2PN sân vườn","Đông","1"],["06","1PN","Đông","1"],["07","3PN","Nam","1"],["08, 09","2PN","Nam","2"],["10","3PN","Nam","1"],["11","1PN","Tây","1"],["12","2PN sân vườn","Tây","1"]])+
-H("Cách nhớ")+L(["Lavish: cả bốn căn 2PN đều hướng Tây Nam.","Seren đi theo cụm trục: 01–04 Bắc, 05–06 Đông, 07–10 Nam, 11–12 Tây."]),
-q:[]},
-{t:"Bàn giao hoàn thiện",s:"Vật liệu liền tường và căn sân vườn, hai tòa",b:
-N("Tiêu chuẩn bàn giao của <b>Seren giống Lavish</b>, đã xác nhận.")+
-H("Sàn, tường, trần")+T(["Khu vực","Sàn","Tường","Trần"],[["Khách, ngủ","Gỗ công nghiệp + len","Sơn nước","Thạch cao sơn bả"],["Bếp","Granite chống trơn","Sơn nước","Thạch cao chống ẩm"],["WC","Granite chống trơn","Gạch granite","Thạch cao chống ẩm"],["Lô gia","Porcelain chống trơn","Sơn nước","Sơn bả"]])+
-L(["Sàn gỗ: Wilson, Newsky, Hansol. Gạch: Changyih, Taicera, Viglacera.","Sơn: Valspar, Nippon, Jotun. Trần, khung: Vĩnh Tường, Boral/Knauf/Zinca Pro."])+
-H("Bếp")+T(["Hạng mục","Chi tiết"],[["Tủ bếp","Gỗ công nghiệp: An Cường, Formica, Minh Long"],["Mặt bàn","Đá nhân tạo hoặc granite: Vicostone hoặc nhập khẩu tương đương"],["Bếp từ, hút mùi","Hafele, Electrolux, Fagor, Brandt"],["Chậu, vòi","Hafele, Teka, Grohe"],["Phụ kiện","Hafele, Cariny, Blum"]])+
-H("Vệ sinh và nội thất")+L(["Sứ, sen vòi: Grohe, Toto, Axent & Innoci.","Vách tắm đứng kính cường lực; tủ lavabo gỗ chống ẩm và gương.","Nước nóng cục bộ từng WC, bình Ariston hoặc Ferroli.","Tủ quần áo ở phòng ngủ chính. Tài liệu không liệt kê tủ cho phòng ngủ khác, cũng không có giường, sofa, bàn ăn."])+
-W("Danh mục là “hoặc tương đương”, có thể đổi quy cách và thương hiệu. Không hứa đúng một hãng."),
-q:[]},
-{t:"Bàn giao thô và so sánh",s:"Có gì, không có gì",b:
-T(["Hạng mục","Hoàn thiện","Thô"],[["Sàn trong nhà","Gỗ, gạch","Bê tông đã cán phẳng"],["Sàn WC, lô gia","Gạch","Chống thấm, cán nền"],["Tường trong","Sơn, gạch","Chỉ trát mặt trong tường bao; tường ngăn và WC không trát"],["Trần trong","Thạch cao","Bê tông, không trát"],["Lô gia","Hoàn thiện","Tường trát bả sơn, trần sơn bả"],["Cửa chính + khóa thông minh","Có","Có"],["Cửa sổ, cửa lô gia Low-E","Có","Có"],["Cửa phòng, cửa WC","Có","Không"],["Bếp, thiết bị vệ sinh, nội thất","Có","Không"],["Điều hòa","Âm trần 2 chiều","Không"],["Ống cấp thoát nước","Có","Có"],["Điện, mạng","Theo thiết kế","Đầu chờ đến tủ điện chính"],["Video doorphone","Có","Có"],["Đầu báo cháy, chữa cháy","Có","Có"],["Lan can kính, louver","Có","Có"]])+
-N("Câu nhớ: bản thô vẫn có <b>cửa chính, cửa kính, PCCC, ống nước, chuông hình, lan can</b>. Phần ruột căn nhà khách tự làm."),
-q:[]},
-{t:"Hệ thống kỹ thuật",s:"Cửa, khóa, điện, nước, lạnh, PCCC",b:
-T(["Hệ thống","Thông số","Hãng nêu trong tài liệu"],[["Cửa chính","Gỗ công nghiệp chống cháy","An Cường, Formica, Minh Long"],["Khóa","Mã số, thẻ từ, vân tay, chìa, Face ID; kết nối điện thoại","Bosch, Hafele, Kaadas"],["Cửa sổ, lô gia","Khung nhôm, kính hộp Low-E","Eurowindow, BM Window, Ngọc Diệp, Sunspace, Sinh Nam Metal"],["Cấp nước","Ống PPR","Tiền Phong, Đệ Nhất, Bình Minh"],["Thoát nước","Ống uPVC","Tiền Phong, Đệ Nhất, Bình Minh"],["Cáp điện","Theo thiết kế","LS Vina, Cadivi, Taisin"],["Ổ cắm, công tắc","Điện, điện thoại, internet, TV","Schneider, Hager, Legrand, Panasonic"],["Đèn","Chiếu sáng","Fawookidi, Duhal, AC"],["Chuông hình","Gọi xuống tầng 1, có màn hình","Panasonic, Comax, Aiphone"],["Điều hòa","Âm trần 2 chiều","Mitsubishi Heavy, Toshiba, LG, Samsung"],["PCCC","Báo và chữa cháy tại khách, ngủ, bếp","Notifier, Honeywell, Hochiki"],["Lan can lô gia","Kính cường lực","Việt Nhật, Hải Long, Hồng Phúc"],["Louver","Kim loại sơn tĩnh điện hoặc epoxy","Theo thiết kế"],["Trần","Cao 2,7 m","–"],["Đỗ xe","Khoảng 1 ô tô/căn","–"]])+
-H("Chưa có trong tài liệu")+L(["Chiều cao tầng.","Công suất điện mỗi căn, máy phát dự phòng.","Công suất điều hòa, số lượng dàn lạnh.","Xử lý nước, cấp gas, thu rác."])+`<p>Khách hỏi các mục này: ghi lại và hỏi chủ đầu tư, không trả lời theo suy đoán.</p>`,
-q:[]},
-{t:"Vật liệu xanh và EDGE",s:"Chứng chỉ, 4 nhóm vật liệu, cách nói đúng",b:
-`<p><b>EDGE</b> là tiêu chuẩn công trình xanh của IFC, nhắm vào tiết kiệm năng lượng, giảm tiêu thụ nước và tối ưu vật liệu. Dự án <b>đã có chứng chỉ EDGE</b>. Tài liệu dự án nêu cấp độ 1.</p>`+
-T(["Cấp (theo IFC)","Yêu cầu"],[["1. EDGE Certified","Tiết kiệm tối thiểu 20% năng lượng, nước và carbon hàm chứa trong vật liệu"],["2. EDGE Advanced","Đạt cấp 1 và tiết kiệm từ 40% năng lượng"],["3. Zero Carbon","Cấp 2 và bù đủ 100% bằng năng lượng tái tạo hoặc tín chỉ carbon"]])+
-`<p class="mut">Bảng cấp độ lấy từ <a href="https://edgebuildings.com/wp-content/uploads/2026/08/IFC0127-2026-Brochures-European-Brochure-English-R11-HIGH-RES.pdf" target="_blank" rel="noopener">brochure EDGE của IFC</a>, không nằm trong tài liệu dự án.</p>`+
-H("Bốn nhóm vật liệu")+T(["Vật liệu","Lợi ích được nêu"],[["Gỗ công nghiệp MDF","Bền, ít phải thay; phát thải formaldehyde thấp"],["Gạch không nung","Tiết kiệm tài nguyên, sản xuất sạch, cách nhiệt"],["Kính hộp Low-E","Cách âm, cách nhiệt, giảm tia hồng ngoại và tử ngoại"],["Sơn nội ngoại thất","Bền màu, kháng UV, cách nhiệt, đỡ chi phí bảo dưỡng"]])+
-N("Kính hộp Low-E: cách nhiệt <b>trên 90%</b>.")+
-N("EDGE có chứng chỉ sơ bộ (giai đoạn thiết kế) và chứng chỉ chính thức (sau khi kiểm tra công trình). Khách hỏi kỹ thì xin bản chứng chỉ để trả lời đúng loại và cấp."),
-q:[]},
-{t:"Tiện ích và cảnh quan",s:"Trong nhà, ngoài trời, kích thước bể bơi",b:
-H("Bể bơi bốn mùa")+T(["Thông số","Giá trị"],[["Kích thước","30 × 14 m"],["Diện tích","412 m²"],["Độ sâu người lớn","1,2 m"],["Độ sâu trẻ em","0,45 m"]])+
-H("Trong nhà")+`<p>Gym, tổ hợp Aerobic & Yoga, Kid Cafe, Gaming Zone, sinh hoạt cộng đồng, khu thư giãn, khu đọc sách.</p>`+
-H("Ngoài trời")+L(["<b>Cảnh quan:</b> quảng trường, đài phun nước, suối Harmonia, cầu Lumis, cầu Sunset, artwork.","<b>Thể thao:</b> gym ngoài trời, sân pickleball, bóng rổ, không gian đa năng.","<b>Thư giãn:</b> chòi nghỉ Rhythm, vườn thư giãn, vườn khô, vườn dạo, đường dạo.","<b>Gia đình:</b> Lala Camping BBQ, sân chơi liên hoàn, sân chơi nước, xích đu."])+
-N("Số hạng mục tiện ích ngoại khu: <b>30+</b>."),
-q:[]},
-{t:"Tình huống thực tế",s:"Trả lời khách mà không nói quá",b:
-[["“Nhà 85 m² mà sao đo chỉ có 78?”","85,0 là tim tường, 78,6 là thông thủy, tức phần sử dụng được."],["“Căn Seren bàn giao giống Lavish chứ?”","Dạ, tiêu chuẩn bàn giao của Seren giống Lavish. Quy cách chính thức ghi trong hợp đồng."],["“Lắp đúng khóa Bosch nhé?”","Hãng dự kiến là Bosch, Hafele, Kaadas hoặc tương đương. Quy cách chính thức ghi trong hợp đồng."],["“Lô gia sân vườn 2PN bao nhiêu mét?”","Lô gia sân vườn căn 2PN Seren là 18 m²."],["“Tòa này được cấp chứng chỉ xanh chưa?”","Dự án đã có chứng chỉ EDGE của IFC."],["“Trần cao bao nhiêu?”","Dạ 2,7 m."],["“Xe ô tô để đâu cho đủ?”","Dự án có khoảng 1 chỗ ô tô cho mỗi căn."]].map(a=>`<div class="q"><b>Khách: ${a[0]}</b><p>${a[1]}</p></div>`).join('')+
-H("Ba nguyên tắc")+L(["Số nào cũng nói rõ loại và nguồn.","Thiếu dữ liệu thì hẹn xác nhận.","Hợp đồng là căn cứ cuối cùng."]),
-q:[]}
-];
-const Q=[[["Khách tính nhẩm phần đất bị xây kín trên toàn dự án. Con số gần đúng nhất?","Khoảng 8.000 m²","Khoảng 6.000 m²","Khoảng 9.500 m²","Khoảng 11.000 m²"],["Khách hỏi một lượt: tổng đất, mật độ, tổng số căn. Bộ số nào đúng?","24.282 m²; 33,1%; 830 căn","24.282 m²; 31,3%; 830 căn","28.242 m²; 33,1%; 830 căn","24.282 m²; 33,1%; 803 căn"],["Khách hỏi đơn vị chịu trách nhiệm thiết kế cơ điện vì từng gặp sự cố điện nước ở nhà cũ. Đó là?","Tân Hoàng Minh Group","Delta Group","CCU","Stellar Corp."],["Khách kỹ tính hỏi ai thiết kế kết cấu tòa nhà. Trả lời?","CT TNHH CCU","Delta Group","Stellar Corp.","Tân Hoàng Minh Group"],["Khách muốn nêu đúng tên hai bên: chủ đầu tư và đơn vị phát triển dự án. Cặp nào đúng?","Tổng Bách Hóa và Tân Hoàng Minh","Tân Hoàng Minh và Ramond Holdings","Tổng Bách Hóa và Ramond Holdings","Tân Hoàng Minh và Delta"],["Khách so độ cao các tòa trong dự án. Khoảng số tầng đúng?","25 – 30 tầng","23 – 28 tầng","25 – 28 tầng","23 – 30 tầng"],["Khách đầu tư hỏi các loại sản phẩm ngoài căn hộ thông thường. Liệt kê nào đúng đủ?","Sân vườn, Duplex, Shophouse","Sân vườn, Penthouse, Shophouse","Duplex, Officetel, Shophouse","Sân vườn, Duplex, Studio"]],[["Khách so mật độ cư dân: tòa nào có số căn trên mỗi thang cư dân thấp hơn, và là bao nhiêu?","Lavish: 1,5 căn/thang","Seren: 1,5 căn/thang","Lavish: 2,4 căn/thang","Seren: 2,4 căn/thang"],["Khách Seren ở giờ cao điểm hỏi mỗi thang cư dân phục vụ mấy căn một sàn. Trả lời?","3 căn","1,5 căn","2,4 căn","4 căn"],["Khách hỏi hai tòa anh đang bán có tổng bao nhiêu căn, và tòa nào nhiều hơn?","600 căn; Lavish hơn 48 căn","600 căn; Lavish hơn 24 căn","576 căn; Lavish hơn 48 căn","624 căn; Lavish hơn 72 căn"],["Khách muốn ở tầng 27 và căn 2PN. Tòa nào đáp ứng được?","Chỉ Lavish","Chỉ Seren","Cả hai tòa","Không tòa nào"],["Khách thích căn tầng điển hình cao nhất có thể ở Seren. Tầng điển hình Seren kết thúc ở tầng nào?","25","28","23","30"],["Khách xem dải diện tích Lavish trên tài liệu. Dải đúng là?","78 – 290 m²","78 – 156 m²","47 – 290 m²","85 – 290 m²"],["Khách muốn đủ lựa chọn từ 1PN đến 3PN trong một tòa. Tòa đó có thông số nào?","25 tầng, 276 căn, 4 thang cư dân","30 tầng, 324 căn, 8 thang","25 tầng, 324 căn, 4 thang cư dân","30 tầng, 276 căn, 8 thang"]],[["Khách so 2PN Lavish (85,0 / 78,6) với 2PN Seren (82,7 / 76,3). Thực dùng chênh bao nhiêu?","2,3 m²","3,0 m²","1,7 m²","6,4 m²"],["Khách được báo căn “106,5 m²” và hỏi thực dùng bao nhiêu. Trả lời?","98,6 m²","96,8 m²","99,5 m²","101,3 m²"],["Khách chỉ nhớ căn mình xem có thông thủy 129,4 m². Số tim tường đi kèm?","138,5 m²","132,7 m²","133,2 m²","136,5 m²"],["Khách nói thấy căn “95,1 m²”. Đó là căn nào, thực dùng bao nhiêu?","2PN sân vườn Seren, 88,4 m²","2PN sân vườn Seren, 86,4 m²","3PN Seren, 88,4 m²","2PN sân vườn Lavish, 88,4 m²"],["Khách hỏi căn nào có thực dùng 124,5 m², phân biệt với căn 124,7 m². Trả lời?","124,5 là Dual-key; 124,7 là 3PN sân vườn","124,5 là 3PN sân vườn; 124,7 là Dual-key","124,5 là 3PN; 124,7 là Dual-key","124,5 là Dual-key; 124,7 là 4PN sân vườn"],["Khách so tỷ lệ sử dụng: 1PN Seren (51,4 / 47,0) và Dual-key (133,2 / 124,5). Căn nào cao hơn?","Dual-key, khoảng 93,5% so với 91,4%","1PN, khoảng 93,5% so với 91,4%","Bằng nhau, khoảng 92%","Dual-key, khoảng 96% so với 89%"],["Khách có 2 con, hỏi diện tích thực dùng của cả hai biến thể 3PN Seren. Cặp đúng?","98,6 và 111,0 m²","106,5 và 119,0 m²","98,6 và 119,0 m²","96,8 và 111,0 m²"]],[["Khách cần 3PN Lavish mà cả 3 phòng tắm đều rộng, WC lớn nhất trên 6 m². Loại nào?","3PN SM2.04 / 05","3PN Dual-key SM2.01","3PN sân vườn SM2.08","4PN SM2.03 / 06"],["Khách có bộ sofa và bàn ăn lớn, muốn khu khách bếp rộng nhất ở Lavish. Loại nào?","4PN: 47,9 m²","Dual-key: 47,1 m²","4PN sân vườn: 39,6 m²","3PN: 43,1 m²"],["Khách 3PN phơi phóng nhiều, muốn một lô gia trên 9 m² mà không lấy sân vườn. Mã nào?","SM2.04 hoặc 05","SM2.01","SM2.08","SM2.03 hoặc 06"],["Khách cần 4PN, coi trọng khoảng sân trồng cây. Lô gia sân vườn của loại phù hợp rộng bao nhiêu?","15,3 m²","15,0 m²","18,0 m²","20,7 m²"],["Khách muốn phòng ngủ thứ ba rộng nhất có thể trong các căn 3PN Lavish. Loại nào?","3PN (SM2.04 / 05): 15,7 m²","3PN sân vườn: 12,5 m²","Dual-key: 11,1 m²","3PN sân vườn: 20,9 m²"],["Khách 2PN Lavish hỏi hai phòng ngủ rộng bao nhiêu (loại 85 m²). Trả lời?","13,7 và 12,9 m²","14,1 và 12,4 m²","12,9 và 11,5 m²","16,2 và 11,5 m²"],["Khách mua cho ba thế hệ, cần 4PN không sân vườn. Mã và thực dùng?","SM2.03 / 06, 146,3 m²","SM2.02 / 07, 146,3 m²","SM2.03 / 06, 145,2 m²","SM2.04 / 05, 146,3 m²"],["Khách chỉ đủ tài chính cho căn Lavish nhỏ nhất. Mã và thực dùng đúng?","SM2.09 / 12, 78,6 m²","SM2.10 / 11, 78,6 m²","SM2.09 / 12, 79,3 m²","SM2.01 / 08, 78,6 m²"]],[["Khách sống một mình hỏi phòng ngủ và khu khách bếp căn 1PN rộng bao nhiêu. Trả lời?","11 m² và khoảng 26 m²","12,6 m² và khoảng 19 m²","14,1 m² và khoảng 21 m²","11 m² và khoảng 32 m²"],["Khách 2PN Seren hỏi phòng master và phòng ngủ 2 (căn thường). Cặp đúng?","14,1 và 12,4 m²","13,7 và 12,9 m²","12,6 và 12,4 m²","18,5 và 10,7 m²"],["Khách 3PN Seren cần cả ba phòng ngủ đều trên 11 m². Loại nào?","3PN 111 m² (SM3.01 / 04)","3PN 98,6 m² (SM3.07 / 10)","Cả hai loại đều đạt","Không loại nào đạt"],["Khách làm việc tại nhà, chọn 3PN có khu khách bếp trên 30 m². Mã nào?","SM3.07 hoặc 10","SM3.01 hoặc 04","SM3.05 hoặc 12","SM3.02 hoặc 03"],["Khách muốn lô gia rộng nhất trong tất cả các loại căn Seren. Loại nào?","2PN sân vườn: 18 m²","3PN 98,6 m²: 6,4 m²","2PN thường: 8,3 m² gộp hai lô gia","3PN 111 m²: 15 m²"],["Khách đang xem SM3.04 và SM3.10. Khác nhau về thực dùng thế nào?","04 rộng hơn 10 là 12,4 m²","10 rộng hơn 04 là 12,4 m²","04 rộng hơn 10 là 8,0 m²","Hai căn bằng nhau"],["Khách muốn đúng loại 2PN sân vườn Seren. Cặp mã nào?","SM3.05 và SM3.12","SM3.02 và SM3.03","SM3.06 và SM3.11","SM3.08 và SM3.09"]],[["Khách muốn cả hai lô gia Lavish đều đón nắng sáng, căn 3PN. Mã nào?","SM2.04","SM2.05","SM2.06","SM2.03"],["Khách cần 3PN sân vườn Lavish. Căn đó có hướng và số lô gia thế nào?","Một lô gia, hướng Nam","Hai lô gia, Nam và Đông","Một lô gia, hướng Đông","Hai lô gia, hướng Tây Nam"],["Khách 4PN muốn lô gia chính Bắc, phụ Đông. Mã nào?","SM2.06","SM2.03","SM2.07","SM2.05"],["Khách thích Dual-key nhưng ngại nắng chiều. Bạn phải báo trước điều gì?","SM2.01 có lô gia chính hướng Tây, phụ Nam","SM2.01 có lô gia chính hướng Nam, phụ Tây","SM2.01 có lô gia chính hướng Đông, phụ Bắc","SM2.01 có hai lô gia Tây Nam"],["Khách muốn 2PN sân vườn Seren tránh hướng Tây. Mã nào?","SM3.05","SM3.12","SM3.02","SM3.08"],["Khách muốn căn Seren hướng Nam. Những loại nào có ở hướng này?","2PN thường và 3PN 98,6 m²","2PN thường và 3PN 111 m²","2PN sân vườn và 1PN","1PN và 3PN 98,6 m²"],["Khách 4PN sân vườn đang phân vân SM2.02 và SM2.07. Khác biệt về hướng?","02: Tây và Bắc; 07: Nam và Đông","02: Nam và Đông; 07: Tây và Bắc","02: Tây và Nam; 07: Đông và Bắc","02: Bắc và Tây; 07: Đông và Nam"],["Khách 3PN Seren muốn lô gia không hướng Bắc. Mã nào còn lại?","SM3.07 và SM3.10","SM3.01 và SM3.04","SM3.05 và SM3.12","SM3.08 và SM3.09"]],[["Khách dị ứng bụi vải, hỏi sàn từng khu trong căn hoàn thiện. Phương án đúng?","Khách, ngủ: gỗ công nghiệp; bếp, WC: granite chống trơn","Khách, bếp: gỗ công nghiệp; ngủ, WC: granite","Toàn căn gỗ công nghiệp, riêng WC granite","Khách: granite; ngủ: gỗ công nghiệp; bếp: porcelain"],["Khách mê đồ bếp Đức, hỏi hãng chậu vòi trong danh mục. Bộ nào đúng?","Hafele, Teka, Grohe","Hafele, Cariny, Blum","Hafele, Electrolux, Fagor","Grohe, Toto, Axent"],["Khách hỏi hãng bếp từ, hút mùi. Bộ nào đúng?","Hafele, Electrolux, Fagor, Brandt","Hafele, Teka, Grohe, Bosch","Hafele, Cariny, Blum, Brandt","Electrolux, Bosch, Siemens, Fagor"],["Khách hỏi tủ bếp và tủ quần áo dùng gỗ của ai. Trả lời?","An Cường, Formica, Minh Long","An Cường, Wilson, Newsky","Formica, Hansol, Minh Long","An Cường, Vĩnh Tường, Zinca Pro"],["Khách hỏi hãng sàn gỗ. Bộ nào đúng?","Wilson, Newsky, Hansol","An Cường, Formica, Minh Long","Changyih, Taicera, Viglacera","Valspar, Nippon, Jotun"],["Khách lo trần bếp bị ẩm mốc. Trần khu bếp và WC được làm thế nào?","Thạch cao tấm chống ẩm, sơn bả","Trần bê tông sơn chống thấm","Thạch cao thường, ốp gạch","Trần nhôm thả"],["Khách hỏi tường phòng khách và tường WC hoàn thiện ra sao. Cặp đúng?","Khách sơn nước; WC gạch granite","Khách giấy dán; WC gạch granite","Khách sơn nước; WC sơn chống ẩm","Khách sơn nước; WC đá nhân tạo"]],[["Khách nhận bản thô liệt kê ba thứ “chắc được cấp”. Nhóm nào đúng cả ba?","Cửa chính, kính Low-E, đầu báo cháy","Cửa chính, cửa WC, kính Low-E","Kính Low-E, điều hòa, đầu báo cháy","Cửa chính, tủ bếp, video doorphone"],["Khách lập dự toán từ bản thô. Nhóm nào đúng là phải tự sắm cả ba?","Cửa phòng ngủ, điều hòa, bồn cầu","Cửa lô gia, điều hòa, bồn cầu","Cửa chính, tủ bếp, điều hòa","Lan can, tủ bếp, bồn cầu"],["Khách hỏi bản thô: sàn phòng ngủ và sàn WC khác nhau thế nào?","Ngủ: cán phẳng; WC: chống thấm và cán nền","Ngủ: bê tông chưa cán; WC: cán phẳng","Ngủ: cán phẳng; WC: đã lát gạch","Cả hai đã chống thấm và lát gạch"],["Khách tính tiền trát tường cho bản thô. Phần nào đã được trát sẵn?","Mặt trong tường bao và lô gia","Tường ngăn phòng và lô gia","Toàn bộ tường kể cả WC","Chỉ lô gia"],["Khách muốn biết bản thô có gì ở lô gia. Đáp án đúng?","Tường sơn hoàn thiện, trần sơn bả, có đèn","Sàn lát porcelain, tường sơn, không đèn","Tường để thô, có đèn","Chỉ có chống thấm sàn"],["Khách bản thô hỏi hệ cấp thoát nước đã có chưa. Trả lời?","Có: ống cấp PPR, ống thoát uPVC","Có: ống cấp uPVC, ống thoát PPR","Chưa có, khách tự đi ống","Chỉ có ống thoát, chưa có ống cấp"],["Khách phân vân: hạng mục nào giống nhau giữa bản thô và hoàn thiện?","Khóa thông minh và chuông cửa có hình","Khóa thông minh và cửa WC","Điều hòa và đầu báo cháy","Trần phòng khách và cửa sổ"]],[["Khách cần một câu tóm tắt các cách mở khóa. Bộ nào đúng đủ?","Mã số, thẻ từ, vân tay, chìa, Face ID","Mã số, thẻ từ, vân tay, chìa, giọng nói","Mã số, vân tay, Face ID, chìa, mống mắt","Thẻ từ, vân tay, Face ID, chìa, điều khiển từ xa"],["Khách hỏi hãng điều hòa trong danh mục. Bộ nào đúng?","Mitsubishi Heavy, Toshiba, LG, Samsung","Daikin, Toshiba, LG, Samsung","Mitsubishi Heavy, Panasonic, LG, Daikin","Toshiba, Sharp, LG, Samsung"],["Khách là kỹ sư PCCC, hỏi hãng thiết bị báo cháy. Trả lời?","Notifier, Honeywell, Hochiki","Notifier, Schneider, Hager","Honeywell, Hager, Legrand","Hochiki, Siemens, Bosch"],["Khách hỏi hãng ống nước. Bộ nào đúng?","Tiền Phong, Đệ Nhất, Bình Minh","LS Vina, Cadivi, Taisin","Tiền Phong, Hoa Sen, Bình Minh","Đệ Nhất, Dekko, Tiền Phong"],["Khách hỏi hãng khung cửa sổ. Tên nào KHÔNG thuộc danh mục?","Xingfa","Eurowindow","BM Window","Sinh Nam Metal"],["Khách muốn lắp tủ cao kịch trần, gọi video khi có người tìm. Bộ thông tin đúng?","Trần 2,7 m; chuông hình nối tầng 1","Trần 2,9 m; chuông hình nối tầng 1","Trần 2,7 m; chuông hình nối tầng hầm","Trần 3,0 m; không có chuông hình"],["Khách hỏi ổ cắm, công tắc dùng hãng nào. Bộ đúng?","Schneider, Hager, Legrand, Panasonic","Schneider, Cadivi, Legrand, Panasonic","Comax, Aiphone, Legrand, Panasonic","Fawookidi, Duhal, Schneider, Hager"]],[["Khách hỏi EDGE nhắm tới ba việc gì. Trả lời?","Tiết kiệm năng lượng, giảm dùng nước, tối ưu vật liệu","Tiết kiệm năng lượng, tăng cây xanh, lọc không khí","Giảm dùng nước, xử lý rác, tối ưu vật liệu","Tiết kiệm năng lượng, chống ồn, tối ưu vật liệu"],["Khách đọc tiếng Anh hỏi chữ EDGE nghĩa là gì. Đáp án đúng?","Excellence in Design for Greater Efficiencies","Excellence in Design for Green Environment","Efficient Design for Greater Energy","Environmental Design for Greater Efficiencies"],["Khách hỏi bốn vật liệu “xanh từ lõi”. Bộ nào đúng?","MDF, gạch không nung, kính Low-E, sơn","MDF, gạch không nung, khung nhôm, sơn","Sàn gỗ tự nhiên, gạch không nung, kính Low-E, sơn","MDF, gạch granite, kính Low-E, thạch cao"],["Khách hỏi kính hộp Low-E lợi gì ngoài cách nhiệt trên 90%. Câu đúng đủ?","Cách âm, giảm tia hồng ngoại và tử ngoại","Chống đạn, giảm tia tử ngoại","Cách âm, tự làm sạch","Chống cháy 60 phút, cách âm"],["Khách hỏi vì sao gỗ MDF được xem là “xanh”. Trả lời đúng theo tài liệu?","Bền, ít thay mới, phát thải formaldehyde thấp","Không qua nung, không sinh khí thải","Kháng tia UV, giảm tiền điện","Là gỗ tự nhiên khai thác hợp pháp"],["Khách hỏi ai cấp EDGE và tình trạng dự án. Trả lời đúng?","IFC cấp; dự án đã có chứng chỉ","IFC cấp; dự án mới đăng ký","Hội đồng Công trình Xanh Mỹ cấp; đã có","Bộ Xây dựng cấp; đã có chứng chỉ"]],[["Khách hỏi bể bơi: kích thước, diện tích, độ sâu người lớn. Bộ đúng?","30 × 14 m; 412 m²; 1,2 m","30 × 14 m; 450 m²; 1,4 m","25 × 14 m; 412 m²; 1,2 m","30 × 12 m; 360 m²; 1,2 m"],["Khách có con cao 1 m hỏi khu trẻ em sâu bao nhiêu. Trả lời?","0,45 m","0,6 m","0,8 m","0,3 m"],["Khách muốn đi dạo qua cầu từ Lavish sang tòa bên cạnh. Đó là cầu nào?","Cầu Sunset","Cầu Lumis","Cầu Harmonia","Cầu Rhythm"],["Khách hỏi điểm nhấn của công viên trung tâm. Tên gọi?","Tấm Gương Nước","Suối Lumis","Vườn Ánh Sáng","Quảng trường Rhythm"],["Khách tập luyện ngoài trời hỏi có những gì. Nhóm nào đúng cả ba?","Gym ngoài trời, pickleball, bóng rổ","Gym ngoài trời, tennis, bóng rổ","Bể bơi ngoài trời, pickleball, bóng rổ","Sân cầu lông, pickleball, gym ngoài trời"],["Khách hỏi tiện ích TRONG NHÀ cho con. Nhóm nào đúng?","Kid Cafe, Gaming Zone, Learning Zone","Kid Cafe, Lala Camping, Learning Zone","Sân chơi liên hoàn, Gaming Zone, Kid Cafe","Sân chơi nước, Learning Zone, Gaming Zone"],["Khách lớn tuổi hỏi tên chòi nghỉ và dòng suối. Cặp đúng?","Chòi Rhythm, suối Harmonia","Chòi Lumis, suối Harmonia","Chòi Rhythm, suối Lumis","Chòi Harmonia, suối Rhythm"]],[["Gia đình 4 người, muốn 2PN hướng Nam, thực dùng khoảng 76 m². Đề xuất?","SM3.08 hoặc 09","SM3.02 hoặc 03","SM2.09 hoặc 12","SM3.05"],["Khách độc thân muốn nắng sớm, dưới 50 m². Đề xuất?","SM3.06, 47 m²","SM3.11, 47 m²","SM3.06, 51,4 m²","SM3.05, 47 m²"],["Gia đình cần 3PN, lô gia cả hai hướng Bắc, không lấy sân vườn. Đề xuất?","SM2.05","SM2.04","SM3.01","SM2.01"],["Khách muốn sân vườn và đúng 3 phòng ngủ, không cần đến 4PN. Đề xuất và thực dùng?","SM2.08, 124,7 m²","SM2.02, 145,2 m²","SM2.01, 124,5 m²","SM3.05, 88,4 m²"],["Khách 3PN muốn lô gia hướng Nam, khu khách bếp rộng, ngại căn quá lớn. Đề xuất?","SM3.07: 98,6 m², khu khách bếp 34,4 m²","SM3.01: 111 m², khu khách bếp 28,2 m²","SM2.08: 124,7 m², khu khách bếp 34,4 m²","SM3.10: 98,6 m², khu khách bếp 28,2 m²"],["Khách 4PN muốn lô gia chính hướng Đông, phụ Bắc. Đề xuất?","SM2.03, 146,3 m²","SM2.06, 146,3 m²","SM2.07, 145,2 m²","SM2.02, 145,2 m²"]]];
-Q.forEach((a,i)=>M[i].q=a);
-const BOSS=[["Vợ chồng có hai con và bà ngoại, cần 4PN, muốn sân trồng rau, không chịu lô gia chính hướng Tây. Tư vấn?","SM2.07, 145,2 m²","SM2.02, 145,2 m²","SM2.06, 146,3 m²","SM2.03, 146,3 m²",3],["Khách cần 3PN Lavish, hai lô gia đều hướng Bắc, hỏi phòng master rộng bao nhiêu.","17,6 m²","20,9 m²","18,0 m²","16,2 m²",3],["Khách chọn Dual-key, hỏi ba phòng ngủ rộng lần lượt. Bộ đúng?","18 – 13 – 11,1 m²","17,6 – 13,9 – 15,7 m²","20,9 – 12,3 – 12,5 m²","18 – 13 – 12,5 m²",3],["Khách 2PN Lavish muốn loại lớn hơn. So với SM2.09, SM2.10 thêm bao nhiêu thực dùng?","0,7 m²","0,8 m²","1,5 m²","2,3 m²",3],["Khách đầu tư 1PN hỏi thực dùng, tim tường và lô gia. Bộ đúng?","47,0; 51,4; khoảng 4,3 m²","47,0; 52,4; khoảng 4,3 m²","47,0; 51,4; khoảng 6,4 m²","45,0; 51,4; khoảng 4,3 m²",4],["Khách xem SM3.02 rồi muốn đổi sang căn cùng diện tích tương đương nhưng hướng Nam. Đề xuất?","SM3.08, 76,2 m²","SM3.07, 76,2 m²","SM3.05, 88,4 m²","SM3.03, 76,3 m²",4],["Khách 3PN Seren ưu tiên master trên 20 m². Đề xuất và hướng lô gia?","SM3.01 hoặc 04, hướng Bắc","SM3.07 hoặc 10, hướng Nam","SM3.01 hoặc 04, hướng Nam","SM3.07 hoặc 10, hướng Bắc",4],["Khách mệnh hợp hướng Đông, cần căn Seren. Các lựa chọn đúng là?","1PN SM3.06 và 2PN sân vườn SM3.05","1PN SM3.11 và 2PN sân vườn SM3.12","3PN SM3.07 và 1PN SM3.06","2PN SM3.02 và 2PN sân vườn SM3.05",5],["Khách Lavish chỉ cần 2PN, đòi lô gia hướng Đông. Câu trả lời đúng?","2PN Lavish đều Tây Nam; xem SM3.05 nếu cần Đông","SM2.09 có lô gia hướng Đông","SM2.12 có lô gia phụ hướng Đông","2PN Lavish đều Đông Nam",5],["Khách mua căn Seren để tự làm nội thất theo phong cách riêng, hỏi có được nhận thô không và cửa nào phải tự lắp.","Được như Lavish; tự lắp cửa phòng và cửa WC","Không, Seren chỉ bàn giao hoàn thiện","Được; tự lắp cả cửa chính và cửa WC","Được; tự lắp cửa sổ và cửa phòng",7],["Khách bản thô muốn biết trước khi thiết kế: trần, điện, tường ngăn đang ở trạng thái nào?","Trần bê tông; điện chờ ở tủ chính; tường ngăn không trát","Trần thạch cao; điện chờ ở tủ chính; tường ngăn đã trát","Trần bê tông; điện đến từng phòng; tường ngăn không trát","Trần bê tông; chưa có điện; tường ngăn đã trát",7],["Khách lớn tuổi sợ ngã và muốn biết sàn lô gia, sàn bếp. Trả lời đúng?","Lô gia porcelain, bếp granite, đều chống trơn","Lô gia granite, bếp gỗ công nghiệp","Lô gia porcelain, bếp gỗ công nghiệp","Lô gia gỗ ngoài trời, bếp granite",6],["Khách hỏi thiết bị vệ sinh và vách tắm hãng nào. Bộ trả lời đúng?","Sứ Grohe, Toto, Axent & Innoci; vách Việt Nhật, Hải Long, Hồng Phúc","Sứ Grohe, Toto, Inax; vách Việt Nhật, Hải Long","Sứ Toto, Axent; vách Eurowindow, Ngọc Diệp","Sứ Hafele, Teka; vách Việt Nhật, Hồng Phúc",6],["Khách hỏi thiết bị nước nóng: cấp kiểu nào, hãng nào?","Cục bộ từng WC; Ariston, Ferroli","Trung tâm tòa nhà; Ariston, Ferroli","Cục bộ từng WC; Panasonic, Toto","Một bình cho cả căn; Ariston, Ferroli",8],["Khách muốn đổi đèn, hỏi đèn bàn giao hãng nào.","Fawookidi, Duhal, AC","Schneider, Hager, Legrand","Philips, Duhal, AC","Fawookidi, Comax, Aiphone",8],["Khách so hai tòa theo thang máy và hỏi Seren chuyển tủ lớn bằng gì. Đáp án đúng đủ?","Lavish 8 thang; Seren 4 cư dân, 1 hàng chống cháy","Lavish 6 thang; Seren 4 cư dân, 1 hàng chống cháy","Lavish 8 thang; Seren 5 cư dân, không thang hàng","Lavish 4 thang; Seren 8 cư dân, 1 hàng",1],["Khách hỏi nhà có người già, cửa căn Lavish rộng và an toàn thế nào?","1,5 cánh, chống cháy 60 phút","2 cánh, chống cháy 60 phút","1,5 cánh, chống cháy 90 phút","1 cánh, chống cháy 120 phút",1],["Khách ngân hàng cần hồ sơ: chủ đầu tư, tổng thầu, hình thức sở hữu. Bộ đúng?","Tổng Bách Hóa; Delta; lâu dài","Tân Hoàng Minh; Delta; lâu dài","Tổng Bách Hóa; CCU; lâu dài","Tổng Bách Hóa; Delta; 50 năm",0],["Khách cần lịch dọn nhà, chỗ xe và số hầm. Trả lời đúng?","Dự kiến Q4/2027; khoảng 1 ô tô/căn; 2 hầm","Dự kiến Q2/2027; khoảng 1 ô tô/căn; 2 hầm","Dự kiến Q4/2027; 2 ô tô/căn; 2 hầm","Dự kiến Q4/2027; khoảng 1 ô tô/căn; 3 hầm",0],["Khách muốn nhà ít nóng, ít ồn, sơn lâu xuống cấp. Kết hợp nào đúng?","Kính Low-E và sơn kháng UV","Kính cường lực đơn và sơn chống thấm","Gạch granite và sơn kháng UV","Khung nhôm và sàn gỗ",9],["Khách có bố thích bơi mùa đông, con 3 tuổi, mẹ thích đi dạo. Bộ giới thiệu đúng?","Bể 4 mùa; khu trẻ 0,45 m; đường dạo cảnh quan","Bể ngoài trời; khu trẻ 0,45 m; vườn dạo","Bể 4 mùa; khu trẻ 1,2 m; đường dạo cảnh quan","Bể 4 mùa; khu trẻ 0,6 m; chòi Rhythm",10],["Khách so 3PN 129,4 m² Lavish với 3PN 111 m² Seren. Chênh thực dùng bao nhiêu?","18,4 m²","19,5 m²","27,5 m²","30,8 m²",2],["Khách nghe “155,3 m²” và “156,4 m²”, hỏi hai căn đó thực dùng bao nhiêu.","145,2 và 146,3 m²","146,3 và 145,2 m²","145,3 và 146,4 m²","144,2 và 145,3 m²",2],["Khách nước ngoài cần 3PN dưới 100 m², lô gia Nam, bản hoàn thiện có điều hòa. Đề xuất đúng?","SM3.10, điều hòa âm trần 2 chiều","SM3.04, điều hòa âm trần 2 chiều","SM3.10, khách tự lắp điều hòa","SM2.08, điều hòa âm trần 2 chiều",11],["Khách cần căn 2PN rộng nhất về thực dùng trong cả hai tòa, có sân vườn hay không cũng được.","2PN sân vườn Seren, 88,4 m²","2PN Lavish, 79,3 m²","2PN sân vườn Seren, 95,1 m²","2PN Lavish, 85,8 m²",11],["Khách cần căn có lô gia rộng nhất trong: 4PN sân vườn, 3PN sân vườn, 2PN sân vườn Seren (tính tổng lô gia).","4PN sân vườn, 20,7 m²","2PN sân vườn, 18 m²","3PN sân vườn, 15 m²","4PN sân vườn, 15,3 m²",11]];
-const R=(n,v)=>[n,v];
-const PN=(a,b,c)=>[R("Phòng khách, ăn, bếp",a),...b,...c];
-const U={
-a:{n:"2PN",g:85,s:78.6,r:[R("Khách, ăn, bếp",32.3),R("Ngủ master",13.7),R("Ngủ 2",12.9),R("WC (2)",7.8),R("Lô gia (2)",7.7)],d:"WC 4,0 và 3,8. Lô gia 3,1 và 4,6."},
-a2:{n:"2PN",g:85.8,s:79.3,d:"Biến thể của 2PN 85,0. Tài liệu không kê diện tích phòng riêng."},
-dk:{n:"3PN Dual-key",g:133.2,s:124.5,r:[R("Khách, ăn, bếp, sảnh",47.1),R("Ngủ master",18),R("Ngủ 2",13),R("Ngủ 3",11.1),R("WC (3)",11.8),R("Lô gia (2)",10.5)],d:"WC 4,4 / 3,8 / 3,6. Lô gia 6,8 và 3,7."},
-b:{n:"3PN",g:138.5,s:129.4,r:[R("Khách, ăn, bếp, sảnh",43.1),R("Ngủ master",17.6),R("Ngủ 2",13.9),R("Ngủ 3",15.7),R("WC (3)",15.3),R("Lô gia (2)",13.6)],d:"WC 6,2 / 4,7 / 4,4. Lô gia 4,5 và 9,1."},
-bv:{n:"3PN sân vườn",g:132.7,s:124.7,r:[R("Khách, ăn, bếp, sảnh",39.5),R("Ngủ master",20.9),R("Ngủ 2",12.3),R("Ngủ 3",12.5),R("WC (2)",8.5),R("Lô gia sân vườn",15)],d:"WC 4,8 và 3,7."},
-c:{n:"4PN",g:156.4,s:146.3,r:[R("Khách, ăn, bếp, sảnh",47.9),R("Ngủ master",16.2),R("Ngủ 2",11.5),R("Ngủ 3",15),R("Ngủ 4",13.9),R("WC (3)",12.6),R("Lô gia (2)",11.5)],d:"WC 5,1 / 3,9 / 3,6. Lô gia 6,1 và 5,4."},
-cv:{n:"4PN sân vườn",g:155.3,s:145.2,r:[R("Khách, ăn, bếp, sảnh",39.6),R("Ngủ master",16.1),R("Ngủ 2",11.5),R("Ngủ 3",14.9),R("Ngủ 4",12.8),R("WC (3)",12.6),R("Lô gia (2)",20.7)],d:"WC 5,1 / 3,9 / 3,6. Lô gia sân vườn 15,3 và lô gia 5,4."},
-o:{n:"1PN",g:51.4,s:47,r:[R("Khách, ăn, bếp",26.03),R("Phòng ngủ",11),R("WC",3.96),R("Lô gia",4.25)],d:""},
-t:{n:"2PN",g:82.7,s:76.3,r:[R("Khách, ăn, bếp",20.9),R("Ngủ master",14.1),R("Ngủ 2",12.4),R("WC (2)",8.1),R("Lô gia (2)",8.3)],d:"WC 3,7 và 4,4. Lô gia 3,6 và 4,7."},
-t2:{n:"2PN",g:82.5,s:76.2,d:"Biến thể của 2PN 82,7. Tài liệu không kê diện tích phòng riêng."},
-tv:{n:"2PN sân vườn",g:95.1,s:88.4,r:[R("Khách, ăn, bếp",19.1),R("Ngủ master",12.6),R("Ngủ 2",12.3),R("WC (2)",9.1),R("Lô gia sân vườn",18)],d:"WC 4,8 và 4,3.",w:"Lô gia 18 m² đã chốt. Riêng ngủ 2 và WC còn lệch: tờ gập có vẻ ghi 12,4; 3,7 và 4,4."},
-l:{n:"3PN",g:119,s:111,r:[R("Khách, ăn, bếp",28.2),R("Ngủ master",21.2),R("Ngủ 2",15.1),R("Ngủ 3",11.6),R("WC (2)",9),R("Lô gia",4.3)],d:"WC 4,7 và 4,3."},
-s:{n:"3PN",g:106.5,s:98.6,r:[R("Khách, ăn, bếp",34.4),R("Ngủ master",18.5),R("Ngủ 2",10.7),R("Ngủ 3",12.5),R("WC (2)",8),R("Lô gia",6.4)],d:"WC 4,6 và 3,4."}};
-const DIR={SM2:["Tây|Nam","Tây|Bắc","Đông|Bắc","Đông|Đông","Bắc|Bắc","Bắc|Đông","Nam|Đông","Nam","Tây Nam|Tây Nam","Tây Nam|Tây Nam","Tây Nam|Tây Nam","Tây Nam|Tây Nam"],SM3:["Bắc","Bắc|Bắc","Bắc|Bắc","Bắc","Đông","Đông","Nam","Nam|Nam","Nam|Nam","Nam","Tây","Tây"]};
-const huongTxt=(t,i)=>{const[a,b]=DIR[t][i].split('|');return b?(a===b?`Lô gia chính và phụ: ${a}`:`Lô gia chính: ${a} · phụ: ${b}`):`Một lô gia chính: ${a}`};
-const TOW={SM2:"dk cv c b b c cv bv a a2 a2 a".split(" "),SM3:"l t t l tv o s t2 t2 s o tv".split(" ")};
-const OPEN=[["Ngủ 2 và WC căn 2PN sân vườn Seren","Bản tổng hợp: 12,3; 4,8 và 4,3 m². Tờ gập có vẻ ghi 12,4; 3,7 và 4,4 m²."],["Bản chứng chỉ EDGE","Xin bản sao để biết loại (sơ bộ hay chính thức) và cấp."],["Duplex","Chưa có mặt bằng."],["Tòa Ivy (SM1)","Chưa có thông tin chi tiết."],["Cơ điện","Công suất điện, máy phát, công suất điều hòa, gas, thu rác."]];
-let st={m:{},x:0};
-try{Object.assign(st,JSON.parse(localStorage.getItem('gs-kt5'))||{})}catch(e){}
-const save=()=>{try{localStorage.setItem('gs-kt5',JSON.stringify(st))}catch(e){}};
-const app=document.getElementById('app'),nav=document.getElementById('nav');
-let tab='hoc',tower='SM2',unit=0,quiz=null;
-const f=x=>x.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:2});
-const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const passed=i=>(st.m[i]||0)>=80;
-const mk=a=>a.map(q=>({q:q[0],o:shuf(q.slice(1,5)),a:q[1],p:null,t:q[5]}));
-const go=h=>{if(location.hash===h)route();else location.hash=h};
 
-function home(){
- const done=M.filter((_,i)=>passed(i)).length,next=M.findIndex((_,i)=>!passed(i));
- return `<h1>Kỹ thuật Greenera Southmark</h1><p class="mut">Lavish SM2 và Seren SM3. ${M.length} bài, mỗi bài đạt khi đúng từ 80%.</p><div class="bar"><i style="width:${done/M.length*100}%"></i></div><p class="mut">Đã đạt ${done}/${M.length} bài</p>`+
- (next>=0?`<div class="row"><button class="btn" data-go="#bai-${next+1}">${done?'Học tiếp':'Bắt đầu'} bài ${next+1}</button></div>`:'')+
- M.map((m,i)=>`<button class="mod" data-go="#bai-${i+1}"><span class="num ${passed(i)?'ok':''}">${i+1}</span><span><b>${m.t}</b><span class="mut">${m.s}${st.m[i]!=null?` · cao nhất ${st.m[i]}%`:''}</span></span></button>`).join('');
-}
-function lesson(i){const m=M[i];return `<button class="btn alt" data-go="#hoc">Danh sách bài</button><p class="mut">Bài ${i+1}/${M.length}</p><h2>${m.t}</h2>${m.b}<div class="row"><button class="btn" data-start="${i}">Làm ${m.q.length} câu kiểm tra</button>${i<M.length-1?`<button class="btn alt" data-go="#bai-${i+2}">Bài sau</button>`:''}</div>`}
-function report(){
- const n=quiz.l.length,bad=quiz.l.filter(x=>x.p!==x.a),ok=n-bad.length,pc=Math.round(ok/n*100),weak={};
- bad.forEach(x=>weak[M[x.t].t]=(weak[M[x.t].t]||0)+1);
- const w=Object.entries(weak).sort((a,b)=>b[1]-a[1]);
- quiz.text=`KẾT QUẢ KIỂM TRA GREENERA SOUTHMARK\nNhân viên: ${quiz.who||'(chưa ghi tên)'}\nLúc: ${quiz.at}\nĐiểm: ${ok}/${n} (${pc}%) - ${pc>=80?'Đạt':'Chưa đạt'}\nCần ôn lại: ${w.length?w.map(a=>a[0]+' ('+a[1]+')').join(', '):'không có'}`;
- return `<div class="q"><div class="big">${ok}/${n}</div><p style="white-space:pre-line">${esc(quiz.text)}</p><div class="row"><button class="btn" data-copy>Chép kết quả</button><button class="btn alt" data-quit>Xong</button></div></div>`;
-}
-function quizView(){
- const n=quiz.l.length,done=quiz.l.filter(x=>x.p!=null).length,ok=quiz.l.filter(x=>x.p===x.a).length;
- const hide=quiz.boss&&done<n;
- let h=`<button class="btn alt" data-quit>Thoát</button><h2 style="margin-top:14px">${quiz.name}</h2><p class="mut">Đã trả lời ${done}/${n}${quiz.boss?` · ${esc(quiz.who||'chưa ghi tên')}`:''}</p>`;
- if(quiz.boss&&done===n)h+=report();
- h+=quiz.l.map((x,i)=>`<div class="q"><b>${i+1}. ${x.q}</b>${x.o.map((o,j)=>`<button class="opt ${x.p==null||o!==x.p?'':hide?'p':o===x.a?'r':'x'}" aria-pressed="${o===x.p}" data-ans="${i},${j}" ${x.p!=null&&!quiz.boss||quiz.boss&&done===n?'disabled':''}>${o}</button>`).join('')}${x.p!=null&&!hide?`<p><b>${x.p===x.a?'Đúng':'Sai'}</b></p>`:''}</div>`).join('');
- if(done===n&&!quiz.boss){const pc=Math.round(ok/n*100);h+=`<div class="q"><div class="big">${ok}/${n}</div><p>${pc>=80?'Đạt.':'Chưa đạt, cần từ 80%. Đọc lại bài rồi làm lại.'}</p><div class="row"><button class="btn" data-again>Làm lại</button><button class="btn alt" data-quit>Xong</button></div></div>`}
- return h;
-}
-function test(){return `<h2>Ôn và thi</h2><p>Bài thi tổng lấy ngẫu nhiên 30 tình huống khách hàng từ ${M.reduce((s,m)=>s+m.q.length,0)} câu của ${M.length} bài.</p><p class="mut">Điểm thi cao nhất: ${st.x}%</p><div class="row"><button class="btn" data-start="exam">Thi tổng 30 câu</button><button class="btn alt" data-start="fast">Ôn nhanh 10 câu</button><button class="btn alt" data-start="all">Làm tất cả ${M.reduce((s,m)=>s+m.q.length,0)} câu</button></div><div class="q"><h2>Quản lý kiểm tra nhân viên</h2><p>${BOSS.length} câu bắt lỗi tư vấn. Đúng, sai chỉ hiện sau khi trả lời hết. Đạt từ 80%.</p><label for="who">Tên nhân viên</label><input id="who" autocomplete="off"><div class="row"><button class="btn" data-start="boss20">Kiểm tra 20 câu</button><button class="btn alt" data-start="boss">Toàn bộ ${BOSS.length} câu</button></div></div>`}
-function lookup(){
- const k=TOW[tower][unit],u=U[k],cols=['c1','c2','c3','c4','c5','c6','mut'];
- let h=`<h2>Tra căn</h2><div class="row" style="margin-top:0">${['SM2','SM3'].map(t=>`<button class="btn ${t===tower?'':'alt'}" data-tower="${t}">${t==='SM2'?'Lavish SM2':'Seren SM3'}</button>`).join('')}</div><div class="grid">${TOW[tower].map((x,i)=>`<button class="chip" data-unit="${i}" aria-pressed="${i===unit}">${String(i+1).padStart(2,'0')}<small>${U[x].n.replace('sân vườn','SV').replace(' Dual-key',' DK')}</small></button>`).join('')}</div>`;
- h+=`<div class="q"><h2>${tower}.${String(unit+1).padStart(2,'0')} · ${u.n}</h2><div class="duo"><div><div class="big">${f(u.s)}</div><span class="mut">m² thông thủy</span></div><div><div class="big">${f(u.g)}</div><span class="mut">m² tim tường</span></div><div><div class="big">${f(Math.round(u.s/u.g*1000)/10)}%</div><span class="mut">tỷ lệ sử dụng</span></div></div><div class="note"><b>${huongTxt(tower,unit)}</b></div>`;
- if(u.r){const rest=Math.round((u.s-u.r.reduce((s,r)=>s+r[1],0))*10)/10,rows=rest>0?[...u.r,['Phần còn lại (tự tính)',rest]]:u.r;
-  h+=`<div class="stack" aria-hidden="true">${rows.map((r,i)=>`<span style="flex:${r[1]};background:var(--${cols[i]})"></span>`).join('')}</div>${rows.map((r,i)=>`<div class="key"><span><i style="background:var(--${cols[i]})"></i>${r[0]}</span><b>${f(r[1])} m²</b></div>`).join('')}`}
- h+=`${u.d?`<p>${u.d}</p>`:''}${u.w?W(u.w):''}</div><p class="mut">Số liệu tham khảo, chính thức theo hợp đồng.</p>`;
- return h;
-}
-function check(){return `<h2>Còn thiếu</h2><p>Gặp các câu hỏi dưới đây, hẹn khách trả lời sau.</p>${OPEN.map(o=>`<div class="q"><b>${o[0]}</b><p>${o[1]}</p></div>`).join('')}<p class="mut">Đã cập nhật theo file bổ sung ngày 17/12/2026.</p>`}
-const TABS=[['hoc','Bài học'],['can','Tra căn'],['thi','Ôn thi'],['xn','Còn thiếu']];
-function draw(){
- const h=location.hash,m=h.match(/^#bai-(\d+)$/);
- app.innerHTML=quiz?quizView():m&&M[m[1]-1]?lesson(m[1]-1):tab==='can'?lookup():tab==='thi'?test():tab==='xn'?check():home();
- nav.innerHTML=TABS.map(t=>`<button data-go="#${t[0]}" aria-current="${t[0]===tab}">${t[1]}</button>`).join('');
-}
-function route(){const h=location.hash.slice(1);quiz=null;tab=TABS.some(t=>t[0]===h)?h:'hoc';draw();scrollTo(0,0)}
-const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function start(k){
- const who=document.getElementById('who')?.value.trim()??quiz?.who??'';
- if(String(k).startsWith('boss')){quiz={k,boss:true,who,at:new Date().toLocaleString('vi-VN'),name:'Kiểm tra nhân viên',l:mk(shuf(BOSS).slice(0,k==='boss20'?20:BOSS.length))};draw();scrollTo(0,0);return}
- const all=M.flatMap(m=>m.q);
- quiz=k==='all'?{k,name:'Tất cả câu hỏi',l:mk(shuf(all))}:k==='exam'?{k,name:'Thi tổng',l:mk(shuf(all).slice(0,30))}:k==='fast'?{k,name:'Ôn nhanh',l:mk(shuf(all).slice(0,10))}:{k:+k,name:'Kiểm tra: '+M[k].t,l:mk(shuf(M[k].q))};
- draw();scrollTo(0,0);
-}
-document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.go)go(d.go);
- else if(d.start!=null)start(d.start);
- else if('copy' in d){navigator.clipboard.writeText(quiz.text).then(()=>b.textContent='Đã chép').catch(()=>b.textContent='Hãy bôi đen để chép')}
- else if('again' in d)start(quiz.k);
- else if('quit' in d){quiz=null;draw();scrollTo(0,0)}
- else if(d.tower){tower=d.tower;unit=0;draw()}
- else if(d.unit){unit=+d.unit;draw()}
- else if(d.ans){const[i,j]=d.ans.split(',').map(Number),x=quiz.l[i];x.p=x.o[j];
-  if(!quiz.boss&&quiz.l.every(q=>q.p!=null)){const pc=Math.round(quiz.l.filter(q=>q.p===q.a).length/quiz.l.length*100);if(quiz.k==='exam')st.x=Math.max(st.x,pc);else if(typeof quiz.k==='number')st.m[quiz.k]=Math.max(st.m[quiz.k]||0,pc);save()}
-  const y=scrollY;draw();if(quiz.boss&&quiz.l.every(q=>q.p!=null))scrollTo(0,0);else scrollTo(0,y)}
+<script>
+// Báo lỗi ra màn hình nếu sửa tay làm hỏng cú pháp
+window.addEventListener("error", e => {
+  if (!e.lineno) return;
+  document.body.insertAdjacentHTML("afterbegin",
+    `<p style="padding:16px;background:#fbe5e2;color:#a3312a">File đang lỗi ở dòng ${e.lineno}: ${e.message}. Kiểm tra dấu phẩy, ngoặc, ngoặc kép.</p>`);
 });
-addEventListener('hashchange',route);route();
 </script>
 
-</body></html>
+
+<script>
+/* ====================================================================
+   PHẦN A. NỘI DUNG  (anh sửa ở đây)
+     A1. Cài đặt chung
+     A2. Bài học và câu hỏi từng bài
+     A3. Câu hỏi quản lý kiểm tra
+     A4. Diện tích từng loại căn
+     A5. Vị trí căn và hướng lô gia của hai tòa
+     A6. Thông tin còn thiếu
+   ==================================================================== */
+
+
+/* ====================================================================
+   A1. CÀI ĐẶT CHUNG
+   ==================================================================== */
+const CAI_DAT = {
+  tieuDe: "Kỹ thuật Greenera Southmark",
+  moTa: "Lavish SM2 và Seren SM3.",
+  phanTramDat: 80,      // đúng từ bao nhiêu % thì đạt
+  soCauThiTong: 30,
+  soCauOnNhanh: 10,
+  soCauQuanLy: 20,      // bài kiểm tra ngắn của quản lý
+};
+
+
+/* Các loại khối dùng trong "noiDung" của bài học */
+const tieuDe   = chu => `<h3>${chu}</h3>`;
+const doan     = chu => `<p>${chu}</p>`;
+const nguon    = chu => `<p class="mut">${chu}</p>`;
+const ghiChu   = chu => `<div class="note">${chu}</div>`;
+const canhBao  = chu => `<div class="note w"><b>Cần xác nhận.</b> ${chu}</div>`;
+const khachHoi = (hoi, traLoi) => `<div class="q"><b>Khách: ${hoi}</b><p>${traLoi}</p></div>`;
+const danhSach = dong => `<ul>${dong.map(d => `<li>${d}</li>`).join("")}</ul>`;
+const bang     = (cot, hang) =>
+  `<div class="tbl"><table><tr>${cot.map(c => `<th>${c}</th>`).join("")}</tr>` +
+  hang.map(h => `<tr>${h.map(o => `<td>${o}</td>`).join("")}</tr>`).join("") +
+  `</table></div>`;
+
+
+/* ====================================================================
+   A2. BÀI HỌC VÀ CÂU HỎI TỪNG BÀI
+   ==================================================================== */
+const BAI_HOC = [
+
+  /* ------------------------------------------------------------------
+     BÀI 1: KHUNG DỰ ÁN
+     ------------------------------------------------------------------ */
+  {
+    ma: "khung",
+    ten: "Khung dự án",
+    tomTat: "Quy mô, đơn vị thực hiện, mốc bàn giao",
+
+    noiDung: [
+      bang(
+        ["Hạng mục", "Thông số"],
+        [
+          ["Vị trí", "486 Ngọc Hồi, Thanh Trì, Hà Nội"],
+          ["Tổng diện tích", "24.282 m²"],
+          ["Mật độ xây dựng", "33,1%"],
+          ["Công trình", "3 tòa căn hộ: SM1 Ivy, SM2 Lavish, SM3 Seren; có khối NOXH và trường mẫu giáo"],
+          ["Số tầng", "25 – 30"],
+          ["Quy mô", "830 căn"],
+          ["Sản phẩm", "Căn hộ cao cấp, sân vườn, Duplex, Shophouse"],
+          ["Tầng hầm", "2 hầm"],
+          ["Chỗ để ô tô", "Khoảng 1 ô tô/căn"],
+          ["Pháp lý", "Sở hữu lâu dài"],
+          ["Bàn giao", "Dự kiến quý 4/2027"],
+        ]
+      ),
+      tieuDe("Ai làm gì"),
+      bang(
+        ["Vai trò", "Đơn vị"],
+        [
+          ["Chủ đầu tư", "CTCP Tổng Bách Hóa"],
+          ["Phát triển dự án; thiết kế cơ điện", "Tân Hoàng Minh Group"],
+          ["Tư vấn chiến lược, bán hàng", "Ramond Holdings"],
+          ["Kiến trúc cảnh quan", "Stellar Corp."],
+          ["Kết cấu", "CT TNHH CCU"],
+          ["Tổng thầu xây dựng", "Delta Group"],
+        ]
+      ),
+      canhBao("Tòa Ivy (SM1) chưa có số liệu chi tiết. Con số khoảng 230 căn chỉ là phép trừ 830 − 324 − 276, không phải số công bố."),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Khách hỏi mật độ xây dựng của dự án. Con số đúng?",
+        dung: "33,1%",
+        sai:  [
+          "31,3%",
+          "28,5%",
+          "35,4%",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi tổng diện tích khu đất. Trả lời?",
+        dung: "24.282 m²",
+        sai:  [
+          "22.482 m²",
+          "28.242 m²",
+          "26.824 m²",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi toàn dự án có bao nhiêu căn hộ.",
+        dung: "830",
+        sai:  [
+          "803",
+          "860",
+          "780",
+        ],
+      },
+      {
+        hoi:  "Khách kỹ tính hỏi đơn vị thiết kế kết cấu.",
+        dung: "CT TNHH CCU",
+        sai:  [
+          "Delta Group",
+          "Stellar Corp.",
+          "Tân Hoàng Minh Group",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi chủ đầu tư ghi trên hợp đồng là ai.",
+        dung: "CTCP Tổng Bách Hóa",
+        sai:  [
+          "Tân Hoàng Minh Group",
+          "Ramond Holdings",
+          "Delta Group",
+        ],
+      },
+      {
+        hoi:  "Khách từng gặp sự cố điện nước, hỏi ai thiết kế cơ điện.",
+        dung: "Tân Hoàng Minh Group",
+        sai:  [
+          "Delta Group",
+          "CT TNHH CCU",
+          "Stellar Corp.",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi bao giờ dự kiến nhận nhà.",
+        dung: "Quý 4/2027",
+        sai:  [
+          "Quý 2/2027",
+          "Quý 3/2027",
+          "Quý 1/2028",
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     BÀI 2: HAI TÒA LAVISH VÀ SEREN
+     ------------------------------------------------------------------ */
+  {
+    ma: "hai-toa",
+    ten: "Hai tòa Lavish và Seren",
+    tomTat: "Tầng, căn, thang máy, không gian chung",
+
+    noiDung: [
+      bang(
+        ["", "Lavish SM2", "Seren SM3"],
+        [
+          ["Số tầng", "30", "25"],
+          ["Số căn", "324", "276"],
+          ["Tầng điển hình", "3 – 28", "3 – 25"],
+          ["Căn mỗi sàn", "12", "12"],
+          ["Diện tích", "78 – 290 m²", "47 – 111 m² (thông thủy)"],
+          ["Loại căn", "2PN, 3PN, 4PN, Dual Key, sân vườn, Duplex", "1PN, 2PN, 2PN sân vườn, 3PN"],
+          ["Thang máy", "8 thang (1,5 căn/thang)", "4 thang cư dân + 1 thang hàng"],
+        ]
+      ),
+      tieuDe("Cách nhớ"),
+      danhSach([
+        "Lavish là tòa căn lớn: từ 2PN đến 4PN và Duplex.",
+        "Seren là tòa căn vừa và nhỏ: từ 1PN đến 3PN.",
+        "Seren: 23 tầng điển hình × 12 căn = đúng 276 căn.",
+        "Lavish: 26 tầng điển hình × 12 căn = 312 căn.",
+      ]),
+      tieuDe("Chi tiết hoàn thiện khu chung"),
+      danhSach([
+        "Lavish: mặt tiền lam nhôm phong cách Modern Luxury; cửa căn hộ 1,5 cánh, chống cháy 60 phút.",
+        "Seren: thang hàng có cửa chống cháy; 2 hầm thông; sảnh chính có Rabean Café; sảnh đón khách tông gỗ ấm.",
+      ]),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Khách so thang máy: Lavish trung bình bao nhiêu căn một thang?",
+        dung: "1,5 căn",
+        sai:  [
+          "2 căn",
+          "2,4 căn",
+          "3 căn",
+        ],
+      },
+      {
+        hoi:  "Khách Seren hỏi một sàn bao nhiêu căn trên mỗi thang cư dân.",
+        dung: "3 căn",
+        sai:  [
+          "1,5 căn",
+          "2,4 căn",
+          "4 căn",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi Lavish có bao nhiêu căn hộ.",
+        dung: "324",
+        sai:  [
+          "276",
+          "312",
+          "348",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi Seren có bao nhiêu căn hộ.",
+        dung: "276",
+        sai:  [
+          "264",
+          "300",
+          "324",
+        ],
+      },
+      {
+        hoi:  "Khách muốn ở tầng điển hình cao nhất của Lavish. Đó là tầng mấy?",
+        dung: "28",
+        sai:  [
+          "25",
+          "29",
+          "30",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi Seren cao bao nhiêu tầng.",
+        dung: "25",
+        sai:  [
+          "23",
+          "28",
+          "30",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi cửa căn hộ Lavish chịu lửa bao lâu.",
+        dung: "60 phút",
+        sai:  [
+          "45 phút",
+          "90 phút",
+          "120 phút",
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     BÀI 3: ĐỌC DIỆN TÍCH
+     ------------------------------------------------------------------ */
+  {
+    ma: "dien-tich",
+    ten: "Đọc diện tích",
+    tomTat: "Tim tường, thông thủy, tỷ lệ sử dụng",
+
+    noiDung: [
+      tieuDe("Hai con số của mỗi căn"),
+      danhSach([
+        "<b>Tim tường</b>: đo từ tim tường bao và tường ngăn giữa các căn, nên có cả một phần bề dày tường.",
+        "<b>Thông thủy</b>: phần sử dụng được bên trong căn. Đây là con số khách thực sự ở.",
+      ]),
+      ghiChu("Công thức: tỷ lệ sử dụng = thông thủy ÷ tim tường. Ví dụ 2PN Seren: 76,3 ÷ 82,7 = 92,3%."),
+      tieuDe("Cách nói với khách"),
+      danhSach([
+        "Luôn đọc đủ cặp số và nói rõ số nào là số nào.",
+        "Khi so với dự án khác, so cùng một loại diện tích.",
+        "Số chính thức là số ghi trong hợp đồng.",
+      ]),
+      tieuDe("Tổng phòng nhỏ hơn thông thủy"),
+      doan("Cộng các phòng, WC và lô gia được liệt kê thường vẫn thiếu so với thông thủy. Phần chênh là diện tích khác không được kê tên trong bảng. Mục <b>Tra căn</b> tính sẵn phần này."),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Khách được báo căn “106,5 m²” và hỏi thực dùng bao nhiêu.",
+        dung: "98,6 m²",
+        sai:  [
+          "96,8 m²",
+          "99,5 m²",
+          "101,3 m²",
+        ],
+      },
+      {
+        hoi:  "Khách nhớ căn mình xem thông thủy 129,4 m². Tim tường là?",
+        dung: "138,5 m²",
+        sai:  [
+          "136,5 m²",
+          "139,4 m²",
+          "135,8 m²",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi 2PN loại 85 m² Lavish dùng được hơn 2PN loại 82,7 m² Seren bao nhiêu.",
+        dung: "2,3 m²",
+        sai:  [
+          "1,7 m²",
+          "2,8 m²",
+          "3,1 m²",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi căn 95,1 m² tim tường thực dùng bao nhiêu.",
+        dung: "88,4 m²",
+        sai:  [
+          "86,4 m²",
+          "89,6 m²",
+          "87,2 m²",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi Dual-key 133,2 m² thực dùng bao nhiêu.",
+        dung: "124,5 m²",
+        sai:  [
+          "124,7 m²",
+          "125,4 m²",
+          "123,8 m²",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi tỷ lệ thực dùng của căn 1PN Seren gần mức nào.",
+        dung: "91%",
+        sai:  [
+          "88%",
+          "94%",
+          "96%",
+        ],
+      },
+      {
+        hoi:  "Khách so hai loại 3PN Seren: chênh thực dùng bao nhiêu?",
+        dung: "12,4 m²",
+        sai:  [
+          "8,0 m²",
+          "10,6 m²",
+          "14,2 m²",
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     BÀI 4: MẶT BẰNG LAVISH
+     ------------------------------------------------------------------ */
+  {
+    ma: "mb-lavish",
+    ten: "Mặt bằng Lavish",
+    tomTat: "12 vị trí SM2.01 – SM2.12",
+
+    noiDung: [
+      bang(
+        ["Mã", "Loại", "Tim tường", "Thông thủy"],
+        [
+          ["01", "3PN Dual-key", "133,2", "124,5"],
+          ["02", "4PN sân vườn", "155,3", "145,2"],
+          ["03", "4PN", "156,4", "146,3"],
+          ["04", "3PN", "138,5", "129,4"],
+          ["05", "3PN", "138,5", "129,4"],
+          ["06", "4PN", "156,4", "146,3"],
+          ["07", "4PN sân vườn", "155,3", "145,2"],
+          ["08", "3PN sân vườn", "132,7", "124,7"],
+          ["09", "2PN", "85,0", "78,6"],
+          ["10", "2PN", "85,8", "79,3"],
+          ["11", "2PN", "85,8", "79,3"],
+          ["12", "2PN", "85,0", "78,6"],
+        ]
+      ),
+      tieuDe("Cách nhớ"),
+      danhSach([
+        "Bốn căn 2PN liền số: 09 – 12.",
+        "Cặp đối xứng số liệu: 02 và 07 (4PN sân vườn), 03 và 06 (4PN), 04 và 05 (3PN).",
+        "Hai căn chỉ có một: 01 (Dual-key) và 08 (3PN sân vườn).",
+      ]),
+      ghiChu("Căn 2PN SM2.09 và SM2.12: thông thủy chốt là <b>78,6 m²</b>. Chú thích màu trên tờ gập in 78,4, không dùng số này."),
+      ghiChu("Căn Duplex chưa có mặt bằng. Không tự đoán diện tích hay bố cục."),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Khách chỉ đủ tài chính cho căn nhỏ nhất ở Lavish. Mã nào phù hợp?",
+        dung: "SM2.12",
+        sai:  [
+          "SM2.10",
+          "SM2.11",
+          "SM2.08",
+        ],
+      },
+      {
+        hoi:  "Khách cần Dual-key. Mã nào?",
+        dung: "SM2.01",
+        sai:  [
+          "SM2.02",
+          "SM2.08",
+          "SM2.12",
+        ],
+      },
+      {
+        hoi:  "Khách 3PN muốn mọi WC rộng, WC lớn nhất trên 6 m². Mã nào?",
+        dung: "SM2.04",
+        sai:  [
+          "SM2.01",
+          "SM2.08",
+          "SM2.03",
+        ],
+      },
+      {
+        hoi:  "Khách có bộ sofa lớn, hỏi khu khách bếp rộng nhất ở một căn Lavish là bao nhiêu.",
+        dung: "47,9 m²",
+        sai:  [
+          "47,1 m²",
+          "43,1 m²",
+          "39,6 m²",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi lô gia sân vườn của căn 4PN sân vườn (chỉ tính lô gia sân vườn).",
+        dung: "15,3 m²",
+        sai:  [
+          "15,0 m²",
+          "18,0 m²",
+          "20,7 m²",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi phòng ngủ master của 3PN sân vườn Lavish.",
+        dung: "20,9 m²",
+        sai:  [
+          "17,6 m²",
+          "18,0 m²",
+          "16,1 m²",
+        ],
+      },
+      {
+        hoi:  "Khách 3PN phơi đồ nhiều, hỏi lô gia lớn nhất của căn SM2.04 rộng bao nhiêu.",
+        dung: "9,1 m²",
+        sai:  [
+          "6,8 m²",
+          "6,1 m²",
+          "7,7 m²",
+        ],
+      },
+      {
+        hoi:  "Khách 2PN muốn loại rộng nhất. Mã nào đáp ứng?",
+        dung: "SM2.11",
+        sai:  [
+          "SM2.09",
+          "SM2.12",
+          "SM2.08",
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     BÀI 5: MẶT BẰNG SEREN
+     ------------------------------------------------------------------ */
+  {
+    ma: "mb-seren",
+    ten: "Mặt bằng Seren",
+    tomTat: "12 vị trí SM3.01 – SM3.12",
+
+    noiDung: [
+      bang(
+        ["Mã", "Loại", "Tim tường", "Thông thủy"],
+        [
+          ["01", "3PN", "119,0", "111,0"],
+          ["02", "2PN", "82,7", "76,3"],
+          ["03", "2PN", "82,7", "76,3"],
+          ["04", "3PN", "119,0", "111,0"],
+          ["05", "2PN sân vườn", "95,1", "88,4"],
+          ["06", "1PN", "51,4", "47,0"],
+          ["07", "3PN", "106,5", "98,6"],
+          ["08", "2PN", "82,5", "76,2"],
+          ["09", "2PN", "82,5", "76,2"],
+          ["10", "3PN", "106,5", "98,6"],
+          ["11", "1PN", "51,4", "47,0"],
+          ["12", "2PN sân vườn", "95,1", "88,4"],
+        ]
+      ),
+      tieuDe("Cách nhớ"),
+      danhSach([
+        "1PN: 06 và 11.",
+        "2PN sân vườn: 05 và 12.",
+        "3PN lớn 111 m²: 01, 04. 3PN nhỏ 98,6 m²: 07, 10.",
+        "2PN thường: 02, 03 (76,3) và 08, 09 (76,2).",
+      ]),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Khách sống một mình cần 1PN. Mã nào đúng?",
+        dung: "SM3.11",
+        sai:  [
+          "SM3.05",
+          "SM3.08",
+          "SM3.07",
+        ],
+      },
+      {
+        hoi:  "Khách muốn 2PN sân vườn ở Seren. Mã nào?",
+        dung: "SM3.12",
+        sai:  [
+          "SM3.11",
+          "SM3.09",
+          "SM3.02",
+        ],
+      },
+      {
+        hoi:  "Khách 3PN muốn thực dùng dưới 100 m². Mã nào?",
+        dung: "SM3.10",
+        sai:  [
+          "SM3.04",
+          "SM3.01",
+          "SM3.05",
+        ],
+      },
+      {
+        hoi:  "Khách 3PN Seren ưu tiên khu khách bếp rộng, hỏi loại rộng hơn được bao nhiêu.",
+        dung: "34,4 m²",
+        sai:  [
+          "28,2 m²",
+          "39,5 m²",
+          "43,1 m²",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi phòng master của 3PN loại lớn ở Seren.",
+        dung: "21,2 m²",
+        sai:  [
+          "18,5 m²",
+          "20,9 m²",
+          "17,6 m²",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi lô gia sân vườn căn 2PN Seren.",
+        dung: "18 m²",
+        sai:  [
+          "15 m²",
+          "9 m²",
+          "12 m²",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi lô gia căn 3PN 111 m².",
+        dung: "4,3 m²",
+        sai:  [
+          "5,4 m²",
+          "6,4 m²",
+          "3,7 m²",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi khu khách, ăn, bếp của 1PN.",
+        dung: "26 m²",
+        sai:  [
+          "19 m²",
+          "21 m²",
+          "32 m²",
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     BÀI 6: HƯỚNG LÔ GIA
+     ------------------------------------------------------------------ */
+  {
+    ma: "huong",
+    ten: "Hướng lô gia",
+    tomTat: "Hướng của từng trục ở hai tòa",
+
+    noiDung: [
+      ghiChu("Đây là hướng <b>lô gia</b>. Tài liệu không nêu hướng cửa chính, đừng suy ra."),
+      tieuDe("Lavish SM2"),
+      bang(
+        ["Trục", "Loại", "Lô gia chính", "Lô gia phụ"],
+        [
+          ["01", "3PN Dual-key", "Tây", "Nam"],
+          ["02", "4PN sân vườn", "Tây", "Bắc"],
+          ["03", "4PN", "Đông", "Bắc"],
+          ["04", "3PN", "Đông", "Đông"],
+          ["05", "3PN", "Bắc", "Bắc"],
+          ["06", "4PN", "Bắc", "Đông"],
+          ["07", "4PN sân vườn", "Nam", "Đông"],
+          ["08", "3PN sân vườn", "Nam", "Không có"],
+          ["09 – 12", "2PN", "Tây Nam", "Tây Nam"],
+        ]
+      ),
+      tieuDe("Seren SM3"),
+      bang(
+        ["Trục", "Loại", "Hướng", "Số lô gia"],
+        [
+          ["01, 04", "3PN", "Bắc", "1"],
+          ["02, 03", "2PN", "Bắc", "2"],
+          ["05", "2PN sân vườn", "Đông", "1"],
+          ["06", "1PN", "Đông", "1"],
+          ["07", "3PN", "Nam", "1"],
+          ["08, 09", "2PN", "Nam", "2"],
+          ["10", "3PN", "Nam", "1"],
+          ["11", "1PN", "Tây", "1"],
+          ["12", "2PN sân vườn", "Tây", "1"],
+        ]
+      ),
+      tieuDe("Cách nhớ"),
+      danhSach([
+        "Lavish: cả bốn căn 2PN đều hướng Tây Nam.",
+        "Seren đi theo cụm trục: 01–04 Bắc, 05–06 Đông, 07–10 Nam, 11–12 Tây.",
+      ]),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Khách 3PN Lavish muốn cả hai lô gia đón nắng sáng. Mã nào?",
+        dung: "SM2.04",
+        sai:  [
+          "SM2.05",
+          "SM2.01",
+          "SM2.08",
+        ],
+      },
+      {
+        hoi:  "Khách chọn Dual-key, hỏi lô gia chính quay hướng nào.",
+        dung: "Tây",
+        sai:  [
+          "Đông",
+          "Nam",
+          "Bắc",
+        ],
+      },
+      {
+        hoi:  "Khách 4PN muốn lô gia chính Bắc, phụ Đông. Mã nào?",
+        dung: "SM2.06",
+        sai:  [
+          "SM2.03",
+          "SM2.07",
+          "SM2.02",
+        ],
+      },
+      {
+        hoi:  "Khách 4PN sân vườn ngại hướng Tây. Mã nào?",
+        dung: "SM2.07",
+        sai:  [
+          "SM2.02",
+          "SM2.03",
+          "SM2.06",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi lô gia các căn 2PN Lavish quay hướng nào.",
+        dung: "Tây Nam",
+        sai:  [
+          "Đông Nam",
+          "Đông Bắc",
+          "Tây Bắc",
+        ],
+      },
+      {
+        hoi:  "Khách muốn 2PN sân vườn Seren tránh hướng Tây. Mã nào?",
+        dung: "SM3.05",
+        sai:  [
+          "SM3.12",
+          "SM3.07",
+          "SM3.02",
+        ],
+      },
+      {
+        hoi:  "Khách muốn 2PN thường ở Seren hướng Nam. Mã nào?",
+        dung: "SM3.09",
+        sai:  [
+          "SM3.03",
+          "SM3.07",
+          "SM3.05",
+        ],
+      },
+      {
+        hoi:  "Khách muốn 1PN đón nắng sáng. Mã nào?",
+        dung: "SM3.06",
+        sai:  [
+          "SM3.11",
+          "SM3.05",
+          "SM3.01",
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     BÀI 7: BÀN GIAO HOÀN THIỆN
+     ------------------------------------------------------------------ */
+  {
+    ma: "hoan-thien",
+    ten: "Bàn giao hoàn thiện",
+    tomTat: "Vật liệu liền tường và căn sân vườn, hai tòa",
+
+    noiDung: [
+      ghiChu("Tiêu chuẩn bàn giao của <b>Seren giống Lavish</b>, đã xác nhận."),
+      tieuDe("Sàn, tường, trần"),
+      bang(
+        ["Khu vực", "Sàn", "Tường", "Trần"],
+        [
+          ["Khách, ngủ", "Gỗ công nghiệp + len", "Sơn nước", "Thạch cao sơn bả"],
+          ["Bếp", "Granite chống trơn", "Sơn nước", "Thạch cao chống ẩm"],
+          ["WC", "Granite chống trơn", "Gạch granite", "Thạch cao chống ẩm"],
+          ["Lô gia", "Porcelain chống trơn", "Sơn nước", "Sơn bả"],
+        ]
+      ),
+      danhSach([
+        "Sàn gỗ: Wilson, Newsky, Hansol. Gạch: Changyih, Taicera, Viglacera.",
+        "Sơn: Valspar, Nippon, Jotun. Trần, khung: Vĩnh Tường, Boral/Knauf/Zinca Pro.",
+      ]),
+      tieuDe("Bếp"),
+      bang(
+        ["Hạng mục", "Chi tiết"],
+        [
+          ["Tủ bếp", "Gỗ công nghiệp: An Cường, Formica, Minh Long"],
+          ["Mặt bàn", "Đá nhân tạo hoặc granite: Vicostone hoặc nhập khẩu tương đương"],
+          ["Bếp từ, hút mùi", "Hafele, Electrolux, Fagor, Brandt"],
+          ["Chậu, vòi", "Hafele, Teka, Grohe"],
+          ["Phụ kiện", "Hafele, Cariny, Blum"],
+        ]
+      ),
+      tieuDe("Vệ sinh và nội thất"),
+      danhSach([
+        "Sứ, sen vòi: Grohe, Toto, Axent & Innoci.",
+        "Vách tắm đứng kính cường lực; tủ lavabo gỗ chống ẩm và gương.",
+        "Nước nóng cục bộ từng WC, bình Ariston hoặc Ferroli.",
+        "Tủ quần áo ở phòng ngủ chính. Tài liệu không liệt kê tủ cho phòng ngủ khác, cũng không có giường, sofa, bàn ăn.",
+      ]),
+      canhBao("Danh mục là “hoặc tương đương”, có thể đổi quy cách và thương hiệu. Không hứa đúng một hãng."),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Khách hỏi sàn phòng ngủ căn hoàn thiện.",
+        dung: "Gỗ công nghiệp",
+        sai:  [
+          "Gạch granite",
+          "Gạch porcelain",
+          "Sàn nhựa vinyl",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi sàn lô gia lát gạch gì.",
+        dung: "Porcelain chống trơn",
+        sai:  [
+          "Granite chống trơn",
+          "Ceramic chống trơn",
+          "Terrazzo chống trơn",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi hãng nào có trong danh mục sàn gỗ.",
+        dung: "Hansol",
+        sai:  [
+          "Vicostone",
+          "Taicera",
+          "Jotun",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi hãng nào có trong danh mục chậu, vòi rửa bếp.",
+        dung: "Teka",
+        sai:  [
+          "Blum",
+          "Fagor",
+          "Vicostone",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi hãng nào có trong danh mục bếp từ, hút mùi.",
+        dung: "Fagor",
+        sai:  [
+          "Teka",
+          "Cariny",
+          "Blum",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi hãng nào có trong danh mục gỗ cửa và tủ.",
+        dung: "Minh Long",
+        sai:  [
+          "Newsky",
+          "Minh Việt",
+          "Viglacera",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi tường WC căn hoàn thiện làm bằng gì.",
+        dung: "Gạch granite",
+        sai:  [
+          "Gạch ceramic",
+          "Gạch porcelain",
+          "Đá marble",
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     BÀI 8: BÀN GIAO THÔ VÀ SO SÁNH
+     ------------------------------------------------------------------ */
+  {
+    ma: "tho",
+    ten: "Bàn giao thô và so sánh",
+    tomTat: "Có gì, không có gì",
+
+    noiDung: [
+      bang(
+        ["Hạng mục", "Hoàn thiện", "Thô"],
+        [
+          ["Sàn trong nhà", "Gỗ, gạch", "Bê tông đã cán phẳng"],
+          ["Sàn WC, lô gia", "Gạch", "Chống thấm, cán nền"],
+          ["Tường trong", "Sơn, gạch", "Chỉ trát mặt trong tường bao; tường ngăn và WC không trát"],
+          ["Trần trong", "Thạch cao", "Bê tông, không trát"],
+          ["Lô gia", "Hoàn thiện", "Tường trát bả sơn, trần sơn bả"],
+          ["Cửa chính + khóa thông minh", "Có", "Có"],
+          ["Cửa sổ, cửa lô gia Low-E", "Có", "Có"],
+          ["Cửa phòng, cửa WC", "Có", "Không"],
+          ["Bếp, thiết bị vệ sinh, nội thất", "Có", "Không"],
+          ["Điều hòa", "Âm trần 2 chiều", "Không"],
+          ["Ống cấp thoát nước", "Có", "Có"],
+          ["Điện, mạng", "Theo thiết kế", "Đầu chờ đến tủ điện chính"],
+          ["Video doorphone", "Có", "Có"],
+          ["Đầu báo cháy, chữa cháy", "Có", "Có"],
+          ["Lan can kính, louver", "Có", "Có"],
+        ]
+      ),
+      ghiChu("Câu nhớ: bản thô vẫn có <b>cửa chính, cửa kính, PCCC, ống nước, chuông hình, lan can</b>. Phần ruột căn nhà khách tự làm."),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Khách nhận bản thô hỏi hạng mục nào đã có sẵn.",
+        dung: "Video doorphone",
+        sai:  [
+          "Điều hòa",
+          "Cửa phòng vệ sinh",
+          "Tủ bếp",
+        ],
+      },
+      {
+        hoi:  "Khách lập dự toán từ bản thô. Hạng mục nào phải tự sắm?",
+        dung: "Cửa ngăn phòng",
+        sai:  [
+          "Cửa sổ",
+          "Cửa ra lô gia",
+          "Lan can lô gia",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi sàn WC bản thô đang ở trạng thái nào.",
+        dung: "Đã chống thấm, đã cán nền",
+        sai:  [
+          "Đã chống thấm, chưa cán nền",
+          "Chưa chống thấm, đã cán nền",
+          "Chưa chống thấm, chưa cán nền",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi tường nào trong căn bản thô chưa được trát.",
+        dung: "Tường ngăn trong căn",
+        sai:  [
+          "Mặt trong tường bao",
+          "Tường lô gia",
+          "Không có tường nào",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi trần trong nhà của bản thô.",
+        dung: "Bê tông, không trát",
+        sai:  [
+          "Bê tông, đã trát",
+          "Thạch cao, chưa sơn",
+          "Thạch cao, đã sơn",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi điện, mạng bản thô cấp đến đâu.",
+        dung: "Tủ điện chính",
+        sai:  [
+          "Từng phòng",
+          "Hộp kỹ thuật tầng",
+          "Từng ổ cắm",
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     BÀI 9: HỆ THỐNG KỸ THUẬT
+     ------------------------------------------------------------------ */
+  {
+    ma: "he-thong",
+    ten: "Hệ thống kỹ thuật",
+    tomTat: "Cửa, khóa, điện, nước, lạnh, PCCC",
+
+    noiDung: [
+      bang(
+        ["Hệ thống", "Thông số", "Hãng nêu trong tài liệu"],
+        [
+          ["Cửa chính", "Gỗ công nghiệp chống cháy", "An Cường, Formica, Minh Long"],
+          ["Khóa", "Mã số, thẻ từ, vân tay, chìa, Face ID; kết nối điện thoại", "Bosch, Hafele, Kaadas"],
+          ["Cửa sổ, lô gia", "Khung nhôm, kính hộp Low-E", "Eurowindow, BM Window, Ngọc Diệp, Sunspace, Sinh Nam Metal"],
+          ["Cấp nước", "Ống PPR", "Tiền Phong, Đệ Nhất, Bình Minh"],
+          ["Thoát nước", "Ống uPVC", "Tiền Phong, Đệ Nhất, Bình Minh"],
+          ["Cáp điện", "Theo thiết kế", "LS Vina, Cadivi, Taisin"],
+          ["Ổ cắm, công tắc", "Điện, điện thoại, internet, TV", "Schneider, Hager, Legrand, Panasonic"],
+          ["Đèn", "Chiếu sáng", "Fawookidi, Duhal, AC"],
+          ["Chuông hình", "Gọi xuống tầng 1, có màn hình", "Panasonic, Comax, Aiphone"],
+          ["Điều hòa", "Âm trần 2 chiều", "Mitsubishi Heavy, Toshiba, LG, Samsung"],
+          ["PCCC", "Báo và chữa cháy tại khách, ngủ, bếp", "Notifier, Honeywell, Hochiki"],
+          ["Lan can lô gia", "Kính cường lực", "Việt Nhật, Hải Long, Hồng Phúc"],
+          ["Louver", "Kim loại sơn tĩnh điện hoặc epoxy", "Theo thiết kế"],
+          ["Trần", "Cao 2,7 m", "–"],
+          ["Đỗ xe", "Khoảng 1 ô tô/căn", "–"],
+        ]
+      ),
+      tieuDe("Chưa có trong tài liệu"),
+      danhSach([
+        "Chiều cao tầng.",
+        "Công suất điện mỗi căn, máy phát dự phòng.",
+        "Công suất điều hòa, số lượng dàn lạnh.",
+        "Xử lý nước, cấp gas, thu rác.",
+      ]),
+      doan("Khách hỏi các mục này: ghi lại và hỏi chủ đầu tư, không trả lời theo suy đoán."),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Khách hỏi hãng điều hòa nào có trong danh mục.",
+        dung: "Mitsubishi Heavy",
+        sai:  [
+          "Fujitsu General",
+          "Panasonic",
+          "Daikin",
+        ],
+      },
+      {
+        hoi:  "Khách là kỹ sư PCCC, hỏi hãng thiết bị báo cháy.",
+        dung: "Hochiki",
+        sai:  [
+          "Comax",
+          "Hager",
+          "Taisin",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi ống cấp nước dùng loại gì.",
+        dung: "PPR",
+        sai:  [
+          "uPVC",
+          "HDPE",
+          "PEX",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi hãng nào cung cấp cáp điện.",
+        dung: "Cadivi",
+        sai:  [
+          "Comax",
+          "Duhal",
+          "Kaadas",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi hãng nào KHÔNG thuộc danh mục khung cửa sổ.",
+        dung: "Xingfa",
+        sai:  [
+          "Eurowindow",
+          "Sunspace",
+          "Ngọc Diệp",
+        ],
+      },
+      {
+        hoi:  "Khách muốn đóng tủ kịch trần, hỏi trần cao bao nhiêu.",
+        dung: "2,7 m",
+        sai:  [
+          "2,6 m",
+          "2,9 m",
+          "3,0 m",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi khóa cửa thông minh có bao nhiêu cách mở được công bố.",
+        dung: "5",
+        sai:  [
+          "3",
+          "4",
+          "6",
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     BÀI 10: VẬT LIỆU XANH VÀ EDGE
+     ------------------------------------------------------------------ */
+  {
+    ma: "edge",
+    ten: "Vật liệu xanh và EDGE",
+    tomTat: "Chứng chỉ, 4 nhóm vật liệu, cách nói đúng",
+
+    noiDung: [
+      doan("<b>EDGE</b> là tiêu chuẩn công trình xanh của IFC, nhắm vào tiết kiệm năng lượng, giảm tiêu thụ nước và tối ưu vật liệu. Dự án <b>đã có chứng chỉ EDGE</b>. Tài liệu dự án nêu cấp độ 1."),
+      bang(
+        ["Cấp (theo IFC)", "Yêu cầu"],
+        [
+          ["1. EDGE Certified", "Tiết kiệm tối thiểu 20% năng lượng, nước và carbon hàm chứa trong vật liệu"],
+          ["2. EDGE Advanced", "Đạt cấp 1 và tiết kiệm từ 40% năng lượng"],
+          ["3. Zero Carbon", "Cấp 2 và bù đủ 100% bằng năng lượng tái tạo hoặc tín chỉ carbon"],
+        ]
+      ),
+      nguon("Bảng cấp độ lấy từ <a href=\"https://edgebuildings.com/wp-content/uploads/2026/08/IFC0127-2026-Brochures-European-Brochure-English-R11-HIGH-RES.pdf\" target=\"_blank\" rel=\"noopener\">brochure EDGE của IFC</a>, không nằm trong tài liệu dự án."),
+      tieuDe("Bốn nhóm vật liệu"),
+      bang(
+        ["Vật liệu", "Lợi ích được nêu"],
+        [
+          ["Gỗ công nghiệp MDF", "Bền, ít phải thay; phát thải formaldehyde thấp"],
+          ["Gạch không nung", "Tiết kiệm tài nguyên, sản xuất sạch, cách nhiệt"],
+          ["Kính hộp Low-E", "Cách âm, cách nhiệt, giảm tia hồng ngoại và tử ngoại"],
+          ["Sơn nội ngoại thất", "Bền màu, kháng UV, cách nhiệt, đỡ chi phí bảo dưỡng"],
+        ]
+      ),
+      ghiChu("Kính hộp Low-E: cách nhiệt <b>trên 90%</b>."),
+      ghiChu("EDGE có chứng chỉ sơ bộ (giai đoạn thiết kế) và chứng chỉ chính thức (sau khi kiểm tra công trình). Khách hỏi kỹ thì xin bản chứng chỉ để trả lời đúng loại và cấp."),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Khách hỏi tổ chức cấp chứng chỉ EDGE.",
+        dung: "IFC",
+        sai:  [
+          "WorldGBC",
+          "USGBC",
+          "VGBC",
+        ],
+      },
+      {
+        hoi:  "Khách đọc tiếng Anh hỏi EDGE viết tắt của gì.",
+        dung: "Excellence in Design for Greater Efficiencies",
+        sai:  [
+          "Excellence in Design for Green Environments",
+          "Efficient Design for Greater Excellence",
+          "Environmental Design for Greater Efficiencies",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi việc nào KHÔNG thuộc trọng tâm của EDGE.",
+        dung: "Xử lý rác thải",
+        sai:  [
+          "Tiết kiệm năng lượng",
+          "Giảm tiêu thụ nước",
+          "Tối ưu vật liệu",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi vật liệu nào KHÔNG nằm trong 4 nhóm “xanh từ lõi”.",
+        dung: "Thạch cao chống ẩm",
+        sai:  [
+          "Gỗ MDF",
+          "Gạch không nung",
+          "Sơn nội ngoại thất",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi kính Low-E cách nhiệt đến mức nào.",
+        dung: "Trên 90%",
+        sai:  [
+          "Trên 70%",
+          "Trên 80%",
+          "Trên 95%",
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     BÀI 11: TIỆN ÍCH VÀ CẢNH QUAN
+     ------------------------------------------------------------------ */
+  {
+    ma: "tien-ich",
+    ten: "Tiện ích và cảnh quan",
+    tomTat: "Trong nhà, ngoài trời, kích thước bể bơi",
+
+    noiDung: [
+      tieuDe("Bể bơi bốn mùa"),
+      bang(
+        ["Thông số", "Giá trị"],
+        [
+          ["Kích thước", "30 × 14 m"],
+          ["Diện tích", "412 m²"],
+          ["Độ sâu người lớn", "1,2 m"],
+          ["Độ sâu trẻ em", "0,45 m"],
+        ]
+      ),
+      tieuDe("Trong nhà"),
+      doan("Gym, tổ hợp Aerobic & Yoga, Kid Cafe, Gaming Zone, sinh hoạt cộng đồng, khu thư giãn, khu đọc sách."),
+      tieuDe("Ngoài trời"),
+      danhSach([
+        "<b>Cảnh quan:</b> quảng trường, đài phun nước, suối Harmonia, cầu Lumis, cầu Sunset, artwork.",
+        "<b>Thể thao:</b> gym ngoài trời, sân pickleball, bóng rổ, không gian đa năng.",
+        "<b>Thư giãn:</b> chòi nghỉ Rhythm, vườn thư giãn, vườn khô, vườn dạo, đường dạo.",
+        "<b>Gia đình:</b> Lala Camping BBQ, sân chơi liên hoàn, sân chơi nước, xích đu.",
+      ]),
+      ghiChu("Số hạng mục tiện ích ngoại khu: <b>30+</b>."),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Khách hỏi kích thước bể bơi bốn mùa.",
+        dung: "30 × 14 m",
+        sai:  [
+          "30 × 12 m",
+          "25 × 14 m",
+          "25 × 12 m",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi diện tích bể bơi.",
+        dung: "412 m²",
+        sai:  [
+          "360 m²",
+          "450 m²",
+          "520 m²",
+        ],
+      },
+      {
+        hoi:  "Khách có con nhỏ hỏi độ sâu khu trẻ em.",
+        dung: "0,45 m",
+        sai:  [
+          "0,35 m",
+          "0,6 m",
+          "0,8 m",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi cầu cảnh quan nối Lavish với tòa kế cận.",
+        dung: "Cầu Sunset",
+        sai:  [
+          "Cầu Lumis",
+          "Cầu Rhythm",
+          "Cầu Harmonia",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi tên dòng suối trong công viên.",
+        dung: "Harmonia",
+        sai:  [
+          "Lumis",
+          "Rhythm",
+          "Lala",
+        ],
+      },
+      {
+        hoi:  "Khách muốn con tự học ngoài căn hộ. Khu nào?",
+        dung: "Learning Zone",
+        sai:  [
+          "Gaming Zone",
+          "Recreation Room",
+          "Kid Cafe",
+        ],
+      },
+      {
+        hoi:  "Khách hỏi tiện ích nào sau đây nằm TRONG NHÀ.",
+        dung: "Gaming Zone",
+        sai:  [
+          "Lala Camping BBQ",
+          "Chòi nghỉ Rhythm",
+          "Sân Pickle ball",
+        ],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     BÀI 12: TÌNH HUỐNG THỰC TẾ
+     ------------------------------------------------------------------ */
+  {
+    ma: "tinh-huong",
+    ten: "Tình huống thực tế",
+    tomTat: "Trả lời khách mà không nói quá",
+
+    noiDung: [
+      khachHoi("“Nhà 85 m² mà sao đo chỉ có 78?”",
+               "85,0 là tim tường, 78,6 là thông thủy, tức phần sử dụng được."),
+      khachHoi("“Căn Seren bàn giao giống Lavish chứ?”",
+               "Dạ, tiêu chuẩn bàn giao của Seren giống Lavish. Quy cách chính thức ghi trong hợp đồng."),
+      khachHoi("“Lắp đúng khóa Bosch nhé?”",
+               "Hãng dự kiến là Bosch, Hafele, Kaadas hoặc tương đương. Quy cách chính thức ghi trong hợp đồng."),
+      khachHoi("“Lô gia sân vườn 2PN bao nhiêu mét?”",
+               "Lô gia sân vườn căn 2PN Seren là 18 m²."),
+      khachHoi("“Tòa này được cấp chứng chỉ xanh chưa?”",
+               "Dự án đã có chứng chỉ EDGE của IFC."),
+      khachHoi("“Trần cao bao nhiêu?”",
+               "Dạ 2,7 m."),
+      khachHoi("“Xe ô tô để đâu cho đủ?”",
+               "Dự án có khoảng 1 chỗ ô tô cho mỗi căn."),
+      tieuDe("Ba nguyên tắc"),
+      danhSach([
+        "Số nào cũng nói rõ loại và nguồn.",
+        "Thiếu dữ liệu thì hẹn xác nhận.",
+        "Hợp đồng là căn cứ cuối cùng.",
+      ]),
+    ],
+
+    cauHoi: [
+      {
+        hoi:  "Gia đình 4 người muốn 2PN thường hướng Nam ở Seren, hỏi thực dùng.",
+        dung: "76,2 m²",
+        sai:  [
+          "76,3 m²",
+          "78,6 m²",
+          "79,3 m²",
+        ],
+      },
+      {
+        hoi:  "Khách cần 3PN lô gia hướng Nam, thực dùng dưới 100 m². Mã nào?",
+        dung: "SM3.07",
+        sai:  [
+          "SM3.04",
+          "SM3.01",
+          "SM2.07",
+        ],
+      },
+      {
+        hoi:  "Gia đình cần 3PN, hai lô gia cùng hướng Bắc, không lấy sân vườn. Mã nào?",
+        dung: "SM2.05",
+        sai:  [
+          "SM2.04",
+          "SM3.01",
+          "SM2.06",
+        ],
+      },
+      {
+        hoi:  "Khách cần sân vườn và đúng 3 phòng ngủ. Mã nào?",
+        dung: "SM2.08",
+        sai:  [
+          "SM2.07",
+          "SM2.01",
+          "SM2.04",
+        ],
+      },
+      {
+        hoi:  "Khách 4PN muốn lô gia chính Đông, phụ Bắc. Mã nào?",
+        dung: "SM2.03",
+        sai:  [
+          "SM2.06",
+          "SM2.02",
+          "SM2.04",
+        ],
+      },
+      {
+        hoi:  "Khách muốn nắng sớm và có sân vườn, chỉ cần 2PN. Mã nào?",
+        dung: "SM3.05",
+        sai:  [
+          "SM3.12",
+          "SM2.08",
+          "SM2.09",
+        ],
+      },
+    ],
+  },
+];
+
+
+/* ====================================================================
+   A3. CÂU HỎI QUẢN LÝ KIỂM TRA
+   "chuDe" là mã "ma" của một bài ở A2, dùng để báo chủ đề cần ôn
+   ==================================================================== */
+const CAU_QUAN_LY = [
+
+  // ----- Chủ đề: Khung dự án -----
+  {
+    chuDe: "khung",
+    hoi:  "Khách hỏi đơn vị tổng thầu thi công.",
+    dung: "Delta Group",
+    sai:  [
+      "Coteccons",
+      "Hòa Bình",
+      "CT TNHH CCU",
+    ],
+  },
+  {
+    chuDe: "khung",
+    hoi:  "Khách hỏi dự án có mấy tầng hầm và mật độ đỗ ô tô khoảng bao nhiêu chỗ mỗi căn.",
+    dung: "2 hầm, 1 chỗ",
+    sai:  [
+      "2 hầm, 2 chỗ",
+      "3 hầm, 1 chỗ",
+      "3 hầm, 2 chỗ",
+    ],
+  },
+
+  // ----- Chủ đề: Hai tòa Lavish và Seren -----
+  {
+    chuDe: "hai-toa",
+    hoi:  "Khách Seren chuyển tủ lớn. Tòa này có mấy thang hàng riêng?",
+    dung: "1",
+    sai:  [
+      "2",
+      "3",
+      "0",
+    ],
+  },
+  {
+    chuDe: "hai-toa",
+    hoi:  "Khách hỏi cửa căn hộ Lavish thiết kế mấy cánh.",
+    dung: "1,5",
+    sai:  [
+      "1,2",
+      "1,6",
+      "2,0",
+    ],
+  },
+
+  // ----- Chủ đề: Đọc diện tích -----
+  {
+    chuDe: "dien-tich",
+    hoi:  "Khách so 3PN SM2.04 với 3PN SM3.01: chênh thực dùng bao nhiêu?",
+    dung: "18,4 m²",
+    sai:  [
+      "19,5 m²",
+      "16,9 m²",
+      "21,1 m²",
+    ],
+  },
+  {
+    chuDe: "dien-tich",
+    hoi:  "Khách nghe “156,4 m²” hỏi thực dùng bao nhiêu.",
+    dung: "146,3 m²",
+    sai:  [
+      "145,2 m²",
+      "147,1 m²",
+      "143,8 m²",
+    ],
+  },
+
+  // ----- Chủ đề: Mặt bằng Lavish -----
+  {
+    chuDe: "mb-lavish",
+    hoi:  "Gia đình cần 4PN, muốn sân trồng rau, không chịu lô gia chính hướng Tây. Mã nào?",
+    dung: "SM2.07",
+    sai:  [
+      "SM2.02",
+      "SM2.06",
+      "SM2.03",
+    ],
+  },
+  {
+    chuDe: "mb-lavish",
+    hoi:  "Khách cần 3PN Lavish, hai lô gia hướng Bắc, hỏi phòng master rộng bao nhiêu.",
+    dung: "17,6 m²",
+    sai:  [
+      "20,9 m²",
+      "18,0 m²",
+      "16,2 m²",
+    ],
+  },
+  {
+    chuDe: "mb-lavish",
+    hoi:  "Khách chọn Dual-key, hỏi phòng ngủ nhỏ nhất rộng bao nhiêu.",
+    dung: "11,1 m²",
+    sai:  [
+      "10,7 m²",
+      "11,5 m²",
+      "12,3 m²",
+    ],
+  },
+  {
+    chuDe: "mb-lavish",
+    hoi:  "Khách đổi từ SM2.09 sang SM2.10 được thêm bao nhiêu thực dùng?",
+    dung: "0,7 m²",
+    sai:  [
+      "0,8 m²",
+      "1,3 m²",
+      "1,5 m²",
+    ],
+  },
+
+  // ----- Chủ đề: Mặt bằng Seren -----
+  {
+    chuDe: "mb-seren",
+    hoi:  "Khách đầu tư 1PN hỏi lô gia rộng khoảng bao nhiêu.",
+    dung: "4,3 m²",
+    sai:  [
+      "3,6 m²",
+      "4,7 m²",
+      "5,4 m²",
+    ],
+  },
+  {
+    chuDe: "mb-seren",
+    hoi:  "Khách xem SM3.02 muốn căn thực dùng gần bằng nhưng hướng Nam. Mã nào?",
+    dung: "SM3.08",
+    sai:  [
+      "SM3.07",
+      "SM3.05",
+      "SM3.03",
+    ],
+  },
+  {
+    chuDe: "mb-seren",
+    hoi:  "Khách 3PN Seren đòi master trên 20 m². Mã nào đáp ứng?",
+    dung: "SM3.04",
+    sai:  [
+      "SM3.07",
+      "SM3.10",
+      "SM3.05",
+    ],
+  },
+
+  // ----- Chủ đề: Hướng lô gia -----
+  {
+    chuDe: "huong",
+    hoi:  "Khách mệnh hợp hướng Đông, cần 2PN ở Seren. Thực dùng căn phù hợp?",
+    dung: "88,4 m²",
+    sai:  [
+      "76,3 m²",
+      "76,2 m²",
+      "98,6 m²",
+    ],
+  },
+  {
+    chuDe: "huong",
+    hoi:  "Khách Lavish đòi lô gia cả chính và phụ đều hướng Đông. Thực dùng căn phù hợp?",
+    dung: "129,4 m²",
+    sai:  [
+      "146,3 m²",
+      "124,5 m²",
+      "145,2 m²",
+    ],
+  },
+
+  // ----- Chủ đề: Bàn giao hoàn thiện -----
+  {
+    chuDe: "hoan-thien",
+    hoi:  "Khách lo nhà tắm ẩm mốc, hỏi trần WC căn hoàn thiện.",
+    dung: "Thạch cao chống ẩm",
+    sai:  [
+      "Thạch cao chống cháy",
+      "Nhôm chống ẩm",
+      "Nhôm chống cháy",
+    ],
+  },
+  {
+    chuDe: "hoan-thien",
+    hoi:  "Khách hỏi hãng nào có trong danh mục thiết bị vệ sinh.",
+    dung: "Axent & Innoci",
+    sai:  [
+      "Inax",
+      "American Standard",
+      "Cotto",
+    ],
+  },
+  {
+    chuDe: "hoan-thien",
+    hoi:  "Khách hỏi mặt bàn bếp dùng đá của hãng nào.",
+    dung: "Vicostone",
+    sai:  [
+      "Viglacera",
+      "Caesarstone",
+      "Changyih",
+    ],
+  },
+
+  // ----- Chủ đề: Bàn giao thô và so sánh -----
+  {
+    chuDe: "tho",
+    hoi:  "Khách Seren muốn tự làm nội thất nên lấy bản thô. Cửa nào khách phải tự lắp?",
+    dung: "Cửa phòng vệ sinh",
+    sai:  [
+      "Cửa chính căn hộ",
+      "Cửa sổ",
+      "Cửa ra lô gia",
+    ],
+  },
+  {
+    chuDe: "tho",
+    hoi:  "Khách bản thô hỏi lô gia được bàn giao đến mức nào ở phần trần.",
+    dung: "Sơn bả theo thiết kế",
+    sai:  [
+      "Bê tông không trát",
+      "Trát, chưa sơn",
+      "Thạch cao chống ẩm",
+    ],
+  },
+
+  // ----- Chủ đề: Hệ thống kỹ thuật -----
+  {
+    chuDe: "he-thong",
+    hoi:  "Khách hỏi hãng nào có trong danh mục bình nóng lạnh.",
+    dung: "Ferroli",
+    sai:  [
+      "Fagor",
+      "Fawookidi",
+      "Formica",
+    ],
+  },
+  {
+    chuDe: "he-thong",
+    hoi:  "Khách hỏi hãng đèn chiếu sáng trong danh mục.",
+    dung: "Duhal",
+    sai:  [
+      "Philips",
+      "Rạng Đông",
+      "Panasonic",
+    ],
+  },
+  {
+    chuDe: "he-thong",
+    hoi:  "Khách hỏi màn hình chuông cửa hãng nào có trong danh mục.",
+    dung: "Aiphone",
+    sai:  [
+      "Hikvision",
+      "Dahua",
+      "Kocom",
+    ],
+  },
+
+  // ----- Chủ đề: Vật liệu xanh và EDGE -----
+  {
+    chuDe: "edge",
+    hoi:  "Khách muốn nhà ít nóng ít ồn. Vật liệu nào đáp ứng trực tiếp cả hai?",
+    dung: "Kính hộp Low-E",
+    sai:  [
+      "Gỗ MDF",
+      "Gạch granite",
+      "Thạch cao chống ẩm",
+    ],
+  },
+
+  // ----- Chủ đề: Tiện ích và cảnh quan -----
+  {
+    chuDe: "tien-ich",
+    hoi:  "Khách lớn tuổi hỏi tên chòi nghỉ trong khu cảnh quan.",
+    dung: "Rhythm",
+    sai:  [
+      "Harmonia",
+      "Lumis",
+      "Oasis",
+    ],
+  },
+
+  // ----- Chủ đề: Tình huống thực tế -----
+  {
+    chuDe: "tinh-huong",
+    hoi:  "Khách cần 2PN thực dùng rộng nhất trong cả hai tòa, có sân vườn cũng được. Mã nào?",
+    dung: "SM3.05",
+    sai:  [
+      "SM2.10",
+      "SM2.11",
+      "SM3.02",
+    ],
+  },
+  {
+    chuDe: "tinh-huong",
+    hoi:  "Khách cần căn có tổng lô gia lớn nhất. Loại nào?",
+    dung: "4PN sân vườn",
+    sai:  [
+      "2PN sân vườn Seren",
+      "3PN sân vườn Lavish",
+      "3PN Lavish",
+    ],
+  },
+];
+
+
+/* ====================================================================
+   A4. DIỆN TÍCH TỪNG LOẠI CĂN (m², dùng dấu CHẤM cho số lẻ)
+   ==================================================================== */
+const LOAI_CAN = {
+  "2PN": {
+    ten: "2PN",
+    timTuong: 85,
+    thongThuy: 78.6,
+    phong: [
+      ["Khách, ăn, bếp", 32.3],
+      ["Ngủ master", 13.7],
+      ["Ngủ 2", 12.9],
+      ["WC (2)", 7.8],
+      ["Lô gia (2)", 7.7],
+    ],
+    ghiChu: "WC 4,0 và 3,8. Lô gia 3,1 và 4,6.",
+    canhBao: "",
+  },
+  "2PN-B": {
+    ten: "2PN",
+    timTuong: 85.8,
+    thongThuy: 79.3,
+    phong: [],
+    ghiChu: "Biến thể của 2PN 85,0. Tài liệu không kê diện tích phòng riêng.",
+    canhBao: "",
+  },
+  "3PN-DUAL": {
+    ten: "3PN Dual-key",
+    timTuong: 133.2,
+    thongThuy: 124.5,
+    phong: [
+      ["Khách, ăn, bếp, sảnh", 47.1],
+      ["Ngủ master", 18],
+      ["Ngủ 2", 13],
+      ["Ngủ 3", 11.1],
+      ["WC (3)", 11.8],
+      ["Lô gia (2)", 10.5],
+    ],
+    ghiChu: "WC 4,4 / 3,8 / 3,6. Lô gia 6,8 và 3,7.",
+    canhBao: "",
+  },
+  "3PN": {
+    ten: "3PN",
+    timTuong: 138.5,
+    thongThuy: 129.4,
+    phong: [
+      ["Khách, ăn, bếp, sảnh", 43.1],
+      ["Ngủ master", 17.6],
+      ["Ngủ 2", 13.9],
+      ["Ngủ 3", 15.7],
+      ["WC (3)", 15.3],
+      ["Lô gia (2)", 13.6],
+    ],
+    ghiChu: "WC 6,2 / 4,7 / 4,4. Lô gia 4,5 và 9,1.",
+    canhBao: "",
+  },
+  "3PN-SV": {
+    ten: "3PN sân vườn",
+    timTuong: 132.7,
+    thongThuy: 124.7,
+    phong: [
+      ["Khách, ăn, bếp, sảnh", 39.5],
+      ["Ngủ master", 20.9],
+      ["Ngủ 2", 12.3],
+      ["Ngủ 3", 12.5],
+      ["WC (2)", 8.5],
+      ["Lô gia sân vườn", 15],
+    ],
+    ghiChu: "WC 4,8 và 3,7.",
+    canhBao: "",
+  },
+  "4PN": {
+    ten: "4PN",
+    timTuong: 156.4,
+    thongThuy: 146.3,
+    phong: [
+      ["Khách, ăn, bếp, sảnh", 47.9],
+      ["Ngủ master", 16.2],
+      ["Ngủ 2", 11.5],
+      ["Ngủ 3", 15],
+      ["Ngủ 4", 13.9],
+      ["WC (3)", 12.6],
+      ["Lô gia (2)", 11.5],
+    ],
+    ghiChu: "WC 5,1 / 3,9 / 3,6. Lô gia 6,1 và 5,4.",
+    canhBao: "",
+  },
+  "4PN-SV": {
+    ten: "4PN sân vườn",
+    timTuong: 155.3,
+    thongThuy: 145.2,
+    phong: [
+      ["Khách, ăn, bếp, sảnh", 39.6],
+      ["Ngủ master", 16.1],
+      ["Ngủ 2", 11.5],
+      ["Ngủ 3", 14.9],
+      ["Ngủ 4", 12.8],
+      ["WC (3)", 12.6],
+      ["Lô gia (2)", 20.7],
+    ],
+    ghiChu: "WC 5,1 / 3,9 / 3,6. Lô gia sân vườn 15,3 và lô gia 5,4.",
+    canhBao: "",
+  },
+  "S-1PN": {
+    ten: "1PN",
+    timTuong: 51.4,
+    thongThuy: 47,
+    phong: [
+      ["Khách, ăn, bếp", 26.03],
+      ["Phòng ngủ", 11],
+      ["WC", 3.96],
+      ["Lô gia", 4.25],
+    ],
+    ghiChu: "",
+    canhBao: "",
+  },
+  "S-2PN": {
+    ten: "2PN",
+    timTuong: 82.7,
+    thongThuy: 76.3,
+    phong: [
+      ["Khách, ăn, bếp", 20.9],
+      ["Ngủ master", 14.1],
+      ["Ngủ 2", 12.4],
+      ["WC (2)", 8.1],
+      ["Lô gia (2)", 8.3],
+    ],
+    ghiChu: "WC 3,7 và 4,4. Lô gia 3,6 và 4,7.",
+    canhBao: "",
+  },
+  "S-2PN-B": {
+    ten: "2PN",
+    timTuong: 82.5,
+    thongThuy: 76.2,
+    phong: [],
+    ghiChu: "Biến thể của 2PN 82,7. Tài liệu không kê diện tích phòng riêng.",
+    canhBao: "",
+  },
+  "S-2PN-SV": {
+    ten: "2PN sân vườn",
+    timTuong: 95.1,
+    thongThuy: 88.4,
+    phong: [
+      ["Khách, ăn, bếp", 19.1],
+      ["Ngủ master", 12.6],
+      ["Ngủ 2", 12.3],
+      ["WC (2)", 9.1],
+      ["Lô gia sân vườn", 18],
+    ],
+    ghiChu: "WC 4,8 và 4,3.",
+    canhBao: "Lô gia 18 m² đã chốt. Riêng ngủ 2 và WC còn lệch: tờ gập có vẻ ghi 12,4; 3,7 và 4,4.",
+  },
+  "S-3PN-LON": {
+    ten: "3PN",
+    timTuong: 119,
+    thongThuy: 111,
+    phong: [
+      ["Khách, ăn, bếp", 28.2],
+      ["Ngủ master", 21.2],
+      ["Ngủ 2", 15.1],
+      ["Ngủ 3", 11.6],
+      ["WC (2)", 9],
+      ["Lô gia", 4.3],
+    ],
+    ghiChu: "WC 4,7 và 4,3.",
+    canhBao: "",
+  },
+  "S-3PN-NHO": {
+    ten: "3PN",
+    timTuong: 106.5,
+    thongThuy: 98.6,
+    phong: [
+      ["Khách, ăn, bếp", 34.4],
+      ["Ngủ master", 18.5],
+      ["Ngủ 2", 10.7],
+      ["Ngủ 3", 12.5],
+      ["WC (2)", 8],
+      ["Lô gia", 6.4],
+    ],
+    ghiChu: "WC 4,6 và 3,4.",
+    canhBao: "",
+  },
+};
+
+
+/* ====================================================================
+   A5. VỊ TRÍ CĂN VÀ HƯỚNG LÔ GIA
+   loGia: ["chính", "phụ"]; căn chỉ có một lô gia thì ghi một hướng
+   "loai" phải trùng một tên ở A4
+   ==================================================================== */
+const TOA = {
+  SM2: {
+    ten: "Lavish SM2",
+    can: [
+      { so: "01", loai: "3PN-DUAL",   loGia: ["Tây", "Nam"] },
+      { so: "02", loai: "4PN-SV",     loGia: ["Tây", "Bắc"] },
+      { so: "03", loai: "4PN",        loGia: ["Đông", "Bắc"] },
+      { so: "04", loai: "3PN",        loGia: ["Đông", "Đông"] },
+      { so: "05", loai: "3PN",        loGia: ["Bắc", "Bắc"] },
+      { so: "06", loai: "4PN",        loGia: ["Bắc", "Đông"] },
+      { so: "07", loai: "4PN-SV",     loGia: ["Nam", "Đông"] },
+      { so: "08", loai: "3PN-SV",     loGia: ["Nam"] },
+      { so: "09", loai: "2PN",        loGia: ["Tây Nam", "Tây Nam"] },
+      { so: "10", loai: "2PN-B",      loGia: ["Tây Nam", "Tây Nam"] },
+      { so: "11", loai: "2PN-B",      loGia: ["Tây Nam", "Tây Nam"] },
+      { so: "12", loai: "2PN",        loGia: ["Tây Nam", "Tây Nam"] },
+    ],
+  },
+  SM3: {
+    ten: "Seren SM3",
+    can: [
+      { so: "01", loai: "S-3PN-LON",  loGia: ["Bắc"] },
+      { so: "02", loai: "S-2PN",      loGia: ["Bắc", "Bắc"] },
+      { so: "03", loai: "S-2PN",      loGia: ["Bắc", "Bắc"] },
+      { so: "04", loai: "S-3PN-LON",  loGia: ["Bắc"] },
+      { so: "05", loai: "S-2PN-SV",   loGia: ["Đông"] },
+      { so: "06", loai: "S-1PN",      loGia: ["Đông"] },
+      { so: "07", loai: "S-3PN-NHO",  loGia: ["Nam"] },
+      { so: "08", loai: "S-2PN-B",    loGia: ["Nam", "Nam"] },
+      { so: "09", loai: "S-2PN-B",    loGia: ["Nam", "Nam"] },
+      { so: "10", loai: "S-3PN-NHO",  loGia: ["Nam"] },
+      { so: "11", loai: "S-1PN",      loGia: ["Tây"] },
+      { so: "12", loai: "S-2PN-SV",   loGia: ["Tây"] },
+    ],
+  },
+};
+
+
+/* ====================================================================
+   A6. THÔNG TIN CÒN THIẾU
+   ==================================================================== */
+const CON_THIEU = [
+  {
+    ten: "Ngủ 2 và WC căn 2PN sân vườn Seren",
+    moTa: "Bản tổng hợp: 12,3; 4,8 và 4,3 m². Tờ gập có vẻ ghi 12,4; 3,7 và 4,4 m².",
+  },
+  {
+    ten: "Bản chứng chỉ EDGE",
+    moTa: "Xin bản sao để biết loại (sơ bộ hay chính thức) và cấp.",
+  },
+  {
+    ten: "Duplex",
+    moTa: "Chưa có mặt bằng.",
+  },
+  {
+    ten: "Tòa Ivy (SM1)",
+    moTa: "Chưa có thông tin chi tiết.",
+  },
+  {
+    ten: "Cơ điện",
+    moTa: "Công suất điện, máy phát, công suất điều hòa, gas, thu rác.",
+  },
+];
+</script>
+
+
+<script>
+/* ====================================================================
+   PHẦN B. CHẠY CHƯƠNG TRÌNH  (thường không cần sửa)
+     B1. Lưu tiến độ
+     B2. Hàm dùng chung
+     B3. Các màn hình
+     B4. Xử lý bấm nút
+   ==================================================================== */
+
+/* ---------- B1. LƯU TIẾN ĐỘ (trên trình duyệt của người học) ---------- */
+const KHOA_LUU = "gs-kt7";
+let diem = { bai: {}, thi: 0 };
+
+try {
+  Object.assign(diem, JSON.parse(localStorage.getItem(KHOA_LUU)) || {});
+} catch (e) {}
+
+function luu() {
+  try {
+    localStorage.setItem(KHOA_LUU, JSON.stringify(diem));
+  } catch (e) {}
+}
+
+
+/* ---------- B2. HÀM DÙNG CHUNG ---------- */
+const app = document.getElementById("app");
+const nav = document.getElementById("nav");
+const MUC = [["hoc", "Bài học"], ["can", "Tra căn"], ["thi", "Ôn thi"], ["xn", "Còn thiếu"]];
+
+let mucDangXem = "hoc";
+let toaDangXem = "SM2";
+let canDangXem = 0;
+let baiThi = null;
+
+const tatCaCau = () => BAI_HOC.flatMap(b => b.cauHoi);
+const daDat = bai => (diem.bai[bai.ma] || 0) >= CAI_DAT.phanTramDat;
+const so = x => x.toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+const antoan = chu => chu.replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
+
+function tron(mang) {
+  const a = [...mang];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Chuẩn bị đề: trộn 4 đáp án của mỗi câu
+const taoDe = dsCau => dsCau.map(c => ({
+  ...c,
+  luaChon: tron([c.dung, ...c.sai]),
+  daChon: null,
+}));
+
+
+/* ---------- B3. CÁC MÀN HÌNH ---------- */
+function manHinhDanhSach() {
+  const soDat = BAI_HOC.filter(daDat).length;
+  const tiepTheo = BAI_HOC.findIndex(b => !daDat(b));
+
+  const nutHocTiep = tiepTheo < 0 ? "" : `
+    <div class="row">
+      <button class="btn" data-go="#bai-${tiepTheo + 1}">${soDat ? "Học tiếp" : "Bắt đầu"} bài ${tiepTheo + 1}</button>
+    </div>`;
+
+  const dsBai = BAI_HOC.map((b, i) => `
+    <button class="mod" data-go="#bai-${i + 1}">
+      <span class="num ${daDat(b) ? "ok" : ""}">${i + 1}</span>
+      <span>
+        <b>${b.ten}</b>
+        <span class="mut">${b.tomTat}${diem.bai[b.ma] != null ? ` · cao nhất ${diem.bai[b.ma]}%` : ""}</span>
+      </span>
+    </button>`).join("");
+
+  return `
+    <h1>${CAI_DAT.tieuDe}</h1>
+    <p class="mut">${CAI_DAT.moTa} ${BAI_HOC.length} bài, mỗi bài đạt khi đúng từ ${CAI_DAT.phanTramDat}%.</p>
+    <div class="bar"><i style="width:${soDat / BAI_HOC.length * 100}%"></i></div>
+    <p class="mut">Đã đạt ${soDat}/${BAI_HOC.length} bài</p>
+    ${nutHocTiep}
+    ${dsBai}`;
+}
+
+function manHinhBaiHoc(i) {
+  const b = BAI_HOC[i];
+  return `
+    <button class="btn alt" data-go="#hoc">Danh sách bài</button>
+    <p class="mut">Bài ${i + 1}/${BAI_HOC.length}</p>
+    <h2>${b.ten}</h2>
+    ${b.noiDung.join("")}
+    <div class="row">
+      <button class="btn" data-start="bai" data-bai="${i}">Làm ${b.cauHoi.length} câu kiểm tra</button>
+      ${i < BAI_HOC.length - 1 ? `<button class="btn alt" data-go="#bai-${i + 2}">Bài sau</button>` : ""}
+    </div>`;
+}
+
+const soCauDung = () => baiThi.ds.filter(c => c.daChon === c.dung).length;
+const lamXong = () => baiThi.ds.every(c => c.daChon !== null);
+const phanTram = () => Math.round(soCauDung() / baiThi.ds.length * 100);
+
+function theCauHoi(c, i) {
+  const daTraLoi = c.daChon !== null;
+  // Bài của quản lý chỉ hiện đúng, sai khi đã trả lời hết
+  const hienKetQua = daTraLoi && (!baiThi.cuaQuanLy || lamXong());
+  const khoa = baiThi.cuaQuanLy ? lamXong() : daTraLoi;
+
+  const nut = c.luaChon.map((chon, j) => {
+    let kieu = "";
+    if (hienKetQua && chon === c.dung) kieu = "r";
+    else if (hienKetQua && chon === c.daChon) kieu = "x";
+    else if (chon === c.daChon) kieu = "p";
+    return `<button class="opt ${kieu}" aria-pressed="${chon === c.daChon}" data-ans="${i},${j}" ${khoa ? "disabled" : ""}>${chon}</button>`;
+  }).join("");
+
+  let ketQua = "";
+  if (hienKetQua) {
+    ketQua = c.daChon === c.dung
+      ? `<p><b>Đúng</b></p>`
+      : `<p><b>Sai.</b> Đáp án đúng: <b>${c.dung}</b></p>`;
+  }
+
+  return `<div class="q"><b>${i + 1}. ${c.hoi}</b>${nut}${ketQua}</div>`;
+}
+
+function bangKetQuaQuanLy() {
+  const yeu = {};
+  baiThi.ds.filter(c => c.daChon !== c.dung).forEach(c => {
+    const ten = BAI_HOC.find(b => b.ma === c.chuDe)?.ten || "Khác";
+    yeu[ten] = (yeu[ten] || 0) + 1;
+  });
+  const dsYeu = Object.entries(yeu).sort((a, b) => b[1] - a[1]).map(([ten, n]) => `${ten} (${n})`);
+
+  baiThi.banChep = [
+    "KẾT QUẢ KIỂM TRA GREENERA SOUTHMARK",
+    `Nhân viên: ${baiThi.nguoiLam || "(chưa ghi tên)"}`,
+    `Lúc: ${baiThi.luc}`,
+    `Điểm: ${soCauDung()}/${baiThi.ds.length} (${phanTram()}%) - ${phanTram() >= CAI_DAT.phanTramDat ? "Đạt" : "Chưa đạt"}`,
+    `Cần ôn lại: ${dsYeu.join(", ") || "không có"}`,
+  ].join("\n");
+
+  return `
+    <div class="q">
+      <div class="big">${soCauDung()}/${baiThi.ds.length}</div>
+      <p style="white-space:pre-line">${antoan(baiThi.banChep)}</p>
+      <div class="row">
+        <button class="btn" data-copy>Chép kết quả</button>
+        <button class="btn alt" data-quit>Xong</button>
+      </div>
+    </div>`;
+}
+
+function manHinhLamBai() {
+  const daLam = baiThi.ds.filter(c => c.daChon !== null).length;
+
+  let cuoiBai = "";
+  if (lamXong() && !baiThi.cuaQuanLy) {
+    cuoiBai = `
+      <div class="q">
+        <div class="big">${soCauDung()}/${baiThi.ds.length}</div>
+        <p>${phanTram() >= CAI_DAT.phanTramDat ? "Đạt." : `Chưa đạt, cần từ ${CAI_DAT.phanTramDat}%.`}</p>
+        <div class="row">
+          <button class="btn" data-again>Làm lại</button>
+          <button class="btn alt" data-quit>Xong</button>
+        </div>
+      </div>`;
+  }
+
+  return `
+    <button class="btn alt" data-quit>Thoát</button>
+    <h2 style="margin-top:14px">${baiThi.ten}</h2>
+    <p class="mut">Đã trả lời ${daLam}/${baiThi.ds.length}${baiThi.cuaQuanLy ? ` · ${antoan(baiThi.nguoiLam || "chưa ghi tên")}` : ""}</p>
+    ${baiThi.cuaQuanLy && lamXong() ? bangKetQuaQuanLy() : ""}
+    ${baiThi.ds.map(theCauHoi).join("")}
+    ${cuoiBai}`;
+}
+
+function manHinhOnThi() {
+  const tong = tatCaCau().length;
+  return `
+    <h2>Ôn và thi</h2>
+    <p>${tong} tình huống khách hàng từ ${BAI_HOC.length} bài.</p>
+    <p class="mut">Điểm thi tổng cao nhất: ${diem.thi}%</p>
+    <div class="row">
+      <button class="btn" data-start="thi">Thi tổng ${CAI_DAT.soCauThiTong} câu</button>
+      <button class="btn alt" data-start="nhanh">Ôn nhanh ${CAI_DAT.soCauOnNhanh} câu</button>
+      <button class="btn alt" data-start="tatca">Làm tất cả ${tong} câu</button>
+    </div>
+    <div class="q">
+      <h2>Quản lý kiểm tra nhân viên</h2>
+      <p>${CAU_QUAN_LY.length} câu theo nhu cầu khách hàng. Đúng, sai và đáp án đúng chỉ hiện sau khi trả lời hết.</p>
+      <label for="who">Tên nhân viên</label>
+      <input id="who" autocomplete="off">
+      <div class="row">
+        <button class="btn" data-start="ql-ngan">Kiểm tra ${CAI_DAT.soCauQuanLy} câu</button>
+        <button class="btn alt" data-start="ql-het">Toàn bộ ${CAU_QUAN_LY.length} câu</button>
+      </div>
+    </div>`;
+}
+
+function manHinhTraCan() {
+  const toa = TOA[toaDangXem];
+  const viTri = toa.can[canDangXem];
+  const can = LOAI_CAN[viTri.loai];
+  const mau = ["c1", "c2", "c3", "c4", "c5", "c6", "mut"];
+
+  const nutToa = Object.entries(TOA).map(([ma, t]) =>
+    `<button class="btn ${ma === toaDangXem ? "" : "alt"}" data-tower="${ma}">${t.ten}</button>`).join("");
+
+  const nutCan = toa.can.map((v, i) => {
+    const ten = LOAI_CAN[v.loai].ten.replace("sân vườn", "SV").replace(" Dual-key", " DK");
+    return `<button class="chip" data-unit="${i}" aria-pressed="${i === canDangXem}">${v.so}<small>${ten}</small></button>`;
+  }).join("");
+
+  const [chinh, phu] = viTri.loGia;
+  const huong = !phu ? `Một lô gia chính: ${chinh}`
+    : chinh === phu ? `Lô gia chính và phụ: ${chinh}`
+    : `Lô gia chính: ${chinh} · phụ: ${phu}`;
+
+  let chiTiet = "";
+  if (can.phong.length) {
+    const conLai = Math.round((can.thongThuy - can.phong.reduce((t, p) => t + p[1], 0)) * 10) / 10;
+    const dong = conLai > 0 ? [...can.phong, ["Phần còn lại (tự tính)", conLai]] : can.phong;
+    chiTiet = `
+      <div class="stack" aria-hidden="true">${dong.map((d, i) => `<span style="flex:${d[1]};background:var(--${mau[i]})"></span>`).join("")}</div>
+      ${dong.map((d, i) => `<div class="key"><span><i style="background:var(--${mau[i]})"></i>${d[0]}</span><b>${so(d[1])} m²</b></div>`).join("")}`;
+  }
+
+  return `
+    <h2>Tra căn</h2>
+    <div class="row" style="margin-top:0">${nutToa}</div>
+    <div class="grid">${nutCan}</div>
+    <div class="q">
+      <h2>${toaDangXem}.${viTri.so} · ${can.ten}</h2>
+      <div class="duo">
+        <div><div class="big">${so(can.thongThuy)}</div><span class="mut">m² thông thủy</span></div>
+        <div><div class="big">${so(can.timTuong)}</div><span class="mut">m² tim tường</span></div>
+        <div><div class="big">${so(Math.round(can.thongThuy / can.timTuong * 1000) / 10)}%</div><span class="mut">tỷ lệ sử dụng</span></div>
+      </div>
+      <div class="note"><b>${huong}</b></div>
+      ${chiTiet}
+      ${can.ghiChu ? `<p>${can.ghiChu}</p>` : ""}
+      ${can.canhBao ? canhBao(can.canhBao) : ""}
+    </div>
+    <p class="mut">Số liệu tham khảo, chính thức theo hợp đồng.</p>`;
+}
+
+function manHinhConThieu() {
+  return `
+    <h2>Còn thiếu</h2>
+    <p>Gặp các câu hỏi dưới đây, hẹn khách trả lời sau.</p>
+    ${CON_THIEU.map(m => `<div class="q"><b>${m.ten}</b><p>${m.moTa}</p></div>`).join("")}`;
+}
+
+function ve() {
+  const bai = location.hash.match(/^#bai-(\d+)$/);
+
+  if (baiThi) app.innerHTML = manHinhLamBai();
+  else if (bai && BAI_HOC[bai[1] - 1]) app.innerHTML = manHinhBaiHoc(bai[1] - 1);
+  else if (mucDangXem === "can") app.innerHTML = manHinhTraCan();
+  else if (mucDangXem === "thi") app.innerHTML = manHinhOnThi();
+  else if (mucDangXem === "xn") app.innerHTML = manHinhConThieu();
+  else app.innerHTML = manHinhDanhSach();
+
+  nav.innerHTML = MUC.map(([ma, ten]) =>
+    `<button data-go="#${ma}" aria-current="${ma === mucDangXem}">${ten}</button>`).join("");
+}
+
+
+/* ---------- B4. XỬ LÝ BẤM NÚT ---------- */
+function chuyenTrang() {
+  const h = location.hash.slice(1);
+  baiThi = null;
+  mucDangXem = MUC.some(m => m[0] === h) ? h : "hoc";
+  ve();
+  scrollTo(0, 0);
+}
+
+function batDau(kieu, soBai) {
+  const nguoiLam = document.getElementById("who")?.value.trim() ?? baiThi?.nguoiLam ?? "";
+  const tao = (ten, ds, them = {}) => ({ kieu, soBai, ten, ds: taoDe(ds), ...them });
+  const quanLy = { cuaQuanLy: true, nguoiLam, luc: new Date().toLocaleString("vi-VN") };
+
+  if (kieu === "bai") baiThi = tao("Kiểm tra: " + BAI_HOC[soBai].ten, tron(BAI_HOC[soBai].cauHoi));
+  if (kieu === "thi") baiThi = tao("Thi tổng", tron(tatCaCau()).slice(0, CAI_DAT.soCauThiTong));
+  if (kieu === "nhanh") baiThi = tao("Ôn nhanh", tron(tatCaCau()).slice(0, CAI_DAT.soCauOnNhanh));
+  if (kieu === "tatca") baiThi = tao("Tất cả câu hỏi", tron(tatCaCau()));
+  if (kieu === "ql-ngan") baiThi = tao("Kiểm tra nhân viên", tron(CAU_QUAN_LY).slice(0, CAI_DAT.soCauQuanLy), quanLy);
+  if (kieu === "ql-het") baiThi = tao("Kiểm tra nhân viên", tron(CAU_QUAN_LY), quanLy);
+
+  ve();
+  scrollTo(0, 0);
+}
+
+function chonDapAn(viTri) {
+  const [i, j] = viTri.split(",").map(Number);
+  const cau = baiThi.ds[i];
+  cau.daChon = cau.luaChon[j];
+
+  const xong = lamXong();
+  if (xong && baiThi.kieu === "thi") diem.thi = Math.max(diem.thi, phanTram());
+  if (xong && baiThi.kieu === "bai") {
+    const ma = BAI_HOC[baiThi.soBai].ma;
+    diem.bai[ma] = Math.max(diem.bai[ma] || 0, phanTram());
+  }
+  if (xong) luu();
+
+  const y = scrollY;
+  ve();
+  scrollTo(0, xong && baiThi.cuaQuanLy ? 0 : y);
+}
+
+document.addEventListener("click", e => {
+  const nut = e.target.closest("button");
+  if (!nut) return;
+  const d = nut.dataset;
+
+  if (d.go) {
+    if (location.hash === d.go) chuyenTrang();
+    else location.hash = d.go;
+  }
+  else if (d.start) batDau(d.start, d.bai === undefined ? undefined : Number(d.bai));
+  else if ("again" in d) batDau(baiThi.kieu, baiThi.soBai);
+  else if ("quit" in d) { baiThi = null; ve(); scrollTo(0, 0); }
+  else if (d.tower) { toaDangXem = d.tower; canDangXem = 0; ve(); }
+  else if (d.unit) { canDangXem = Number(d.unit); ve(); }
+  else if (d.ans) chonDapAn(d.ans);
+  else if ("copy" in d) {
+    navigator.clipboard.writeText(baiThi.banChep)
+      .then(() => nut.textContent = "Đã chép")
+      .catch(() => nut.textContent = "Hãy bôi đen để chép");
+  }
+});
+
+addEventListener("hashchange", chuyenTrang);
+chuyenTrang();
+</script>
